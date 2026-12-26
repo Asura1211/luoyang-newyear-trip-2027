@@ -160,40 +160,54 @@ svg.wx-svg { width: 40px; height: 40px; flex: 0 0 auto; display: block; }
 .pill.ice  { background: var(--ice-bg);  color: #1f4863; }
 
 /* Slim weather card */
-.wx-card { padding: 9px 11px; }
+.wx-card { padding: 8px 11px; }
 .wx-row {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
 }
 .wx-body { flex: 1; min-width: 0; }
 .wx-line1 {
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: 4px 7px;
+  gap: 3px 7px;
 }
 .wx-temp { font-size: 19px; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; color: var(--ink); }
 .wx-loc { font-size: 12px; color: var(--ink-2); font-weight: 600; }
 .wx-cond { font-size: 11.5px; color: var(--grey); }
 .wx-wear { font-size: 11.5px; color: var(--ink-2); margin-top: 2px; line-height: 1.38; }
+.wx-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex: 0 0 auto; }
 .wx-refresh {
-  width: 30px; height: 30px; border-radius: 50%;
+  width: 28px; height: 28px; border-radius: 50%;
   border: 1px solid var(--line); background: var(--paper);
   display: inline-flex; align-items: center; justify-content: center;
   color: var(--ink-2); flex: 0 0 auto;
 }
-.wx-warn {
-  display: flex; align-items: flex-start; gap: 5px;
-  margin-top: 7px; padding: 6px 8px; border-radius: 8px;
-  background: var(--rust-bg); color: #7c2716; font-size: 11.5px; line-height: 1.42;
+.wx-detail-btn {
+  display: inline-flex; align-items: center; gap: 2px;
+  font-size: 11px; color: var(--grey); font-weight: 600;
+  padding: 2px 7px; border-radius: 99px; border: 1px solid var(--line-soft);
+  background: var(--paper); cursor: pointer; list-style: none;
 }
-.wx-more { margin-top: 5px; }
+.wx-detail-btn::-webkit-details-marker { display: none; }
+.wx-warn {
+  display: flex; align-items: center; gap: 5px;
+  margin-top: 6px; padding: 5px 8px; border-radius: 8px;
+  background: var(--rust-bg); color: #7c2716; font-size: 11.5px; line-height: 1.38;
+}
+.wx-more { margin-top: 4px; }
 .wx-more summary {
   font-size: 11px; color: var(--grey); cursor: pointer; font-weight: 600;
   list-style: none; display: inline-flex; align-items: center; gap: 3px;
+  padding: 2px 8px; border-radius: 99px; background: var(--paper); border: 1px solid var(--line-soft);
 }
 .wx-more summary::-webkit-details-marker { display: none; }
+.wx-foot-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px;
+}
+.wx-foot-cue { font-size: 11px; color: var(--ink-2); display: inline-flex; align-items: center; gap: 4px; min-width: 0; }
+.wx-foot-cue.is-warn { color: #7c2716; font-weight: 600; }
 .wx-cols {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 5px; margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--line);
@@ -227,29 +241,22 @@ svg.wx-svg { width: 40px; height: 40px; flex: 0 0 auto; display: block; }
 
 .route-flow { display: flex; flex-direction: column; }
 
-/* Transit connector between stop cards */
+/* Frameless quiet transit connector between stop cards */
 .leg {
-  display: flex; align-items: center; gap: 7px;
-  padding: 4px 4px 4px 20px;
+  display: flex; align-items: center; gap: 6px;
+  padding: 5px 4px 5px 38px;
   position: relative;
   font-size: 11.5px; color: var(--grey);
+  line-height: 1.25;
 }
 .leg::before {
-  content: ""; position: absolute; left: 11px; top: 0; bottom: 0;
-  width: 1.5px; background: #d4cab8;
+  content: ""; position: absolute; left: 24px; top: 0; bottom: 0;
+  width: 1.5px; background: #dad0be;
 }
-.leg-chip {
-  display: inline-flex; align-items: center; gap: 4px;
-  padding: 2px 8px; border-radius: 99px;
-  background: rgba(255, 253, 249, 0.85);
-  border: 1px dashed #d4cab8;
-  color: var(--ink-2);
-  font-size: 11px;
-  line-height: 1.35;
-}
-.leg-chip svg.ico { width: 13px; height: 13px; color: var(--ice); }
+.leg svg.ico { width: 13.5px; height: 13.5px; color: var(--ice); flex: 0 0 auto; }
+.leg-txt { color: var(--grey); font-weight: 500; }
 
-/* Stop card (graphic-text + in-place expandable play guide!) */
+/* Stop card (ultra-clean collapsed state) */
 .stop {
   background: var(--card);
   border: 1px solid var(--line);
@@ -264,15 +271,15 @@ svg.wx-svg { width: 40px; height: 40px; flex: 0 0 auto; display: block; }
 .stop-head {
   width: 100%;
   display: grid;
-  grid-template-columns: 74px minmax(0, 1fr) 18px;
-  gap: 10px;
+  grid-template-columns: 70px minmax(0, 1fr) 18px;
+  gap: 11px;
   align-items: center;
-  padding: 9px 10px 9px 9px;
+  padding: 8px 10px 8px 8px;
   text-align: left;
 }
 .stop-thumb {
-  width: 74px;
-  height: 66px;
+  width: 70px;
+  height: 60px;
   border-radius: 10px;
   overflow: hidden;
   background: var(--soft);
@@ -283,7 +290,7 @@ svg.wx-svg { width: 40px; height: 40px; flex: 0 0 auto; display: block; }
   width: 100%; height: 100%; object-fit: cover; display: block;
 }
 .stop-thumb.emblem {
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  display: flex; align-items: center; justify-content: center;
   background: linear-gradient(145deg, #f3ede1, #e8dfd0);
   color: var(--ink);
   border: 1px solid #e1d7c6;
@@ -292,13 +299,12 @@ svg.wx-svg { width: 40px; height: 40px; flex: 0 0 auto; display: block; }
 .stop-thumb.emblem.t-gold { background: linear-gradient(145deg, #f8f0df, #eee1c6); color: var(--gold); border-color: #e2d1ae; }
 .stop-thumb.emblem.t-rust { background: linear-gradient(145deg, #faeee9, #f1ddd5); color: var(--rust); border-color: #e5c6ba; }
 .stop-thumb.emblem.t-pine { background: linear-gradient(145deg, #e8f1ed, #d8e7e0); color: var(--pine); border-color: #c3d9cf; }
-.stop-thumb.emblem svg.ico { width: 22px; height: 22px; }
-.stop-thumb.emblem span { font-size: 10px; font-weight: 700; opacity: 0.9; }
+.stop-thumb.emblem svg.ico { width: 24px; height: 24px; }
 
 .stop-info { min-width: 0; }
 .stop-top {
-  display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 7px;
-  line-height: 1.28;
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 7px;
+  line-height: 1.3;
 }
 .stop-when {
   font-size: 12px; font-weight: 750; font-variant-numeric: tabular-nums;
@@ -309,8 +315,7 @@ svg.wx-svg { width: 40px; height: 40px; flex: 0 0 auto; display: block; }
   font-size: 14.5px; font-weight: 750; color: var(--ink);
 }
 .stop-gist {
-  font-size: 12px; color: var(--ink-2); margin-top: 2px;
-  display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden;
+  font-size: 12px; color: var(--ink-2); margin-top: 3px; line-height: 1.38;
 }
 .stop-meta {
   display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px;
@@ -367,6 +372,7 @@ svg.wx-svg { width: 40px; height: 40px; flex: 0 0 auto; display: block; }
   display: flex; align-items: center; justify-content: space-between; gap: 6px;
   font-size: 11.5px; font-weight: 700; color: var(--ink); margin-bottom: 5px;
 }
+.if-more-btn { font-size: 11px; color: var(--rust); font-weight: 600; padding: 0; }
 .inline-food-list { display: flex; flex-direction: column; gap: 5px; }
 .if-item {
   background: var(--card); border: 1px solid var(--line-soft); border-radius: 8px;
@@ -575,8 +581,10 @@ svg.wx-svg { width: 40px; height: 40px; flex: 0 0 auto; display: block; }
 
 /* Small phone tuning (<=370px) */
 @media (max-width: 370px) {
-  .stop-head { grid-template-columns: 62px minmax(0, 1fr) 16px; gap: 8px; }
-  .stop-thumb { width: 62px; height: 58px; }
+  .stop-head { grid-template-columns: 60px minmax(0, 1fr) 16px; gap: 8px; }
+  .stop-thumb { width: 60px; height: 54px; }
+  .leg { padding-left: 33px; }
+  .leg::before { left: 20px; }
   .wx-cols { grid-template-columns: 1fr; }
   .lj-routes { grid-template-columns: 1fr; }
   .b-grid { grid-template-columns: 1fr; }
@@ -691,7 +699,7 @@ window.FIELD_DATA = {
   meta: {
     updatedAt: '2026-12-27',
     holiday: '2027元旦 1/1(五)—1/3(日) 放假不调休，1/4(一) 工作日（周一部分博物馆常规闭馆：洛博/古墓馆）',
-    note: '匿名公开参考行程（不含个人订单、住址或酒店信息），时刻与余票请行前核对官方。',
+    note: '匿名公开参考行程，时刻与余票请行前核对官方。',
   },
 
   /* 天气快照：区分洛阳市区 / 栾川县城 / 老君山景区站(10118090906A) / 高海拔模型估算 */
@@ -704,9 +712,9 @@ window.FIELD_DATA = {
         target: '洛阳市区',
         wmo: 2,
         temp: '-2~6°C',
-        summary: '少云 · 偏冷',
-        wear: '发热内衣+加绒裤+羽绒/斗篷，手机放内袋保温',
-        planTip: '日落 17:31，蓝调 17:31–17:59 体感逼近 -3°C。',
+        summary: '少云偏冷',
+        wear: '发热内衣+加绒裤+羽绒服，手机放内袋保温',
+        planTip: '日落 17:31，蓝调约至 17:59，傍晚体感近 -3°C。',
         city: { temp: '-2~6°C', label: '少云 · 风21km/h · 中国天气网12/26：晴 -3~5°C' },
         county: { temp: '-7~2°C', label: '阴 · 栾川县城' },
         peak: { temp: '-18~-7°C', label: '阴 · 按景区最高海拔2217m模型估算' },
@@ -715,8 +723,8 @@ window.FIELD_DATA = {
         target: '洛阳市区',
         wmo: 0,
         temp: '0~9°C',
-        summary: '晴 · 早间冻手',
-        wear: '防风羽绒服+围巾+帽子，上午喝热汤抗寒',
+        summary: '晴，早间冷',
+        wear: '防风羽绒服+围巾帽子，早起喝汤暖胃',
         planTip: '白马寺清晨约0°C；下午龙门石窟 16:30停售/17:00停检/18:00清场。',
         city: { temp: '0~9°C', label: '晴 · 风22km/h · 中国天气网12/26：晴 -1~8°C' },
         county: { temp: '-6~8°C', label: '晴 · 栾川县城' },
@@ -724,13 +732,14 @@ window.FIELD_DATA = {
       },
       '2027-01-04': {
         target: '老君山高海拔（估算）',
-        wmo: 68, // 提示雨雪分歧，用雨夹雪图标+文字显式提醒
+        wmo: 68,
         divergent: true,
         temp: '-13~-2°C',
-        summary: '雪/晴预报有分歧',
+        summary: '可能有雪',
         wear: '冲锋衣+厚羽绒+抓绒+触屏手套+护耳帽+冰爪',
-        planTip: '1/4 为周一工作日（洛博/古墓馆闭馆），封山停运改走应天门/明堂/九洲池。',
-        discrepancy: '降雪预报有分歧：中国天气网景区站(10118090906A，非县城非金顶)12/26均报 -5~7°C，移动版「雨夹雪转雪」、PC版「晴」；不保证开索，前晚与清早必看景区通知。',
+        planTip: '1/4 为周一工作日（洛博/古墓馆闭馆），封山改走应天门/明堂/九洲池。',
+        discrepancy: '可能有雪 · 出发前查索道通知',
+        discrepancyDetail: '中国天气网老君山独立景区站（10118090906A，非县城非金顶）12/26均报 -5~7°C，移动版「雨夹雪转雪」、PC版「晴」，预报有分歧，不保证开索。前晚与清早请看景区官方公告。',
         city: { temp: '0~11°C', label: '晴 · 风16km/h' },
         county: { temp: '-3~7°C', label: '晴 · 栾川县城' },
         peak: { temp: '-13~-2°C', label: '晴 · 风6km/h · 雪0cm（Open-Meteo 最高海拔2217m估算）' },
@@ -739,9 +748,9 @@ window.FIELD_DATA = {
         target: '洛阳市区',
         wmo: 3,
         temp: '-2~6°C',
-        summary: '多云转阴冷',
+        summary: '多云偏冷',
         wear: '防风外套+保温杯，轻松返程',
-        planTip: '两源温度差3–4°C（天气网阴转多云 -5~2°C）；13:30 离店赴龙门站。',
+        planTip: '两源温度差3–4°C（中国天气网阴转多云 -5~2°C）；13:30 离店赴龙门站。',
         city: { temp: '-2~6°C', label: '多云 · 风18km/h · 中国天气网12/26：阴转多云 -5~2°C' },
         county: { temp: '-7~2°C', label: '阴 · 栾川县城' },
         peak: { temp: '-18~-8°C', label: '阴 · 按景区最高海拔2217m模型估算' },
@@ -757,7 +766,7 @@ window.FIELD_DATA = {
     depart: '15:54',
     arrive: '20:26',
     dur: '4h32m',
-    note: '未购票参考，请行前于 12306 核对',
+    note: '车次参考 · 以 12306 为准',
     checkUrl: 'https://kyfw.12306.cn/otn/leftTicket/init',
     timetableUrl: 'https://train.qunar.com/train/timetable/G666',
   },
@@ -773,37 +782,37 @@ window.FIELD_DATA = {
     { id: 'luoyi', name: '洛邑古城', short: '洛邑古城', kind: 'spot', lat: 34.685265, lon: 112.475802, days: ['d1'], area: '老城',
       gate: '北门（地铁1号线「洛邑古城站」）；免费，须提前「洛邑文旅」实名预约。',
       seq: '新潭湖/画桥 → 文峰塔（17:31日落）→ 蓝调亮灯（17:31–17:59）→ 光影秀/飞天',
-      cut: '晚点过 16:45 才出妆就舍日景和排队，直奔文峰塔抓蓝调+夜景。',
+      cut: '晚点过 16:45 才出妆就舍日景和排队，直奔文峰塔抓蓝调夜景。',
       photo: 'wenfeng_pagoda',
     },
     { id: 'lijing', name: '丽景门·西大街', short: '丽景门', kind: 'spot', lat: 34.683138, lon: 112.462317, days: ['d1'], area: '老城',
       gate: '地铁1号线「丽景门站」；街区免费（登楼另购）。',
       seq: '城洞灯笼 → 西大街老店 → 十字街外围感受氛围',
-      cut: '冷或归还时间紧直接跳过回店还衣。',
+      cut: '冷或归还时间紧可直接跳过，回店还衣吃热汤。',
       photo: 'drum_tower',
     },
     { id: 'yingtian', name: '应天门·明堂九洲池', short: '应天门', kind: 'spot', lat: 34.679026, lon: 112.451673, days: ['d2'], area: '西工/老城',
-      gate: '地铁1号线「应天门站」；北广场看外景免费（登楼约¥58–60，明堂天堂约¥90，九洲池约¥30，联票约¥99–110）。',
+      gate: '地铁1号线「应天门站」；北广场外景免费（登楼约¥58–60，明堂天堂约¥90，九洲池约¥30，联票约¥99–110）。',
       seq: '北广场中轴对称看巨阙灯光秀（约19:00/20:00场次以现场为准）',
-      cut: '晚间随缘，累了直接回酒店早睡蓄力老君山。',
+      cut: '晚间随缘，累了回酒店早睡。',
       photo: 'hero_yingtian_night',
     },
     { id: 'baima', name: '白马寺', short: '白马寺', kind: 'warn', lat: 34.724331, lon: 112.598136, days: ['d2'], area: '白马寺',
       gate: '南侧主山门唯一进出；冬令 08:00–17:30（17:00停入），¥35，「洛阳白马寺」分时段预约。',
       seq: '山门 → 天王殿 → 大雄宝殿 → 清凉台 → 齐云塔院 → 国际佛殿苑（印/缅/泰）',
-      cut: '赶时间压齐云塔院至 15 分，保大雄宝殿与国际佛殿苑。大佛殿/接引殿自 2026-08-16 围挡修缮。',
+      cut: '赶时间压齐云塔院至 15 分，保大雄宝殿与国际佛殿苑。大佛殿、接引殿自 2026-08-16 围挡修缮。',
       photo: 'baima_gate',
     },
-    { id: 'longmen_nw', name: '龙门石窟（西北进→东北出）', short: '龙门石窟', kind: 'warn', lat: 34.568553, lon: 112.469445, days: ['d2'], area: '龙门',
-      gate: '「西北服务区游客中心」进、东北服务区出！冬令 08:00开、16:30停售、17:00停检、18:00清场无夜游，¥90（电瓶车¥10单程）。',
-      seq: '大石门 → 潜溪寺 → 宾阳三洞 → 万佛洞 → 奉先寺（卢舍那大佛）→ 漫水桥东岸礼佛台（看体力）→ 东北出',
-      cut: '累或偏晚就看完奉先寺直接出园，不再过桥绕东山；勿摸黑留园。',
+    { id: 'longmen_nw', name: '龙门石窟（西北进，东北出）', short: '龙门石窟', kind: 'warn', lat: 34.568553, lon: 112.469445, days: ['d2'], area: '龙门',
+      gate: '西北服务区游客中心进、东北服务区出；冬令 08:00开、16:30停售、17:00停检、18:00清场无夜游，¥90（电瓶车单程¥10）。',
+      seq: '大石门 → 潜溪寺 → 宾阳三洞 → 万佛洞 → 奉先寺（卢舍那大佛）→ 体力够过漫水桥回看 → 东北出',
+      cut: '累或偏晚，看完奉先寺后直接按园内出口指引离园，不再绕东山。',
       photo: 'longmen_vairocana',
     },
     { id: 'longmen_fengxian', name: '奉先寺·卢舍那大佛', short: '奉先寺', kind: 'detail', lat: 34.552734, lon: 112.470184, days: ['d2'], area: '龙门',
       gate: '位于西山石窟南段，距大石门约 1.5 km。',
       seq: '下部平台仰拍大佛与天王群像 → 登阶近看细节',
-      cut: '全窟核心，优先保住。建议 14:30 前到达，15:00 后西崖渐入阴影。',
+      cut: '西山核心，建议 14:30 前到达，15:00 后西崖渐入阴影。',
       photo: 'longmen_vairocana',
     },
     { id: 'longmen_ne', name: '龙门石窟东北服务区（出口）', short: '东北出口', kind: 'detail', lat: 34.571042, lon: 112.481690, days: ['d2'], area: '龙门',
@@ -813,13 +822,13 @@ window.FIELD_DATA = {
       photo: 'longmen_overview',
     },
     { id: 'laojun_base', name: '老君山·云景/中灵索道下站', short: '老君山索道', kind: 'warn', lat: 33.736368, lon: 111.654549, days: ['d3'], area: '老君山',
-      gate: '直通车须直开「索道口停车场」（拒停大门票务中心多花¥40摆渡）。一级索道 15:30 停上行！',
+      gate: '上车前确认直达「索道口停车场」（避免停大门票务中心再加摆渡）。一级索道 15:30 停上行。',
       seq: '下站接满免费开水 → 一级索道(¥130往返) → 中天门 → 二级峰林索道(¥80往返)',
-      cut: '大风/雪停索即撤。距市区驾车 150.4km（直线约119km）。',
+      cut: '大风或雪停索即撤。距市区驾车 150.4km（直线约119km）。',
       photo: 'laojunshan_plank',
     },
     { id: 'laojun_top', name: '老君山金顶道观群', short: '老君山顶', kind: 'spot', lat: 33.720844, lon: 111.643645, days: ['d3'], area: '老君山',
-      gate: '无商业正餐街区（2217m 为景区最高海拔，道观群在高海拔山脊）；禁飞无人机/火种/竹木杖。救援 0379-66775268。',
+      gate: '由十里画屏/省力线登顶（2217m 为景区最高海拔，道观群在高海拔山脊）；禁飞无人机/火种/竹木杖。救援 0379-66775268。',
       seq: '十里画屏（套钢齿冰爪）→ 南天门 → 亮宝台/马道观景台 → 玉皇顶',
       cut: '保守按 ≥125 分从金顶下撤（16:30车 14:25前走，17:00车 14:55前走，19:30车 17:25前走）。',
       photo: 'laojunshan_plank',
@@ -827,7 +836,7 @@ window.FIELD_DATA = {
     { id: 'xigong', name: '西工小街', short: '西工小街', kind: 'spot', lat: 34.671601, lon: 112.440264, days: ['d1', 'd4'], area: '西工',
       gate: '地铁1号线「周王城广场站」步行可达。',
       seq: '小街锅贴 / 24h 小街天府 / 伴手礼牡丹饼',
-      cut: '返程日累了或时间紧可跳过，直接酒店附近吃。',
+      cut: '返程日累了或时间紧可跳过，在酒店附近吃。',
       photo: 'drum_tower',
     },
   ],
@@ -902,20 +911,20 @@ window.FIELD_DATA = {
       note: '不勾芡奶白醇厚，距西山很近，晚去好肉易售罄。',
       xhsKw: '洛阳 龙门 三旦羊肉汤 863号', srcLabel: '携程/百度游客实测反馈' },
     { id: 'f_mudanyan', name: '牡丹宴·洛阳菜博物馆', zone: '龙门/洛龙', lat: 34.657584, lon: 112.463564, approx: true,
-      addr: '洛龙区龙门大道与滨河南路交叉口附近',
+      addr: '洛龙区龙门大道与滨河南路交叉口附近（需乘车）',
       must: '跑马汤、生煎虾饼（体验式正餐）', price: '约 ¥80/人', hours: '午晚正餐',
       score: { total: 3.9, route: 3.8, rep: 3.8, feat: 4.2 },
-      note: '偏环境与换装打卡，重性价比优先老城管记或三旦。',
+      note: '偏环境与换装打卡，距石窟约9.9km，需乘车往返。',
       xhsKw: '洛阳 牡丹宴 洛阳菜博物馆 评价', srcLabel: '去哪儿公开攻略' },
   ],
 
   laojunSupply: {
-    title: '老君山山上无实测正餐推荐 · 补给方案',
+    title: '老君山补给方案（山上无收录正餐店）',
     items: [
-      '免费开水仅在游客中心与一级索道下站提供（中天门以上无），务必山下灌满保温杯。',
-      '自带高热量干粮：巧克力、能量棒、独立包装面包。',
-      '中天门与金顶周边小卖部有简餐泡面（价偏高易排队），仅作应急兜底。',
-      '下山返城可直奔 24h「小街天府」或酒店旁热汤面店回血。',
+      '免费开水仅在游客中心与一级索道下站提供（中天门以上无），山下务必灌满保温杯。',
+      '自带干粮：巧克力、能量棒、独立包装面包。',
+      '中天门与金顶周边小卖部有泡面简餐，仅作应急。',
+      '返城后可去 24h 小街天府或酒店附近热汤面店回血。',
     ],
   },
 
@@ -949,91 +958,95 @@ window.FIELD_DATA = {
     '必问6项：配饰披风是否全包？一客一洗能否验领口？晚点30–60分能否顺延？底片/精修数量？押金退还？内衬能否藏发热内衣+加绒裤？',
   ],
 
-  /* 4天图文路线与原地玩法详情（首页点开即看，无需跳Tab） */
+  /* 4天精简图文路线（收起态一步一图 + 一条短玩法/时长；细节全部原地展开） */
   days: {
     d1: {
-      date: '2027-01-02', label: '1/2', wk: '周六', theme: '抵洛 · 妆造 · 夜拍',
-      cue: { warn: false, icon: 'clock', text: '参考抵达 <strong>13:14</strong> 龙门站 · 日落 <strong>17:31</strong>（蓝调约至 17:59）' },
+      date: '2027-01-02', label: '1/2', wk: '周六', theme: '抵洛·妆造·夜拍',
+      cue: { warn: false, icon: 'clock', text: '13:14 抵站 · 日落 17:31' },
       stops: [
         {
           id: 's1_arr', placeId: 'lm_station', navOverride: '',
           when: '13:14', fixed: true, title: '洛阳龙门站',
-          gist: '参考抵达 · 选地铁或打车进老城/应天门片区',
-          stay: '出站 15–20分',
-          emblem: { icon: 'train', tint: 't-ice', label: '抵达' },
-          gate: '高铁出站层；地下接驳地铁2号线「龙门高铁站」（注意无龙门石窟站）。',
-          seq: '随人流跟「地铁/网约车」指示出站，留足出站步行与等车时间。',
+          gist: '参考抵达 · 出站进城',
+          stay: '15–20分',
+          emblem: { icon: 'train', tint: 't-ice' },
+          gate: '高铁出站层；地下接驳地铁2号线「龙门高铁站」。',
+          seq: '随指示出站，留足步行与等车时间。',
           photoSpot: '—',
-          cut: '行李多优先打车，省去 2 号线换 1 号线上下楼。',
-          nextLeg: { icon: 'metro', text: '地铁2转1 ¥3–4（35–42分）或打车 ¥30–42（25–40分）→ 片区放箱' },
-          nearFoods: [],
+          cut: '行李多优先打车（约¥30–42），省去换乘。',
+          leg: { icon: 'metro', short: '约35分' },
+          nextDetail: '地铁2号线转1号线 ¥3–4（35–42分）或打车 ¥30–42（25–40分）→ 片区放箱。',
+          nearEmptyNote: '车站 1.5km 内无收录老店，建议提前备餐或进城后吃。',
         },
         {
-          id: 's1_hanfu', placeId: 'luoyi', navOverride: '洛阳应天门地铁站',
-          when: '午后', fixed: false, title: '片区放箱 & 汉服妆造',
-          gist: '约 14:15 入城放箱 → 14:45 左右开妆选衣',
+          id: 's1_hanfu', placeId: 'yingtian', navOverride: '洛阳应天门地铁站',
+          when: '午后', fixed: false, title: '放箱与汉服妆造',
+          gist: '1.5–2h · 约 14:45 开妆',
           stay: '1.5–2h',
-          emblem: { icon: 'spark', tint: 't-rust', label: '妆造' },
-          gate: '先到预订酒店所在片区（未订先参考应天门/老城）放箱，再赴妆造店；3家实查候选见「工具」。',
-          seq: '验领口清洁 → 选厚明制马面裙/毛领披风（内藏发热内衣+加绒裤）→ 发型与头面定妆',
-          photoSpot: '店门口可先试拍光线，披风戴好防寒。',
-          cut: '若晚点或排队拖到 16:45 仍未出妆，直接省略室内摆拍，拎好披风去古城抓蓝调夜景！',
-          nextLeg: { icon: 'walk', text: '老城店步行可达古城北门（5–15分）；应天门片区地铁1号线2站' },
+          photo: 'yingtian_day',
+          gallery: [{ key: 'yingtian_day', cap: '应天门与老城片区（日景）' }],
+          gate: '先到预订酒店放箱（未订先参考应天门/老城片区），再赴妆造店；3家候选见「工具」。',
+          seq: '验领口清洁 → 选厚明制/毛领披风（内穿保暖衣裤）→ 发型头面定妆',
+          photoSpot: '店外顺手试拍光线，披风戴好防寒。',
+          cut: '晚点过 16:45 才出妆，跳过日景摆拍，直奔古城看蓝调夜景。',
+          leg: { icon: 'walk', short: '约10分' },
+          nextDetail: '老城店步行可达洛邑古城北门（5–15分）；应天门片区地铁1号线2站。',
+          openTip: '提前问清晚点顺延与 21:00 后归还时间，防隐形加价。',
           nearFoods: ['f_panxinyuan', 'f_guanji'],
-          openTip: '提前问清晚点顺延与 21:00+ 归还时间，防低价隐形加价。',
         },
         {
           id: 's1_luoyi', placeId: 'luoyi',
-          when: '傍晚', fixed: false, title: '洛邑古城 · 蓝调夜拍',
-          gist: '北门进 · 文峰塔/画桥/新潭湖 · 迟了直接夜景',
+          when: '傍晚', fixed: false, title: '洛邑古城夜拍',
+          gist: '1.5–2h · 蓝调 17:31–17:59',
           stay: '1.5–2h',
           photo: 'wenfeng_pagoda',
           gallery: [{ key: 'wenfeng_pagoda', cap: '洛邑古城 · 文峰塔' }],
-          gate: '北门进最顺（地铁1号线「洛邑古城站」）；免费但须「洛邑文旅」提前实名预约。',
-          seq: '16:45前已出妆：新潭湖/画桥 → 文峰塔（17:31日落）→ 蓝调初亮灯（17:31–17:59）→ 光影秀/飞天',
-          photoSpot: '新潭湖畔倒影拍文峰塔、廊檐暖灯下拍侧影；避开正门人群拥堵点。',
-          cut: '出妆晚于 16:45 就直接跳过日景和画桥排队，直奔文峰塔抓蓝调+夜景！限流改去丽景门。',
-          nextLeg: { icon: 'metro', text: '地铁1号线1站（或步行15–20分）→ 丽景门·西大街' },
-          nearFoods: ['f_guanji', 'f_panxinyuan', 'f_zhenbutong'],
+          gate: '北门进最顺（地铁1号线「洛邑古城站」）；免费须提前「洛邑文旅」实名预约。',
+          seq: '16:45前已出妆：新潭湖/画桥 → 文峰塔（17:31日落）→ 蓝调亮灯 → 光影秀/飞天',
+          photoSpot: '新潭湖畔拍文峰塔倒影，廊檐暖灯拍侧影。',
+          cut: '出妆偏晚就跳过画桥排队，直奔文峰塔抓蓝调夜景；限流改去丽景门。',
+          leg: { icon: 'metro', short: '约10分' },
+          nextDetail: '地铁1号线1站（或步行15–20分）→ 丽景门与西大街。',
         },
         {
           id: 's1_lijing', placeId: 'lijing',
-          when: '晚间可选', fixed: false, optional: true, title: '丽景门 · 西大街 & 暖胃晚饭',
-          gist: '免与1/3应天门重复 · 高记不翻汤/管记水席',
+          when: '晚间可选', fixed: false, optional: true, title: '丽景门与西大街',
+          gist: '40–60分 · 不翻汤、还衣',
           stay: '40–60分',
           photo: 'drum_tower',
           gallery: [{ key: 'drum_tower', cap: '老城街区（鼓楼实拍）' }],
-          gate: '地铁1号线「丽景门站」；街区免费（登城楼另购），避开晚高峰网约车横穿老城内街。',
+          gate: '地铁1号线「丽景门站」；街区免费（登城楼另购），避开晚高峰打车横穿老城内街。',
           seq: '城洞灯笼外景 → 西大街老店回温 → 还衣卸妆',
-          photoSpot: '门洞暖红灯笼仰拍；十字街只逛外围氛围，慎吃高价游客摊。',
-          cut: '冷、累或赶还衣直接跳过外景，还衣后吃碗热汤回酒店！',
-          nextLeg: { icon: 'eat', text: '晚餐选管记（20:30前到）/高记不翻汤，夜宵兜底24h小街天府' },
-          nearFoods: ['f_gaoji', 'f_dongji', 'f_guanji'],
+          photoSpot: '门洞暖红灯笼仰拍；十字街看氛围即可。',
+          cut: '冷、累或赶还衣就跳过外景，还衣后直接吃热汤回店。',
+          leg: { icon: 'eat', short: '晚餐' },
+          nextDetail: '管记水席（20:30前到）、高记不翻汤；晚归兜底 24h 小街天府。',
         },
       ],
     },
 
     d2: {
-      date: '2027-01-03', label: '1/3', wk: '周日', theme: '白马寺 · 龙门石窟',
-      cue: { warn: true, icon: 'alert', text: '龙门冬令 <strong>16:30停售 / 17:00停检 / 18:00清场</strong> 无夜游' },
+      date: '2027-01-03', label: '1/3', wk: '周日', theme: '白马寺·龙门石窟',
+      cue: { warn: true, icon: 'alert', text: '龙门 16:30停售 · 17:00停检 · 18:00清场' },
       stops: [
         {
           id: 's2_soup', placeId: 'luoyi', navOverride: '南关小碗牛肉汤总店',
-          when: '早晨', fixed: false, title: '热汤早餐（早起暖胃）',
-          gist: '南关小碗或马杰山牛肉汤 · 约 ¥15–25',
+          when: '早晨', fixed: false, title: '牛肉汤早饭',
+          gist: '30–40分 · 南关或酒店旁',
           stay: '30–40分',
-          emblem: { icon: 'eat', tint: 't-gold', label: '早餐' },
-          gate: '住老城步行喝南关小碗；去白马寺途中可顺路瀍河马杰山启明东路店。',
-          seq: '点小碗牛肉汤 + 饼丝/油旋（可免费续汤）→ 出发白马寺',
+          emblem: { icon: 'eat', tint: 't-gold' },
+          gate: '住老城步行南关小碗；去白马寺途中可顺路瀍河马杰山启明东路店。',
+          seq: '小碗牛肉汤配饼丝/油旋（约¥15–25，可免费续汤）→ 出发白马寺',
           photoSpot: '—',
-          cut: '睡晚了直接在酒店旁简餐解决，保 08:30–09:00 抵白马寺即可。',
-          nextLeg: { icon: 'taxi', text: '打车赴白马寺 15.6km（25–35分 ¥25–38）；早高峰留10分余量' },
-          nearFoods: ['f_nanguan', 'f_majieshan'],
+          cut: '睡晚就在酒店旁简餐，保 08:30–09:00 抵白马寺。',
+          leg: { icon: 'taxi', short: '约35分' },
+          nextDetail: '打车赴白马寺 15.6km（25–35分 ¥25–38），早高峰留10分余量。',
+          nearFoods: ['f_nanguan'],
         },
         {
           id: 's2_baima', placeId: 'baima',
           when: '上午', fixed: false, title: '白马寺',
-          gist: '南门进出 · 大雄宝殿/国际佛殿 · 大佛殿围挡',
+          gist: '2–2.5h · 大雄宝殿、国际佛殿',
           stay: '2–2.5h',
           photo: 'baima_gate',
           gallery: [
@@ -1042,47 +1055,47 @@ window.FIELD_DATA = {
             { key: 'baima_qiyun', cap: '白马寺 · 齐云塔' },
           ],
           gate: '南侧主山门唯一进出；冬令 08:00–17:30（17:00停入），¥35，「洛阳白马寺」分时段预约。',
-          seq: '山门 → 天王殿 →（远观围挡大佛殿）→ 大雄宝殿（元代夹纻造像）→ 清凉台 → 齐云塔院 → 印/缅/泰国际佛殿苑',
-          photoSpot: '红墙山门、齐云塔侧影、泰式金顶与缅式白塔异域对照光影。',
-          cut: '时间紧把齐云塔院压至 15 分，保大雄宝殿与三国佛殿苑。',
-          nextLeg: { icon: 'eat', text: '出山门就近午饭（清澜斋素食等），中午充分留足转场余量' },
-          nearFoods: ['f_qinglan', 'f_majieshan'],
-          openTip: '大佛殿、接引殿自 2026-08-16 起围挡封闭修缮（复核 0379-63789090）。',
+          seq: '山门 → 天王殿 →（远观围挡大佛殿）→ 大雄宝殿 → 清凉台 → 齐云塔院 → 印/缅/泰国际佛殿苑',
+          photoSpot: '红墙山门、齐云塔侧影、泰式金顶与缅式白塔。',
+          cut: '时间紧把齐云塔院压至 15 分，保大雄宝殿与国际佛殿苑。',
+          leg: { icon: 'eat', short: '午饭休整' },
+          nextDetail: '出山门就近吃午饭，连同转场预留约 2 小时。',
+          openTip: '大佛殿、接引殿自 2026-08-16 起围挡封闭修缮（0379-63789090）。',
         },
         {
           id: 's2_lunch', placeId: 'baima', navOverride: '清澜斋素食餐厅白马寺店',
-          when: '午间留白', fixed: false, title: '就近午饭 & 从容转场',
-          gist: '午饭休整 45–60分 + 首选打车直赴龙门西北门',
-          stay: '共约 1.5h',
-          emblem: { icon: 'taxi', tint: 't-ice', label: '转场' },
-          gate: '白马寺旁清澜斋素食自助（约¥40）或周边热餐；饭后定位「龙门石窟西北服务区游客中心」。',
-          seq: '安心吃热饭歇脚 → 12:00 前后叫车出发（约 25.9km），留足红灯与进园缓冲。',
+          when: '午间', fixed: false, title: '午饭与转场',
+          gist: '约 2 小时 · 含吃饭、车程、缓冲',
+          stay: '约 2 小时',
+          emblem: { icon: 'taxi', tint: 't-ice' },
+          gate: '寺旁清澜斋素食自助（约¥40）或周边简餐；饭后定位「龙门石窟西北服务区游客中心」。',
+          seq: '午饭休整 45–60分 → 打车转场 40–55分（25.9km）→ 步行进园与排队缓冲 15–20分',
           photoSpot: '—',
-          cut: '想省钱可改乘 2026-08-23 延长的 58 路直达公交（¥1.5，白马寺 06:15–19:00），但耗时 70–90 分，注意 16:30 停售！',
-          nextLeg: { icon: 'taxi', text: '首选打车 40–55分（¥45–65）直达西北游客中心；备 58 路公交' },
-          nearFoods: ['f_qinglan', 'f_sandan'],
+          cut: '想省钱可改 58 路直达公交（¥1.5，06:15–19:00），但耗时 70–90 分，需更早吃完出发以防错过 16:30 停售。',
+          leg: { icon: 'taxi', short: '约50分' },
+          nextDetail: '首选打车 ¥45–65 直达西北游客中心；备 58 路公交 ¥1.5。',
         },
         {
           id: 's2_longmen', placeId: 'longmen_nw',
-          when: '下午', fixed: false, title: '龙门石窟 · 西山奉先寺',
-          gist: '西北进东北出 · 卢舍那大佛优先 · 17:00停检',
+          when: '下午', fixed: false, title: '龙门石窟·西山奉先寺',
+          gist: '2.5–3h · 西北进、东北出',
           stay: '2.5–3h',
           photo: 'longmen_vairocana',
           gallery: [
             { key: 'longmen_vairocana', cap: '龙门石窟 · 奉先寺卢舍那大佛' },
             { key: 'longmen_overview', cap: '龙门石窟伊河两岸全景' },
           ],
-          gate: '「西北服务区游客中心」进、东北服务区出（景区¥90，电瓶车单程¥10省腿）。冬令 16:30停售/17:00停检/18:00清场无夜游。',
-          seq: '大石门 → 潜溪寺 → 宾阳三洞 → 万佛洞/莲花洞 → 奉先寺（14:30前光线佳）→ 体力够过漫水桥到东岸礼佛台回看全景 → 东北出',
-          photoSpot: '奉先寺下平台仰拍大佛与护法群像、东岸礼佛台伊河隔岸全景（避开 15:00 后西崖背阴）。',
-          cut: '累了或超过 15:15 就在奉先寺细看后直接出园，删去东山与礼佛台；切勿摸黑留园！',
-          nextLeg: { icon: 'taxi', text: '东北出口打车回城 30–40分（¥30–42），早走避开17:00–17:45高峰' },
-          nearFoods: ['f_sandan', 'f_mudanyan'],
+          gate: '西北服务区游客中心进、东北服务区出（¥90，电瓶车单程¥10省腿）。冬令 16:30停售、17:00停检、18:00清场无夜游。',
+          seq: '大石门 → 潜溪寺 → 宾阳三洞 → 万佛洞/莲花洞 → 奉先寺（14:30前光线佳）→ 体力允许再过桥回看 → 东北出',
+          photoSpot: '奉先寺下平台仰拍大佛；东岸礼佛台隔伊河拍全景（15:00 后西崖渐阴）。',
+          cut: '累了或偏晚，看完奉先寺后直接按园内出口指引离园，不再过桥绕东山。',
+          leg: { icon: 'taxi', short: '约35分' },
+          nextDetail: '东北出口打车回城 30–40分（¥30–42），早走避开 17:00–17:45 高峰。',
         },
         {
           id: 's2_yingtian', placeId: 'yingtian',
-          when: '晚间随缘', fixed: false, optional: true, title: '应天门北广场外景',
-          gist: '免费看灯光秀 · 累了直接早睡蓄力老君山',
+          when: '晚间可选', fixed: false, optional: true, title: '应天门外景',
+          gist: '30–45分 · 累了直接早睡',
           stay: '30–45分',
           photo: 'hero_yingtian_night',
           gallery: [
@@ -1090,133 +1103,138 @@ window.FIELD_DATA = {
             { key: 'yingtian_day', cap: '应天门日景（实拍）' },
           ],
           gate: '地铁1号线「应天门站」；北广场外景免费（登楼等另购）。',
-          seq: '北广场中轴对称拍巨阙（约19:00/20:00灯光秀以现场为准）',
+          seq: '北广场中轴对称看巨阙灯光秀（约19:00/20:00场次以现场为准）',
           photoSpot: '广场中轴线对称构图，穿厚羽绒拍完即撤。',
-          cut: '完全随缘！明日老君山早起极耗体力，犯困就跳过早睡。',
-          nextLeg: { icon: 'walk', text: '附近吃晚饭后回酒店，睡前复核明日老君山雪情与发车点' },
-          nearFoods: ['f_tianfu', 'f_guotie'],
+          cut: '随缘安排，明日老君山早起耗体力，困了就早睡。',
+          leg: { icon: 'walk', short: '回店' },
+          nextDetail: '睡前再核对一次明日老君山雪情与发车点。',
         },
       ],
     },
 
     d3: {
       date: '2027-01-04', label: '1/4', wk: '周一', theme: '老君山完整一天',
-      cue: { warn: true, icon: 'alert', text: '雪情有分歧 · <strong>15:30 停上行索道</strong> · 金顶退场 <strong>≥125分</strong>' },
+      cue: { warn: false, icon: 'clock', text: '15:30 停上行索道 · 金顶 ≥125分撤' },
       laojunPanel: true,
       stops: [
         {
           id: 's3_bus', placeId: 'laojun_base',
-          when: '清早', fixed: false, title: '正规直通车 → 索道口',
-          gist: '约 06:40 集合 · 直达停车场（拒伪直达加¥40）',
-          stay: '车程 2.5–3h',
-          emblem: { icon: 'bus', tint: 't-ice', label: '直通车' },
-          gate: '市区上车前书面确认：①直达云景/中灵索道口停车场 ②最晚返程发车时刻 ③暴雪封山全额退改。',
-          seq: '携实体身份证（提前7天预约）+ 保温杯 + 钢齿冰爪 + 干粮出发（150.4km）',
+          when: '清早', fixed: false, title: '直通车赴索道口',
+          gist: '2.5–3h · 约 06:40 集合',
+          stay: '2.5–3h',
+          emblem: { icon: 'bus', tint: 't-ice' },
+          gate: '上车前书面确认：①直达云景/中灵索道口停车场（避免大门票务中心换乘加¥40摆渡费）②最晚返程发车时刻 ③暴雪封山全额退改。',
+          seq: '携实体身份证（提前7天预约）、保温杯、冰爪、干粮出发（150.4km）',
           photoSpot: '—',
-          cut: '前晚/清早若发大风暴雪封山通知，立刻取消上山，改走下方「封山室内备选」。',
-          nextLeg: { icon: 'cable', text: '抵达下站先灌满免费开水（中天门以上无），穿好冰爪再上行' },
+          cut: '前晚或清早发封山停运通知，改走下方「封山室内备选」。',
+          leg: { icon: 'cable', short: '约40分' },
+          nextDetail: '下站先灌满免费开水（中天门以上无），穿好冰爪再乘索道。',
           supply: true,
         },
         {
           id: 's3_cable', placeId: 'laojun_base',
-          when: '上午', fixed: false, title: '两级索道 & 路线二选一',
-          gist: '一级¥130往返 + 二级¥80往返 · A画屏 / B省力',
+          when: '上午', fixed: false, title: '两级索道，画屏或省力',
+          gist: '约 2h · 15:30 停上行',
           stay: '约 2–2.5h',
-          photo: 'laojunshan_plank',
-          gallery: [{ key: 'laojunshan_plank', cap: '老君山高空栈道（实拍）' }],
-          gate: '云景/中灵一级并行（15:30停上行），中天门转二级峰林索道；冬季徒步线雨雪全关。',
-          seq: 'A线：十里画屏（慢走1.5–2h防暗冰）→ 南天门 → 金顶；B线（省力）：13:30后/膝痛走现场省力折返线',
-          photoSpot: '十里画屏绝壁雪松云海（走内侧栏杆，禁翻越结冰护栏）。',
-          cut: '风大停二级索道或能见度差即在中天门停步下撤。禁飞无人机、禁火种/竹木杖。',
-          nextLeg: { icon: 'walk', text: '抵金顶山脊，注意风口极寒与手机保暖' },
+          emblem: { icon: 'cable', tint: 't-pine' },
+          gate: '云景/中灵一级索道（¥130往返，15:30停上行），中天门转二级峰林索道（¥80往返）；冬季徒步线雨雪全关。',
+          seq: 'A线十里画屏（慢走1.5–2h）→ 南天门 → 金顶；B线省力：13:30后/膝痛走现场省力折返线',
+          photoSpot: '绝壁雪松云海，走内侧栏杆防暗冰。',
+          cut: '风大停二级索道或能见度极差，即在中天门停步下撤。禁飞无人机、禁火种/竹木杖。',
+          leg: { icon: 'walk', short: '约20分' },
+          nextDetail: '抵金顶山脊，注意风口极寒与手机保暖。',
           supply: true,
         },
         {
           id: 's3_top', placeId: 'laojun_top',
-          when: '≥125分退场', fixed: true, title: '金顶道观群 & 下撤核算',
-          gist: '亮宝台/玉皇顶 · 16:30车 14:25前撤',
+          when: '≥125分撤', fixed: true, title: '金顶与下撤',
+          gist: '16:30车 14:25前走',
           stay: '拍照 40–60分',
-          emblem: { icon: 'mountain', tint: 't-rust', label: '金顶' },
-          gate: '由十里画屏/省力线登顶（2217m 为景区最高海拔，道观群在高海拔山脊）；救援 0379-66775268。',
-          seq: '亮宝台/马道观景台 → 老君庙/玉皇顶 → 严格按直通车发车时间倒推 ≥125 分开始下撤',
-          photoSpot: '亮宝台回望金顶群建筑；手机放内袋保温（勿直接贴暖宝宝加热！），拍完回避风廊回温。',
-          cut: '看亮灯需「亮灯+拍10分+125分下撤+末班索道+接车」全部满足（17:50亮需20:05+车，默认直通车不等）；遇长队/冰雪再提前，听现场！',
-          nextLeg: { icon: 'bus', text: '原路下索道至停车场返城（2.5–3h），回市区吃热饭回血' },
+          photo: 'laojunshan_plank',
+          gallery: [{ key: 'laojunshan_plank', cap: '老君山高空栈道（实拍）' }],
+          gate: '由十里画屏或省力线登顶（2217m 为景区最高海拔，道观群位于高海拔山脊）；救援 0379-66775268。',
+          seq: '亮宝台/马道观景台 → 老君庙/玉皇顶 → 按直通车发车时间倒推 ≥125 分开始下撤',
+          photoSpot: '亮宝台回望金顶群；手机放内袋保温（勿直接贴暖宝宝加热！），拍完回避风廊回温。',
+          cut: '想看亮灯须同时满足「亮灯+拍10分+125分下撤+下行索道末班+接车」（17:50亮需 20:05+ 车，直通车默认不等）；遇长队或冰雪再提前。',
+          leg: { icon: 'bus', short: '返程约3h' },
+          nextDetail: '原路乘索道下山至停车场返城。',
           supply: true,
         },
         {
           id: 's3_alt', placeId: 'yingtian',
-          when: '晚间 / 封山', fixed: false, optional: true, title: '回城热饭 · 封山室内备选',
-          gist: '周一洛博/古墓馆闭馆 · 封山改明堂/九洲池',
+          when: '晚间 / 封山', fixed: false, optional: true, title: '回城热饭或室内备选',
+          gist: '明堂九洲池 · 周一部分闭馆',
           stay: '灵活',
           photo: 'mingtang_tiantang',
-          gallery: [{ key: 'mingtang_tiantang', cap: '明堂天堂（封山室内替补参考）' }],
-          gate: '正常返城直奔西工 24h 小街天府暖胃；若遇暴雪封山，1/4 为工作日（部分博物馆闭馆），改走应天门/明堂天堂/九洲池室内联票。',
-          seq: '晚间整理 1/5 行李并再次确认酒店退房免费寄存',
-          photoSpot: '明堂天堂暖光室内外景。',
-          cut: '正常登完山太累就吃顿近店热汤早点休息。',
-          nextLeg: { icon: 'eat', text: '24h 小街天府或酒店附近热汤面' },
-          nearFoods: ['f_tianfu', 'f_guotie'],
+          gallery: [{ key: 'mingtang_tiantang', cap: '明堂天堂（封山室内替补）' }],
+          gate: '正常下山直奔 24h 小街天府暖胃；若遇暴雪封山，周一洛博/古墓馆闭馆，改走应天门、明堂天堂、九洲池。',
+          seq: '晚间收拾 1/5 行李，再次确认酒店退房免费寄存',
+          photoSpot: '明堂天堂室内外暖光。',
+          cut: '正常登完山太累，就近吃热汤早点休息。',
+          leg: { icon: 'eat', short: '热饭' },
+          nextDetail: '酒店附近热汤面，或西工 24h 小街天府。',
         },
       ],
     },
 
     d4: {
-      date: '2027-01-05', label: '1/5', wk: '周二', theme: '轻松返程 · G666',
+      date: '2027-01-05', label: '1/5', wk: '周二', theme: '轻松返程·G666',
       cue: null,
       returnBox: true,
       stops: [
         {
           id: 's4_wake', placeId: 'luoyi', navOverride: '南关小碗牛肉汤总店',
-          when: '09–11点', fixed: false, title: '自然醒 & 牛肉汤',
-          gist: '不赶任何必去景点 · 喝碗热汤收拾行李',
+          when: '09–11点', fixed: false, title: '自然醒，喝牛肉汤',
+          gist: '轻松留白 · 收拾行李',
           stay: '1.5–2h',
-          emblem: { icon: 'eat', tint: 't-gold', label: '早午' },
-          gate: '住老城周边可步行南关小碗牛肉汤；住西工/应天门就近喝汤即可，不必远跑。',
-          seq: '睡醒清点身份证原件、冰爪、充电器 → 暖胃早午汤配饼丝',
+          emblem: { icon: 'eat', tint: 't-gold' },
+          gate: '住老城可步行南关小碗牛肉汤；住西工/应天门就近喝汤，不必远跑。',
+          seq: '清点身份证原件、冰爪、充电器 → 暖胃早午汤配饼丝',
           photoSpot: '—',
-          cut: '想多睡就取消出门喝汤，直接整理下楼退房。',
-          nextLeg: { icon: 'walk', text: '回酒店办理退房并寄存行李' },
-          nearFoods: ['f_nanguan', 'f_majieshan'],
+          cut: '想多睡就略过出门喝汤，直接收拾退房。',
+          leg: { icon: 'walk', short: '回酒店' },
+          nextDetail: '回酒店办理退房并寄存行李。',
+          nearFoods: ['f_nanguan'],
         },
         {
           id: 's4_bag', placeId: 'yingtian', navOverride: '洛阳应天门地铁站',
-          when: '11–12点', fixed: false, title: '退房 · 酒店寄存行李',
-          gist: '提前确认免费寄存 · 拿好寄存牌再出门',
+          when: '11–12点', fixed: false, title: '退房寄存行李',
+          gist: '提前确认免费寄存',
           stay: '15–20分',
-          emblem: { icon: 'bag', tint: 't-pine', label: '寄存' },
-          gate: '请提前一天向酒店前台确认退房后可免费寄存大件行李（不再去车站折腾寄存）。',
-          seq: '交房卡 → 存箱领牌 → 核对 13:30 前回店拿箱留出余量',
+          emblem: { icon: 'bag', tint: 't-pine' },
+          gate: '提前一天向酒店前台确认退房后免费寄存大件行李（不再去车站寄存）。',
+          seq: '交房卡 → 存箱领牌 → 预留 13:30 前回店取箱时间',
           photoSpot: '—',
-          cut: '如酒店不能寄存，改为退房后早点去附近咖啡/餐厅带箱轻歇。',
-          nextLeg: { icon: 'metro', text: '时间富余可去西工小街吃午饭/买牡丹饼；累就在酒店附近吃' },
-          nearFoods: [],
+          cut: '若酒店不支持寄存，退房后直接去附近带箱轻歇。',
+          leg: { icon: 'metro', short: '约15分' },
+          nextDetail: '时间宽裕去西工小街吃午饭买牡丹饼；累就在酒店附近吃。',
         },
         {
           id: 's4_xigong', placeId: 'xigong',
-          when: '12–13:15', fixed: false, optional: true, title: '西工小街午餐 / 牡丹饼',
-          gist: '可跳过 · 留意留出返回酒店取箱时间',
+          when: '12–13:15', fixed: false, optional: true, title: '西工小街午餐',
+          gist: '锅贴、牡丹饼 · 留取箱时间',
           stay: '45–60分',
-          emblem: { icon: 'eat', tint: 't-gold', label: '可选' },
-          gate: '地铁1号线「周王城广场站」；锅贴排队久可直接打包或改吃 24h 小街天府。',
-          seq: '牛肉锅贴/小街天府热食 → 顺手买牡丹饼伴手礼 → 最迟 13:15 起身回酒店',
+          emblem: { icon: 'eat', tint: 't-gold' },
+          gate: '地铁1号线「周王城广场站」；锅贴排长队可打包或改吃小街天府。',
+          seq: '午餐热食 → 顺手买牡丹饼 → 最迟 13:15 起身回酒店',
           photoSpot: '—',
-          cut: '累了或排队过长立刻跳过，在酒店附近速吃；12:50 未吃上就打包保 13:30 出发！',
-          nextLeg: { icon: 'taxi', text: '返回酒店取齐行李，准备 13:30 赴高铁站' },
-          nearFoods: ['f_guotie', 'f_tianfu'],
+          cut: '累或排队久就跳过，在酒店附近吃；12:50 未吃上就打包保 13:30 出发。',
+          leg: { icon: 'taxi', short: '返店取箱' },
+          nextDetail: '返回酒店取齐行李，准备 13:30 赴高铁站。',
         },
         {
           id: 's4_train', placeId: 'lm_station',
-          when: '13:30出发', fixed: true, title: '取行李打车 → 龙门站 G666',
-          gist: '约 14:30 到站安检 · 15:54 发 → 上海虹桥 20:26',
+          when: '13:30', fixed: true, title: '取箱赴站，乘 G666',
+          gist: '约 14:30 到站 · 15:54 发',
           stay: '提前约84分',
-          emblem: { icon: 'train', tint: 't-ice', label: '返程' },
-          gate: '确认全部行李已取齐再上车；老城/应天门打车赴洛阳龙门站约 25–40 分（¥30–42）。',
-          seq: '13:30 酒店出发 → 14:30 左右抵站 → 安检候车 → G666（15:54→20:26，4h32m）',
+          emblem: { icon: 'train', tint: 't-ice' },
+          gate: '确认全部行李取齐再上车；老城/应天门打车赴洛阳龙门站约 25–40 分（¥30–42）。',
+          seq: '13:30 酒店出发 → 14:30 左右抵站安检 → G666（15:54→上海虹桥 20:26，4h32m）',
           photoSpot: '—',
-          cut: '本车次为未购票参考，务必提前在 12306 核对车次、检票口与余票变化。',
-          nextLeg: { icon: 'train', text: '抵达上海虹桥（约 20:26）' },
-          nearFoods: [],
+          cut: '车次参考 · 以 12306 为准，行前核对车次、检票口与余票变化。',
+          leg: { icon: 'train', short: '4h32m' },
+          nextDetail: '抵达上海虹桥（约 20:26）。',
+          nearEmptyNote: '车站 1.5km 内无收录老店，可在市区吃完或提前备点干粮带上车。',
         },
       ],
     },
@@ -1239,7 +1257,7 @@ window.FIELD_DATA = {
     { tag: '天气分歧', title: '中国天气网·老君山景区站（PC版：晴）', url: 'https://www.weather.com.cn/weather15d/10118090906A.shtml' },
     { tag: '实时源', title: 'Open-Meteo 数值预报（支持联网刷新）', url: 'https://open-meteo.com/' },
     { tag: '车次', title: '12306 余票核对入口（2027-01-05）', url: 'https://kyfw.12306.cn/otn/leftTicket/init' },
-    { tag: '车次', title: 'G666 时刻表参考（未购票）', url: 'https://train.qunar.com/train/timetable/G666' },
+    { tag: '车次', title: 'G666 时刻表参考', url: 'https://train.qunar.com/train/timetable/G666' },
     { tag: '龙门官方', title: '龙门石窟冬令开放（16:30停售/17:00停检/18:00清场）', url: 'https://lmsk.cn/Pwxx' },
     { tag: '龙门官方', title: '龙门东北服务区小件寄存 0379-69920437', url: 'https://lmsk.cn/lxxx' },
     { tag: '58路', title: '2026-08-23起 58路直达龙门石窟（¥1.5 备选）', url: 'https://www.sina.cn/news/detail/5334727697630951.html' },
@@ -2072,25 +2090,26 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
     renderToday();
   }
 
+  const MAX_NEAR_M = 1500; // 附近严格限定约 1.5km 直线距离内，绝不把 9.9km 远店凑成“附近”
+
   function resolveNearFoods(stop, pl) {
-    if (stop.supply) return { supply: true, list: [] };
+    if (stop.supply) return { supply: true, list: [], emptyNote: '' };
+    let candidates = [];
     if (Array.isArray(stop.nearFoods) && stop.nearFoods.length) {
-      return {
-        supply: false,
-        list: stop.nearFoods.map(fid => {
-          const f = D.foods.find(x => x.id === fid);
-          if (!f) return null;
-          const dist = pl ? haversineM(pl.lat, pl.lon, f.lat, f.lon) : 0;
-          return { f, dist };
-        }).filter(Boolean),
-      };
+      candidates = stop.nearFoods.map(fid => {
+        const f = D.foods.find(x => x.id === fid);
+        if (!f) return null;
+        const dist = pl ? haversineM(pl.lat, pl.lon, f.lat, f.lon) : 0;
+        return { f, dist };
+      }).filter(Boolean).filter(x => x.dist <= MAX_NEAR_M);
+    } else if (pl) {
+      candidates = D.foods
+        .map(f => ({ f, dist: haversineM(pl.lat, pl.lon, f.lat, f.lon) }))
+        .filter(x => x.dist <= MAX_NEAR_M)
+        .sort((a, b) => a.dist - b.dist)
+        .slice(0, 3);
     }
-    if (!pl) return { supply: false, list: [] };
-    const list = D.foods
-      .map(f => ({ f, dist: haversineM(pl.lat, pl.lon, f.lat, f.lon) }))
-      .sort((a, b) => a.dist - b.dist)
-      .slice(0, 3);
-    return { supply: false, list };
+    return { supply: false, list: candidates, emptyNote: stop.nearEmptyNote || '' };
   }
 
   function renderToday() {
@@ -2127,15 +2146,16 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
         </div>
         ${w.discrepancy ? `<div class="wx-warn">${ico('alert')}<span>${esc(w.discrepancy)}</span></div>` : ''}
         <details class="wx-more">
-          <summary>三地对照与来源（${esc(st.wxStatus)}）${ico('chev')}</summary>
+          <summary>详情</summary>
           <div class="wx-cols">
             <div><small>洛阳市区</small><b>${esc(w.city.temp)}</b></div>
             <div><small>栾川县城</small><b>${esc(w.county.temp)}</b></div>
             <div><small>山顶估算</small><b>${esc(w.peak.temp)}</b></div>
           </div>
+          ${w.discrepancyDetail ? `<p style="font-size:11px;color:#7c2716;margin-top:5px;line-height:1.45">${esc(w.discrepancyDetail)}</p>` : ''}
           <p style="font-size:11px;color:var(--ink-2);margin-top:5px;line-height:1.45">${esc(w.city.label)}<br>${esc(w.peak.label)}<br>${esc(w.planTip)}</p>
           <div class="wx-meta-foot">
-            <span>${esc(st.wx.fetchedAt)} · 中长期低置信度</span>
+            <span>${esc(st.wxStatus)} · ${esc(st.wx.fetchedAt)}</span>
             <a href="${esc(st.day === 'd3' ? 'https://m.weather.com.cn/mweather15d/10118090906A.shtml' : 'https://m.weather.com.cn/mweather15d/101180901.shtml')}" target="_blank" rel="noopener">中国天气网 ↗</a>
           </div>
         </details>
@@ -2146,7 +2166,6 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
       <div class="day-cue ${dayObj.cue.warn ? 'is-warn' : ''}">
         <div class="day-cue-left">${ico(dayObj.cue.icon)}<span>${dayObj.cue.text}</span></div>
         ${dayObj.laojunPanel ? `<a href="https://www.laojunshan.cn/nd.jsp?groupId=-1&id=1938" target="_blank" rel="noopener">手绘图 ↗</a>` : ''}
-        ${dayObj.returnBox ? `<a href="${esc(D.returnTrain.checkUrl)}" target="_blank" rel="noopener">12306 ↗</a>` : ''}
       </div>
     ` : '';
 
@@ -2168,12 +2187,9 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
       const isOpen = st.openStopId === s.id;
       const thumbHtml = (s.photo && P[s.photo])
         ? `<div class="stop-thumb"><img src="${P[s.photo]}" alt="${esc(s.title)}" /></div>`
-        : `<div class="stop-thumb emblem ${esc((s.emblem && s.emblem.tint) || '')}">${ico((s.emblem && s.emblem.icon) || 'pin')}<span>${esc((s.emblem && s.emblem.label) || '')}</span></div>`;
+        : `<div class="stop-thumb emblem ${esc((s.emblem && s.emblem.tint) || '')}">${ico((s.emblem && s.emblem.icon) || 'pin')}</div>`;
 
       const near = resolveNearFoods(s, pl);
-      const foodChip = near.supply
-        ? `<span>${ico('alert')}山下补给</span>`
-        : (near.list.length ? `<span>${ico('eat')}附近${near.list.length}家</span>` : '');
 
       let detailHtml = '';
       if (isOpen) {
@@ -2189,7 +2205,7 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
         const ljInner = (s.id === 's3_cable' || s.id === 's3_top') ? `
           <div class="lj-compact">
             <div class="lj-routes">
-              <div class="lj-r"><b>A 线 · 十里画屏</b>经典绝壁峰林 1.5–2h，必套钢齿冰爪走内侧栏防暗冰。</div>
+              <div class="lj-r"><b>A 线 · 十里画屏</b>经典绝壁峰林 1.5–2h，套钢齿冰爪走内侧栏防暗冰。</div>
               <div class="lj-r"><b>B 线 · 省力折返</b>13:30 后上中天门、膝痛或暗冰严重时走现场省力线。</div>
             </div>
             <table class="lj-retreat" aria-label="金顶保守下撤时间表">
@@ -2207,12 +2223,12 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
 
         const nearHtml = near.supply ? `
           <div class="inline-food">
-            <div class="inline-food-head"><span>${ico('eat')} 山上无实店 · 补给方案</span></div>
+            <div class="inline-food-head"><span>${ico('eat')} 山上补给</span></div>
             <div class="if-sub">${D.laojunSupply.items.map(t => '· ' + esc(t)).join('<br>')}</div>
           </div>
         ` : (near.list.length ? `
           <div class="inline-food">
-            <div class="inline-food-head"><span>${ico('eat')} 附近吃什么（直线距离 · 自评分）</span></div>
+            <div class="inline-food-head"><span>${ico('eat')} 附近食店（≤1.5km 直线）</span><button type="button" class="if-more-btn" data-gotab="food">全部食店 ›</button></div>
             <div class="inline-food-list">
               ${near.list.map(({ f, dist }) => `
                 <div class="if-item">
@@ -2220,7 +2236,7 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
                     <b>${esc(f.name)}</b>
                     <span class="if-score">${f.score.total}</span>
                   </div>
-                  <div class="if-sub">${dist ? `直线 ${fmtDist(dist)} · ` : ''}${esc(f.price)} · 必点：${esc(f.must.split('、').slice(0, 2).join('/'))}</div>
+                  <div class="if-sub">${dist ? `直线 ${fmtDist(dist)}（实际步行以导航为准） · ` : ''}${esc(f.price)} · 必点：${esc(f.must.split('、').slice(0, 2).join('/'))}</div>
                   <div class="if-links">
                     <a href="${amapMarkerUrl(f.name, f.lat, f.lon)}" target="_blank" rel="noopener">高德路线 ↗</a>
                     <a href="${xhsSearchUrl(f.xhsKw)}" target="_blank" rel="noopener">小红书搜索 ↗</a>
@@ -2230,33 +2246,38 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
               `).join('')}
             </div>
           </div>
-        ` : '');
+        ` : (near.emptyNote ? `
+          <div class="inline-food">
+            <div class="inline-food-head"><span>${ico('eat')} 附近食店</span><button type="button" class="if-more-btn" data-gotab="food">全部食店 ›</button></div>
+            <div class="if-sub">${esc(near.emptyNote)}</div>
+          </div>
+        ` : ''));
 
         detailHtml = `
           <div class="stop-detail">
             <div class="guide-grid">
-              ${s.openTip ? `<div class="g-row"><span class="g-lbl">重要提醒</span><span class="g-val is-warn">${esc(s.openTip)}</span></div>` : ''}
+              ${s.openTip ? `<div class="g-row"><span class="g-lbl">提示</span><span class="g-val is-warn">${esc(s.openTip)}</span></div>` : ''}
               <div class="g-row"><span class="g-lbl">由哪进出</span><span class="g-val">${esc(s.gate)}</span></div>
               <div class="g-row"><span class="g-lbl">步行顺序</span><span class="g-val">${esc(s.seq)}</span></div>
               ${s.photoSpot && s.photoSpot !== '—' ? `<div class="g-row"><span class="g-lbl">拍照位</span><span class="g-val">${esc(s.photoSpot)}</span></div>` : ''}
               <div class="g-row"><span class="g-lbl">停留建议</span><span class="g-val">${esc(s.stay)}</span></div>
               <div class="g-row"><span class="g-lbl">迟了/累了</span><span class="g-val is-cut">${esc(s.cut)}</span></div>
-              ${s.nextLeg ? `<div class="g-row"><span class="g-lbl">下一站</span><span class="g-val">${esc(s.nextLeg.text)}</span></div>` : ''}
+              ${s.nextDetail ? `<div class="g-row"><span class="g-lbl">下一站</span><span class="g-val">${esc(s.nextDetail)}</span></div>` : ''}
             </div>
-            ${ljInner}
-            ${nearHtml}
             <div class="stop-acts">
               ${navUrl ? `<a class="btn pri" href="${navUrl}" target="_blank" rel="noopener">${ico('nav')}${s.navOverride ? '导航片区' : '高德导航'} ↗</a>` : ''}
               <button type="button" class="btn" data-copy="${esc(copyTarget)}">${ico('copy')}复制</button>
               ${galBtn}
-              ${pl ? `<button type="button" class="btn soft" data-gomap="${esc(pl.id)}">${ico('mapPinSm')}地图视角</button>` : ''}
+              ${pl ? `<button type="button" class="btn soft" data-gomap="${esc(pl.id)}">${ico('mapPinSm')}地图</button>` : ''}
             </div>
+            ${ljInner}
+            ${nearHtml}
           </div>
         `;
       }
 
-      const legHtml = (idx < dayObj.stops.length - 1 && s.nextLeg) ? `
-        <div class="leg"><span class="leg-chip">${ico(s.nextLeg.icon)}<span>${esc(s.nextLeg.text)}</span></span></div>
+      const legHtml = (idx < dayObj.stops.length - 1 && s.leg) ? `
+        <div class="leg">${ico(s.leg.icon)}<span class="leg-txt">${esc(s.leg.short)}</span></div>
       ` : '';
 
       return `
@@ -2269,12 +2290,6 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
                 <span class="stop-name">${esc(s.title)}</span>
               </div>
               <div class="stop-gist">${esc(s.gist)}</div>
-              <div class="stop-meta">
-                <span>${ico('clock')}${esc(s.stay)}</span>
-                ${s.photoSpot && s.photoSpot !== '—' ? `<span>${ico('photo')}拍点</span>` : ''}
-                ${foodChip}
-                ${s.optional ? `<span class="m-opt">可跳过</span>` : ''}
-              </div>
             </div>
             <span class="stop-chev">${ico('chev')}</span>
           </button>
@@ -2288,10 +2303,6 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
       ${wxHtml}
       ${cueHtml}
       ${retBar}
-      <div class="route-head">
-        <h2>${esc(dayObj.theme)}</h2>
-        <span>点卡片展开玩法与附近食店</span>
-      </div>
       <div class="route-flow">${stopsHtml}</div>
     `;
     const rbtn = $('wxRefreshBtn'); if (rbtn) rbtn.onclick = refreshWeather;
@@ -2317,13 +2328,26 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
     if (p.area === '老君山') {
       nearHtml = `<div class="wx-warn" style="background:var(--gold-bg);color:#6e4b15">${ico('eat')}<span><strong>${esc(D.laojunSupply.title)}</strong><br>${D.laojunSupply.items.slice(0,2).map(i => '· ' + esc(i)).join('<br>')}</span></div>`;
     } else {
-      const nearest = D.foods.map(f => ({ f, dist: haversineM(p.lat, p.lon, f.lat, f.lon) })).sort((a, b) => a.dist - b.dist).slice(0, 3);
-      nearHtml = `<div style="font-size:11px;font-weight:700;color:var(--grey);margin-top:6px">附近 3 家实查食店（直线距离 · 点击互定位）</div>
-      <div class="near-list">${nearest.map(({ f, dist }) => `
-        <button type="button" class="near-item" data-pickfood="${esc(f.id)}">
-          <div><b>${esc(f.name)}</b><small>直线 ${fmtDist(dist)} · ${esc(f.price)} · ${esc(f.must.split('、')[0])}</small></div>
-          <span class="score-pill">${f.score.total}</span>
-        </button>`).join('')}</div>`;
+      const nearest = D.foods
+        .map(f => ({ f, dist: haversineM(p.lat, p.lon, f.lat, f.lon) }))
+        .filter(x => x.dist <= MAX_NEAR_M)
+        .sort((a, b) => a.dist - b.dist)
+        .slice(0, 3);
+      if (nearest.length) {
+        nearHtml = `<div style="font-size:11px;font-weight:700;color:var(--grey);margin-top:6px">附近实查食店（≤1.5km 直线 · 步行以导航为准）</div>
+        <div class="near-list">${nearest.map(({ f, dist }) => `
+          <button type="button" class="near-item" data-pickfood="${esc(f.id)}">
+            <div><b>${esc(f.name)}</b><small>直线 ${fmtDist(dist)} · ${esc(f.price)} · ${esc(f.must.split('、')[0])}</small></div>
+            <span class="score-pill">${f.score.total}</span>
+          </button>`).join('')}</div>`;
+      } else {
+        const msg = p.id === 'lm_station'
+          ? '车站 1.5km 内无收录老店，建议提前备餐或进城吃。'
+          : (p.id === 'longmen_fengxian'
+            ? '园区内无收录老店，西北门外 578m 有三旦羊肉汤。'
+            : '1.5km 内无收录老店，可在「吃喝」查看城内 12 家。');
+        nearHtml = `<div style="font-size:11.5px;color:var(--grey);margin-top:6px">${esc(msg)}</div>`;
+      }
     }
     sheet.innerHTML = `
       <div class="sheet-head"><div><span class="pill ice">${esc(p.area)}</span><h3 style="margin-top:2px">${esc(p.name)}</h3></div>${p.photo && P[p.photo] ? `<button type="button" class="btn soft" data-lb="${p.photo}" data-cap="${esc(p.name)}">${ico('image')}实拍</button>` : ''}</div>
@@ -2559,6 +2583,8 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
     if (gm) { switchTab('map', { type: 'place', id: gm.dataset.gomap }); return; }
     const pf = e.target.closest('[data-pickfood]');
     if (pf) { switchTab('map', { type: 'food', id: pf.dataset.pickfood }); return; }
+    const gt = e.target.closest('[data-gotab]');
+    if (gt) { switchTab(gt.dataset.gotab); return; }
     const fz = e.target.closest('[data-fz]');
     if (fz) { st.foodZone = fz.dataset.fz; renderFoodTab(); return; }
     const cp = e.target.closest('[data-copy]');
