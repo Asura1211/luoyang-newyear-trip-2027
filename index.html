@@ -633,16 +633,6 @@ svg.wx-svg { width: 32px; height: 32px; flex: 0 0 auto; display: block; }
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-.amap-bar {
-  position: fixed; left: 50%; bottom: calc(var(--bar-h) + env(safe-area-inset-bottom, 0px) + 10px);
-  transform: translateX(-50%); width: min(680px, calc(100% - 24px)); z-index: 95;
-  background: var(--surface); color: var(--ink); border: 1px solid var(--azure-line);
-  border-radius: 14px; padding: 10px 12px; font-size: 12px; box-shadow: var(--shadow-md);
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
-}
-.amap-bar[hidden] { display: none; }
-.amap-bar .ab-acts { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-
 .modal {
   position: fixed; inset: 0; z-index: 120; background: rgba(18, 34, 46, 0.88);
   display: none; flex-direction: column; padding: 14px;
@@ -775,7 +765,6 @@ svg.wx-svg { width: 32px; height: 32px; flex: 0 0 auto; display: block; }
     <div class="modal-cap" id="modalCap"></div>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <div class="amap-bar" id="amapBar" hidden role="region" aria-label="高德网页版备用"></div>
 
   <script>/* 洛阳元旦四天三晚·随行版（2027.01.02–01.05）匿名公开参考行程数据 */
 window.FIELD_DATA = {
@@ -925,12 +914,12 @@ window.FIELD_DATA = {
   ],
 
   /* 12 家实查美食分店（真实平台核验快照日期：2026-12-27） */
-  foodEvidenceNote: '口碑与原帖快照 2026-12-27：12 家店共 24 篇小红书实核原帖（每店首篇主推，赞藏评为快照互动量非餐厅评分，3 篇未显示评论数已标「评未显示」，分店或攻略热度不等同总店口碑；3 篇视频走 video_feed、21 篇图文走 item，网页优先按完整原题搜索以避开 /explore 404）；点评官方菜单相册 8/12（数字为菜单图数非点赞），携程门店评分 8/12。',
+  foodEvidenceNote: '口碑与原帖快照 2026-12-27：12 家店共 24 篇小红书实核原帖（每店首篇主推，赞藏评为快照互动量非餐厅评分，3 篇未显示评论数已标「评未显示」，分店或攻略热度不等同总店口碑；3 篇视频走 video_feed、21 篇图文走 item，网页优先按完整原题搜索以避开 /explore 404）；大众点评已核数字门店 8/12（手机点「点评门店」直接发起 App 门店页，其余 4 家 App 内按店名搜店；桌面保留原链接，菜单相册网页备用收在「更多」），携程门店评分 8/12。',
   foods: [
     { id: 'f_nanguan', name: '河洛郑波·南关小碗牛肉汤（总店）', shortName: '南关小碗牛肉汤', zone: '老城/洛邑古城', lat: 34.677446, lon: 112.477245, approx: true,
       addr: '老城区校场街与九都东路交叉口南40米（167号，高德 B017B0QBBK）',
       must: '小碗牛肉汤、油旋/饼丝、焦炸丸子', price: '¥15–25/人', hours: '05:30–13:00/15:00（早市为主）',
-      dpUrl: 'https://www.dianping.com/shop/15959523/photos', dpMenuCnt: 38,
+      dpShopId: '15959523', dpUrl: 'https://www.dianping.com/shop/15959523/photos', dpMenuCnt: 38,
       ctrip: { score: '4.4', count: 22, url: 'https://gs.ctrip.com/html5/you/foods/fooddetail/198/7412381.html' },
       note: '可免费续汤；下午收摊勿跑空。',
       xhsKw: '洛阳 南关小碗牛肉汤 总店',
@@ -938,7 +927,7 @@ window.FIELD_DATA = {
     { id: 'f_majieshan', name: '清真马杰山牛肉汤馆', shortName: '马杰山牛肉汤', zone: '老城', lat: 34.696765, lon: 112.500874, approx: false,
       addr: '瀍河区启明东路235号（距白马寺方向顺路）',
       must: '牛肉汤配饼丝', price: '¥15–28/人', hours: '早间至午初',
-      dpUrl: 'https://www.dianping.com/shop/6183047/photos', dpMenuCnt: 32,
+      dpShopId: '6183047', dpUrl: 'https://www.dianping.com/shop/6183047/photos', dpMenuCnt: 32,
       ctrip: { score: '4.3', count: 37, url: 'https://gs.ctrip.com/html5/you/foods/fooddetail/0/15451423.html' },
       hoursWarn: '12/25 起暂停营业（复业待确认），出发前先核实',
       pausedAlert: '实拍 12/25 起暂停营业，复业待确认（勿当正常营业首推）',
@@ -948,7 +937,7 @@ window.FIELD_DATA = {
     { id: 'f_guanji', name: '管记水席老店（仙果市街店）', shortName: '管记水席老店', zone: '老城/洛邑古城', lat: 34.682503, lon: 112.470446, approx: false,
       addr: '老城区仙果市街12号（老集菜市场南约200m）',
       must: '连汤肉片、焦炸丸子、牡丹燕菜（单点）', price: '¥35–60/人', hours: '11:00–21:00',
-      dpUrl: 'https://www.dianping.com/shop/2384215/photos', dpMenuCnt: 101,
+      dpShopId: '2384215', dpUrl: 'https://www.dianping.com/shop/2384215/photos', dpMenuCnt: 101,
       ctrip: { score: '3.5', count: 203, url: 'https://gs.ctrip.com/html5/you/foods/fooddetail/2/106822.html' },
       note: '大众平价水席，酸辣勾芡，环境较简陋。',
       xhsKw: '洛阳 管记水席老店 仙果市街',
@@ -956,7 +945,7 @@ window.FIELD_DATA = {
     { id: 'f_zhenbutong', name: '真不同饭店（中州东路店）', shortName: '真不同饭店', zone: '老城/洛邑古城', lat: 34.684370, lon: 112.471041, approx: false,
       addr: '老城区中州东路359号（以高德 B0FFGSG4JX 为准；携程标393号）',
       must: '牡丹燕菜、连汤肉片（单点2–3道）', price: '¥80–120/人', hours: '10:00–14:00 / 17:00–21:00',
-      dpUrl: 'https://www.dianping.com/shop/558146/photos', dpMenuCnt: 79,
+      dpShopId: '558146', dpUrl: 'https://www.dianping.com/shop/558146/photos', dpMenuCnt: 79,
       ctrip: { score: '4.0', count: 320, url: 'https://gs.ctrip.com/html5/you/foods/fooddetail/2035835/4926390.html' },
       note: '百年老字号，评价两极，勿点24道全席。',
       xhsKw: '洛阳 真不同饭店 中州东路',
@@ -964,7 +953,7 @@ window.FIELD_DATA = {
     { id: 'f_gaoji', name: '高记清香园绝味不翻汤', shortName: '高记不翻汤', zone: '老城/丽景门', lat: 34.682667, lon: 112.469072, approx: true,
       addr: '老城区西大街195号（书亦烧仙草旁）',
       must: '招牌不翻汤、焦炸丸子', price: '¥12–20/人', hours: '08:30–22:00',
-      dpUrl: 'https://www.dianping.com/shop/5713317/photos', dpMenuCnt: 7,
+      dpShopId: '5713317', dpUrl: 'https://www.dianping.com/shop/5713317/photos', dpMenuCnt: 7,
       ctrip: { score: '4.2', count: 105, url: 'https://gs.ctrip.com/html5/you/foods/fooddetail/198/4926399.html' },
       note: '胡椒酸辣极暖寒，夜拍完回温合适。',
       xhsKw: '洛阳 高记清香园不翻汤 西大街',
@@ -989,7 +978,7 @@ window.FIELD_DATA = {
     { id: 'f_guotie', name: '西工饭庄快餐厅（西工小街店·小街锅贴）', shortName: '西工小街锅贴', zone: '西工/应天门', lat: 34.671601, lon: 112.440264, approx: false,
       addr: '西工区西工小街内（地铁1号线「周王城广场站」）',
       must: '招牌猪肉/牛肉锅贴、桂花汤圆', price: '¥15–30/人', hours: '08:00–22:00',
-      dpUrl: 'https://www.dianping.com/shop/l1jeOLKZl19YZ7eL/photos', dpMenuCnt: 58,
+      dpShopId: '18313816', dpUrl: 'https://www.dianping.com/shop/l1jeOLKZl19YZ7eL/photos', dpMenuCnt: 58,
       extraLink: { label: 'Trip 页', url: 'https://tw.trip.com/restaurant/china/luoyang/detail/xiaojie-163665/' },
       note: '非遗冰花底酥脆；排队久就打包带走。',
       xhsKw: '洛阳 西工小街锅贴',
@@ -997,7 +986,7 @@ window.FIELD_DATA = {
     { id: 'f_tianfu', name: '小街天府（西工总店）', shortName: '小街天府', zone: '西工/应天门', lat: 34.6722, lon: 112.4396, approx: true,
       addr: '西工区西工小街与人民东路交叉口东约90m（百货楼后）',
       must: '担担面、糖醋麻辣小土豆、美玲粥、涮牛肚', price: '¥20–35/人', hours: '24小时营业',
-      dpUrl: 'https://www.dianping.com/shop/1892092/photos', dpMenuCnt: 70,
+      dpShopId: '1892092', dpUrl: 'https://www.dianping.com/shop/1892092/photos', dpMenuCnt: 70,
       ctrip: { score: '4.0', count: 25, url: 'https://gs.ctrip.com/html5/you/foods/fooddetail/2089244/15451327.html' },
       note: '自助扫码极稳，夜宵或返程午间兜底救星。',
       xhsKw: '洛阳 小街天府 西工',
@@ -1015,7 +1004,7 @@ window.FIELD_DATA = {
       addr: '洛龙区龙门大道863号（龙门地热宾馆内）',
       must: '羊肉汤配现烤馍/饼丝', price: '¥20–35/人', hours: '早市',
       hoursWarn: '携程标 05:30–11:30，下午到石窟可能已收摊',
-      dpUrl: 'https://www.dianping.com/shop/19010169/photos', dpMenuCnt: 9,
+      dpShopId: '19010169', dpUrl: 'https://www.dianping.com/shop/19010169/photos', dpMenuCnt: 9,
       ctrip: { score: '4.0', count: 7, lowSample: true, url: 'https://gs.ctrip.com/html5/you/foods/fooddetail/1445020/7414494.html' },
       note: '距西山较近，出发前先核当日营业。',
       xhsKw: '洛阳 龙门 李家三旦羊肉汤',
@@ -2291,7 +2280,7 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
   };
 })();
 </script>
-  <script>/* 洛阳元旦四天三晚·随行版 交互逻辑（实时定位找吃店 + 真实平台依据 + 官方高德直开） */
+  <script>/* 洛阳元旦四天三晚·随行版 交互逻辑（实时定位找吃店 + 真实平台依据 + 高德/点评直开） */
 (function () {
   const D = window.FIELD_DATA;
   const P = window.FIELD_PHOTOS || {};
@@ -2503,33 +2492,13 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
     return { web, ios: web, android: web, mode: m };
   }
 
-  function showAmapFallback(name, webUrl, tipText) {
-    const bar = $('amapBar');
-    bar.innerHTML = `
-      <span>${esc(tipText || `未打开高德 App？可手动用网页版「${name}」`)}</span>
-      <span class="ab-acts">
-        <a class="btn pri" href="${esc(webUrl)}" target="_blank" rel="noopener">网页版高德 ↗</a>
-        <button type="button" class="btn" id="abCopy">复制地点</button>
-        <button type="button" class="btn" id="abClose">关闭</button>
-      </span>
-    `;
-    bar.hidden = false;
-    $('abCopy').onclick = () => copyText(name);
-    $('abClose').onclick = () => { bar.hidden = true; };
-  }
-
   function handleAmapClick(name, lat, lon, mode, evt) {
     const env = detectEnv();
     const links = buildAmapLinks(name, lat, lon, mode);
-    if (!env.isMobile) return; // 桌面保留普通 <a href=webUrl> 正常打开网页版
+    if (!env.isMobile || env.isWeChat) return; // 桌面保留网页版链接；微信走官方 uri.amap.com，无网页自制提示条
     if (evt) evt.preventDefault();
-    if (env.isWeChat) {
-      showAmapFallback(name, links.web, '微信内限制直开 App，请复制地点或用网页版：');
-      return;
-    }
     const schemeUrl = env.isIOS ? links.ios : links.android;
-    // 真实手势同步尝试唤起一次，无后台定时重定向，返回页面不重复跳
-    showAmapFallback(name, links.web, `正在尝试打开高德（${mode === 'walk' ? '步行' : '驾车'}），若未拉起：`);
+    // 真实手势同步尝试唤起一次，无后台定时重定向、无网页提示条
     try { window.location.href = schemeUrl; } catch (e) {}
   }
 
@@ -2547,6 +2516,27 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
   }
   function dpSearchUrl(kw) {
     return `https://www.dianping.com/search/keyword/162/0_${encodeURIComponent(kw)}`;
+  }
+  function getDpMeta(f) {
+    const rawId = String((f && f.dpShopId) || '').trim();
+    const verifiedNumeric = /^\d+$/.test(rawId);
+    const kw = (f && (f.dpSearchKw || f.name)) || '';
+    if (verifiedNumeric) {
+      return {
+        verified: true,
+        appUrl: `dianping://shopinfo?id=${rawId}`,
+        webUrl: f.dpUrl || `https://www.dianping.com/shop/${rawId}/photos`,
+        btnLabel: '点评门店',
+        webLabel: f.dpMenuCnt ? `点评网页菜图(${f.dpMenuCnt}) ↗` : '点评网页版 ↗',
+      };
+    }
+    return {
+      verified: false,
+      appUrl: `dianping://searchshoplist?cityid=162&keyword=${encodeURIComponent(kw)}`,
+      webUrl: dpSearchUrl(kw),
+      btnLabel: '点评搜店',
+      webLabel: '点评网页搜店 ↗',
+    };
   }
   function nearbyFoodAmapUrl() {
     // 不拼用户 GPS 坐标进外链，高德 App 内打开周边搜餐饮
@@ -2948,15 +2938,15 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
 
     // 主操作：固定 3 个大触区按钮（>=44px），彻底解除密集小字误触
     const navBtn = amapAnchor(f.name, f.lat, f.lon, mode || 'walk', '高德去这里', 'act-btn pri');
-    const dpBtn = f.dpUrl
-      ? `<a class="act-btn dp" href="${esc(f.dpUrl)}" target="_blank" rel="noopener">点评菜图${f.dpMenuCnt ? `(${f.dpMenuCnt})` : ''}</a>`
-      : `<a class="act-btn dp" href="${dpSearchUrl(f.dpSearchKw || f.name)}" target="_blank" rel="noopener">点评搜店</a>`;
+    const dp = getDpMeta(f);
+    const dpBtn = `<a class="act-btn dp" href="${esc(dp.webUrl)}" target="_blank" rel="noopener" data-dpapp="${esc(dp.appUrl)}">${dp.btnLabel}</a>`;
     const xhsMainBtn = lead
       ? `<a class="act-btn xhs" href="${esc(xhsWebSearchUrl(lead.title))}" target="_blank" rel="noopener" data-xhsapp="${esc(xhsNoteAppUrl(lead))}" data-xhstip="正在打开小红书${lead.kind === 'video' ? '视频' : '原帖'}（若未拉起请展开「更多」按原题搜或复制原题）">小红书${lead.kind === 'video' ? '视频' : '原帖'}</a>`
       : `<a class="act-btn xhs" href="${esc(xhsWebSearchUrl(f.xhsKw))}" target="_blank" rel="noopener" data-xhsapp="${esc(xhsAppSearchUrl(f.xhsKw))}" data-xhstip="正在打开小红书搜店（若未拉起请点「网页搜」或「复制店名」）">小红书搜店</a>`;
 
-    // 二级收起：原帖兜底 / 更多原帖 / 复制 / 地图 / 外部佐证（非评分）
+    // 二级收起：点评网页备用 / 原帖兜底 / 更多原帖 / 复制 / 地图 / 外部佐证（非评分）
     const moreItems = [];
+    moreItems.push(`<a href="${esc(dp.webUrl)}" target="_blank" rel="noopener">${esc(dp.webLabel)}</a>`);
     if (lead) {
       moreItems.push(`<a href="${esc(xhsWebSearchUrl(lead.title))}" target="_blank" rel="noopener">按原题搜 ↗</a>`);
       moreItems.push(`<button type="button" data-copy="${esc(lead.title)}">复制原题</button>`);
@@ -3261,7 +3251,7 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
   function mapNearRightTag(f) {
     if (f.pausedAlert) return '暂停待确认';
     if (f.ctrip) return '携程 ' + esc(f.ctrip.score);
-    if (f.dpUrl) return '点评菜图';
+    if (getDpMeta(f).verified) return '点评门店';
     return '看店';
   }
 
@@ -3573,7 +3563,7 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
             <strong>隐私说明：</strong>实时定位坐标仅在浏览器内存中用于本地距离计算与蓝点显示，不上传服务器、不缓存、不拼进高德或其他外链。
           </p>
           <p style="background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber-line);padding:8px 10px;border-radius:9px;font-size:11.5px">
-            <strong>餐馆口碑与原帖覆盖（2026-12-27）：</strong>12 店共 24 篇小红书实核原帖（每店首篇主推，赞藏评为 12/27 快照互动量非餐厅评分，3 篇未显示评论数已标「评未显示」，分店或综合攻略热度不等同总店口碑；3 篇视频走 video_feed、21 篇图文走 item；网页纯 ID /explore 链接可能 404，默认优先按完整原题搜索并保留复制原题与搜店兜底）；大众点评官方菜单相册直链 8/12（数字为菜单图数非点赞）；携程门店评分/评价数 8/12（三旦 7 评、牡丹宴 3 评已标低样本）。以下 3 条为外部文章转引（未打开原帖、不写赞评）：
+            <strong>餐馆口碑与原帖覆盖（2026-12-27）：</strong>12 店共 24 篇小红书实核原帖（每店首篇主推，赞藏评为 12/27 快照互动量非餐厅评分，3 篇未显示评论数已标「评未显示」，分店或综合攻略热度不等同总店口碑；3 篇视频走 video_feed、21 篇图文走 item；网页纯 ID /explore 链接可能 404，默认优先按完整原题搜索并保留复制原题与搜店兜底）；大众点评已核数字门店 8/12（手机点「点评门店」直接发起 dianping://shopinfo?id=，西工小街锅贴已核实对应数字 ID 18313816；其余 4 家走 App 精确店名搜索；桌面保留原链接，菜单相册网页备用收在「更多」）；携程门店评分/评价数 8/12（三旦 7 评、牡丹宴 3 评已标低样本）。以下 3 条为外部文章转引（未打开原帖、不写赞评）：
           </p>
           ${D.xhsRefs.map(r => `<div style="padding:4px 0;border-bottom:1px dashed var(--line-soft)">${esc(r.title)}：<a href="${esc(r.xhs)}" target="_blank" rel="noopener">XHS原链 ↗</a> · <a href="${esc(r.via)}" target="_blank" rel="noopener">${esc(r.viaLabel)} ↗</a></div>`).join('')}
           ${D.sources.map(s => `<div style="padding:4px 0;border-bottom:1px dashed var(--line-soft)"><span class="pill" style="margin-right:5px">${esc(s.tag)}</span>${esc(s.title)} <a href="${esc(s.url)}" target="_blank" rel="noopener">↗</a></div>`).join('')}
@@ -3671,6 +3661,19 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
     const amapEl = e.target.closest('a[data-amap="1"]');
     if (amapEl) {
       handleAmapClick(amapEl.dataset.aname, Number(amapEl.dataset.alat) || 0, Number(amapEl.dataset.alon) || 0, amapEl.dataset.amode, e);
+      return;
+    }
+    const dpEl = e.target.closest('a[data-dpapp]');
+    if (dpEl) {
+      const env = detectEnv();
+      if (!env.isMobile) return; // 桌面保留普通网页链接
+      e.preventDefault();
+      if (env.isWeChat) {
+        toast('微信内限制直开点评 App，请用浏览器打开或展开「更多」');
+        return;
+      }
+      // 真实手势直接唤起点评 App，不自动跳转网页或登录页
+      try { window.location.href = dpEl.dataset.dpapp; } catch (err) {}
       return;
     }
     const xhsEl = e.target.closest('a[data-xhsapp]');
