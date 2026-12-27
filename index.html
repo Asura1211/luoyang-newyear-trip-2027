@@ -521,6 +521,40 @@ svg.wx-svg { width: 40px; height: 40px; flex: 0 0 auto; display: block; }
 .loc-status-acts { display: flex; flex-wrap: wrap; gap: 6px; }
 .loc-status-acts .btn { min-height: 26px; padding: 3px 9px; font-size: 11.5px; }
 
+.act-trio {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 8px;
+}
+.act-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+  min-height: 40px; padding: 6px 5px; border-radius: 10px;
+  font-size: 12px; font-weight: 650; text-decoration: none; text-align: center;
+  border: 1px solid var(--line); background: var(--paper); color: var(--ink);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.act-btn.pri { background: var(--ink); border-color: var(--ink); color: #fffaf0; }
+.act-btn.dp { background: #fdf6e9; border-color: #e4c997; color: #92400e; }
+.act-btn.xhs { background: #fdf2f4; border-color: #ebc2cb; color: #be123c; }
+.act-btn:active { opacity: 0.85; }
+
+.more-acts { margin-top: 5px; }
+.more-acts summary {
+  font-size: 11px; color: var(--grey); font-weight: 600; cursor: pointer;
+  list-style: none; display: inline-flex; align-items: center; gap: 3px; padding: 2px 2px;
+}
+.more-acts summary::-webkit-details-marker { display: none; }
+.more-acts-body {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px;
+  margin-top: 4px; padding: 6px 8px; border-radius: 8px; background: #f8f4ec;
+  font-size: 11.5px;
+}
+.more-acts-body a, .more-acts-body button { color: var(--rust); font-weight: 600; text-decoration: none; padding: 0; }
+.more-note { width: 100%; font-size: 10.5px; color: var(--grey); line-height: 1.4; }
+
+.ev-fold { background: #faf6ee; border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; }
+.ev-fold summary { font-size: 11.5px; color: var(--grey); font-weight: 650; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+.ev-fold summary::-webkit-details-marker { display: none; }
+.ev-fold p { font-size: 11px; color: var(--ink-2); margin-top: 5px; line-height: 1.48; }
+
 .ref-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 11px; color: var(--grey); margin-top: 2px; }
 .rating-badge {
   display: inline-flex; align-items: center; gap: 3px;
@@ -528,11 +562,6 @@ svg.wx-svg { width: 40px; height: 40px; flex: 0 0 auto; display: block; }
   background: var(--gold-bg); color: #734c10; white-space: nowrap;
 }
 .rating-badge.is-none { background: var(--soft); color: var(--grey); font-weight: 550; }
-.link-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 5px; font-size: 11px; line-height: 1.45; }
-.link-row a, .link-row button { color: var(--rust); font-weight: 600; text-decoration: none; padding: 0; }
-.link-row .lnk-nav { color: var(--ink); font-weight: 700; }
-.link-row .lnk-dp { color: #b45309; }
-.link-row .lnk-xhs { color: #be123c; }
 
 .amap-bar {
   position: fixed; left: 50%; bottom: calc(var(--bar-h) + env(safe-area-inset-bottom, 0px) + 10px);
@@ -957,13 +986,15 @@ window.FIELD_DATA = {
       addr: '老城区西大街4号（近丽景门内）',
       must: '擀面皮、面筋（可微辣）', price: '¥10–15/人', hours: '日间至晚间',
       dpUrl: '', dpSearchKw: '董记擀面皮 西大街',
-      note: '酸辣筋香，冬季可搭不翻汤热食。同分店未抓到实时平台分。',
+      corroborate: { label: '新浪旧文·西大街4号', url: 'https://k.sina.com.cn/article_6445993589_180360e7500100980o.html' },
+      note: '酸辣筋香，冬季可搭不翻汤热食。',
       xhsKw: '洛阳 董记擀面皮 西大街' },
     { id: 'f_panxinyuan', name: '泮甡园酱肉（民主街66号）', shortName: '泮甡园酱肉', zone: '老城/洛邑古城', lat: 34.686718, lon: 112.478484, approx: true,
       addr: '老城区民主街66号（洛邑古城北门旁）',
       must: '酱肘子、酱牛肉夹现打烧饼', price: '¥25–40/人', hours: '日间（早/午买）',
       dpUrl: '', dpSearchKw: '泮甡园酱肉 民主街',
       extraLink: { label: 'Trip 页', url: 'https://hk.trip.com/restaurant/china/luoyang/detail/restaurant-36346941/' },
+      corroborate: { label: '河南广电实访·民主街', url: 'https://www.hntv.tv/ms/article/1/1186456093904211968' },
       note: '烧饼夹肉方便垫饥或带上车。',
       xhsKw: '洛阳 泮甡园酱肉 民主街' },
     { id: 'f_guotie', name: '西工饭庄快餐厅（西工小街店·小街锅贴）', shortName: '西工小街锅贴', zone: '西工/应天门', lat: 34.671601, lon: 112.440264, approx: false,
@@ -985,15 +1016,16 @@ window.FIELD_DATA = {
       must: '素食自助（热菜、粥品、杂粮）', price: '约 ¥40/人', hours: '午市为主',
       dpUrl: '', dpSearchKw: '清澜斋素食 白马寺',
       extraLink: { label: 'HappyCow', url: 'https://www.happycow.net/reviews/qinglanzhai-vegetarian-restaurant-luoyang-439770' },
+      corroborate: { label: '门面参考·西广场81号', url: 'https://zhongyouke.com/en/p/21537' },
       note: '紧邻白马寺，逛完就近吃热素食省心。',
       xhsKw: '洛阳 清澜斋素食 白马寺' },
     { id: 'f_sandan', name: '龙门李家三旦羊肉汤馆', shortName: '三旦羊肉汤', zone: '龙门', lat: 34.5735, lon: 112.4675, approx: true,
       addr: '洛龙区龙门大道863号（龙门地热宾馆内）',
-      must: '羊肉汤配现烤馍/饼丝', price: '¥20–35/人', hours: '05:30–11:30（携程标注）',
-      hoursWarn: '携程标 05:30–11:30，主行程下午到石窟可能已收摊，勿专程跑空！',
+      must: '羊肉汤配现烤馍/饼丝', price: '¥20–35/人', hours: '早市',
+      hoursWarn: '携程标 05:30–11:30，下午到石窟可能已收摊',
       dpUrl: 'https://www.dianping.com/shop/19010169/photos', dpMenuCnt: 9,
       ctrip: { score: '4.0', count: 7, lowSample: true, url: 'https://gs.ctrip.com/html5/you/foods/fooddetail/1445020/7414494.html' },
-      note: '距西山很近但早市为主，下午到请先核营业。',
+      note: '距西山较近，出发前先核当日营业。',
       xhsKw: '洛阳 龙门 李家三旦羊肉汤' },
     { id: 'f_mudanyan', name: '牡丹宴·洛阳菜发起者·正宗水席（应天门洛邑古城店）', shortName: '牡丹宴水席', zone: '龙门/洛龙', lat: 34.657584, lon: 112.463564, approx: true,
       addr: '洛龙区龙门大道与滨河南路交叉口路北（近洛阳博物馆，勿混古墓博物馆店）',
@@ -2269,6 +2301,10 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
     loc.errCode = 0; loc.errMsg = '';
     loc.outOfArea = false; loc.firstCentered = false;
     st.sortByNear = false;
+    if (st.mapSelType === 'nearme' || st.mapSelType === 'locfallback') {
+      st.mapSelType = 'place';
+      st.mapSelId = (D.days[st.day].stops.find(s => s.placeId) || {}).placeId || 'luoyi';
+    }
     if (mapCtrl) mapCtrl.setState({ userLoc: null });
     updateLocateUi();
     if (st.tab === 'map') renderMapSheet();
@@ -2291,14 +2327,21 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
     if (mapCtrl) {
       mapCtrl.setState({ userLoc: { lat: loc.lat, lon: loc.lon, acc: loc.acc } });
       if (!loc.outOfArea && (!loc.firstCentered || loc.following)) {
+        const isFirst = !loc.firstCentered;
         loc.firstCentered = true;
         loc.following = true;
+        if (isFirst) st.mapSelType = 'nearme'; // 仅首次定位直切「离我最近」，后续绝不抢用户选店
         mapCtrl.focusLL(loc.lon, loc.lat, !mapCtrl.getState().z || mapCtrl.getState().z < 13.5 ? 14.2 : undefined);
+      } else if (loc.outOfArea && st.mapSelType !== 'food' && st.mapSelType !== 'manual') {
+        st.mapSelType = 'locfallback';
       }
     }
     updateLocateUi();
-    // 更新附近距离但不重置视角或覆盖当前选店
-    if (st.tab === 'map') updateMapDistancesOrSheet();
+    // 后续 GPS 刷新仅更新距离列表，绝不覆盖用户手动选的店或重置视角
+    if (st.tab === 'map') {
+      if (st.mapSelType === 'nearme' || st.mapSelType === 'locfallback') renderMapSheet();
+      else updateMapDistancesOrSheet();
+    }
     if (st.tab === 'food' && st.sortByNear) renderFoodTab();
   }
 
@@ -2310,6 +2353,7 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
     if (loc.errCode === 1) loc.errMsg = '定位权限被拒绝（未开启位置权限），可改用选景点或手动选点找附近。';
     else if (loc.errCode === 3) loc.errMsg = '定位超时，室内或信号弱可点重试，或改选景点。';
     else loc.errMsg = '暂无法获取位置，请检查定位开关或改用选景点。';
+    st.mapSelType = 'locfallback';
     updateLocateUi();
     if (st.tab === 'map') renderMapSheet();
     if (st.tab === 'food') renderFoodTab();
@@ -2368,6 +2412,8 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
     const pill = $('mapLocPill');
     if (!pill) return;
     if (!loc.active && !loc.manualPin) { pill.hidden = true; return; }
+    // 底栏已展示定位提示卡片时，不再在地图上重复遮挡显示同款文案
+    if ((loc.errCode || loc.outOfArea) && st.mapSelType === 'locfallback') { pill.hidden = true; return; }
     pill.hidden = false;
     pill.classList.remove('is-warn');
     if (loc.errCode) {
@@ -2442,6 +2488,7 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
         onPickCoord: (lat, lon) => {
           loc.pickMode = false;
           loc.manualPin = { lat, lon, label: '自选点' };
+          st.mapSelType = 'manual';
           mapCtrl.setState({ pickMode: false, manualPin: loc.manualPin });
           $('btnPickMode') && $('btnPickMode').classList.remove('is-pick');
           updateLocateUi();
@@ -2449,7 +2496,9 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
           toast('已设为参考点，附近已按 1.5km 更新');
         },
         onSelect: (type, id) => {
+          loc.following = false; // 用户主动点了景点/食店，停止自动拉回蓝点
           st.mapSelType = type; st.mapSelId = id;
+          updateLocateUi();
           renderMapSheet();
           mapCtrl.setState({ selType: type, selId: id });
         },
@@ -2459,31 +2508,48 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
   }
   function setFitBtn(id) { ['btnFitDay', 'btnFitAll', 'btnFitNear'].forEach(k => $(k).classList.toggle('pri', k === id)); }
 
-  /* ===== 真实平台口碑 + 统一外链组件 ===== */
+  /* ===== 真实平台口碑 + 3 大触控主按钮 + 收起二级操作 ===== */
   function foodRatingBadge(f) {
     if (f.ctrip) {
       const low = f.ctrip.lowSample || f.ctrip.count < 10 ? ' · 低样本' : '';
-      return `<a class="rating-badge" href="${esc(f.ctrip.url)}" target="_blank" rel="noopener" title="携程实时评分快照 2026-12-27">携程 ${esc(f.ctrip.score)} · ${f.ctrip.count}评${low} ↗</a>`;
+      return `<a class="rating-badge" href="${esc(f.ctrip.url)}" target="_blank" rel="noopener" title="携程评分快照 2026-12-27">携程 ${esc(f.ctrip.score)} · ${f.ctrip.count}评${low} ↗</a>`;
     }
     if (f.extraLink) {
       return `<a class="rating-badge is-none" href="${esc(f.extraLink.url)}" target="_blank" rel="noopener">${esc(f.extraLink.label)} ↗</a>`;
     }
-    return `<span class="rating-badge is-none">暂无实时分</span>`;
+    return `<span class="rating-badge is-none">暂无平台分</span>`;
   }
 
   function foodProofLinks(f, mode, showMapBtn) {
+    // 主操作：固定 3 个大触区按钮（>=40px），彻底解除密集小字误触
+    const navBtn = amapAnchor(f.name, f.lat, f.lon, mode || 'walk', '高德去这里', 'act-btn pri');
     const dpBtn = f.dpUrl
-      ? `<a class="lnk-dp" href="${esc(f.dpUrl)}" target="_blank" rel="noopener">点评菜图${f.dpMenuCnt ? `(${f.dpMenuCnt})` : ''} ↗</a>`
-      : `<a class="lnk-dp" href="${dpSearchUrl(f.dpSearchKw || f.name)}" target="_blank" rel="noopener">点评搜店 ↗</a>`;
-    const xhsNoteBtn = f.xhsNote
-      ? `<a class="lnk-xhs" href="${esc(f.xhsNote.web)}" target="_blank" rel="noopener" data-xhsapp="${esc(f.xhsNote.app)}" title="${esc(f.xhsNote.tip)}">${esc(f.xhsNote.label)} ↗</a>`
-      : '';
-    const xhsApp = `<a class="lnk-xhs" href="${esc(xhsWebSearchUrl(f.xhsKw))}" target="_blank" rel="noopener" data-xhsapp="${esc(xhsAppSearchUrl(f.xhsKw))}" data-xhskw="${esc(f.xhsKw)}">小红书搜店</a>`;
-    const xhsWeb = `<a href="${esc(xhsWebSearchUrl(f.xhsKw))}" target="_blank" rel="noopener">网页搜</a>`;
-    const cpBtn = `<button type="button" data-copy="${esc(f.shortName || f.name)}">复制店名</button>`;
-    const mpBtn = showMapBtn ? `<button type="button" data-pickfood="${esc(f.id)}">看地图</button>` : '';
-    const nav = amapAnchor(f.name, f.lat, f.lon, mode || 'walk', '高德去这里', 'lnk-nav');
-    return `<div class="link-row">${nav}${dpBtn}${xhsNoteBtn}${xhsApp}${xhsWeb}${cpBtn}${mpBtn}</div>${f.xhsNote ? `<div style="font-size:10.5px;color:var(--grey);margin-top:2px">${esc(f.xhsNote.tip)}</div>` : ''}`;
+      ? `<a class="act-btn dp" href="${esc(f.dpUrl)}" target="_blank" rel="noopener">点评菜图${f.dpMenuCnt ? `(${f.dpMenuCnt})` : ''}</a>`
+      : `<a class="act-btn dp" href="${dpSearchUrl(f.dpSearchKw || f.name)}" target="_blank" rel="noopener">点评搜店</a>`;
+    const xhsMainBtn = f.xhsNote
+      ? `<a class="act-btn xhs" href="${esc(f.xhsNote.web)}" target="_blank" rel="noopener" data-xhsapp="${esc(f.xhsNote.app)}">小红书攻略</a>`
+      : `<a class="act-btn xhs" href="${esc(xhsWebSearchUrl(f.xhsKw))}" target="_blank" rel="noopener" data-xhsapp="${esc(xhsAppSearchUrl(f.xhsKw))}">小红书搜店</a>`;
+
+    // 二级收起：复制 / 网页备选 / 地图 / 外部佐证（非评分）
+    const moreItems = [
+      `<button type="button" data-copy="${esc(f.shortName || f.name)}">复制店名</button>`,
+      `<a href="${esc(xhsWebSearchUrl(f.xhsKw))}" target="_blank" rel="noopener">小红书网页搜 ↗</a>`,
+    ];
+    if (f.xhsNote) {
+      moreItems.push(`<a href="${esc(f.xhsNote.web)}" target="_blank" rel="noopener">原攻略页 ↗</a>`);
+    }
+    if (showMapBtn) {
+      moreItems.push(`<button type="button" data-pickfood="${esc(f.id)}">地图定位</button>`);
+    }
+    if (f.corroborate) {
+      moreItems.push(`<a href="${esc(f.corroborate.url)}" target="_blank" rel="noopener">佐证：${esc(f.corroborate.label)} ↗</a>`);
+    }
+    const moreNote = f.xhsNote
+      ? `<div class="more-note">${esc(f.xhsNote.tip)}</div>`
+      : (f.corroborate ? `<div class="more-note">以上外部佐证仅核门店存在与地址，非口碑评分。</div>` : '');
+
+    return `<div class="act-trio">${navBtn}${dpBtn}${xhsMainBtn}</div>
+      <details class="more-acts"><summary>更多 ›</summary><div class="more-acts-body">${moreItems.join('')}${moreNote}</div></details>`;
   }
 
   /* ===== 天气刷新 ===== */
@@ -2722,7 +2788,13 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
     const rbtn = $('wxRefreshBtn'); if (rbtn) rbtn.onclick = refreshWeather;
   }
 
-  /* ===== Tab 2: 地图底部卡片（实时区分「离我」与「离景点」） ===== */
+  function mapNearRightTag(f) {
+    if (f.ctrip) return '携程 ' + esc(f.ctrip.score);
+    if (f.dpUrl) return '点评菜图';
+    return '看店';
+  }
+
+  /* ===== Tab 2: 地图底部卡片（定位蓝点下先看「离我最近」，绝不留无关白马寺误导） ===== */
   function buildMapNearListHtml(p) {
     const ref = getActiveRef();
     const useRef = ref || (p ? { kind: 'place', lat: p.lat, lon: p.lon, label: p.short } : null);
@@ -2732,35 +2804,65 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
       .sort((a, b) => a.dist - b.dist);
     const inRange = nearAll.filter(x => x.dist <= MAX_NEAR_M).slice(0, 3);
     const headTxt = useRef.kind === 'gps'
-      ? `离我最近（≤1.5km 直线 · 更新 ${fmtTime(useRef.ts)}）`
+      ? `离我最近（≤1.5km 直线 · ${fmtTime(useRef.ts)}）`
       : (useRef.kind === 'manual' ? `离${useRef.label}（≤1.5km 直线）` : `离${useRef.label}（≤1.5km 直线）`);
     if (inRange.length) {
-      return `<div style="font-size:11px;font-weight:700;color:${useRef.kind==='gps'?'#1d4ed8':'var(--grey)'};margin-top:6px">${esc(headTxt)}</div>
+      return `<div style="font-size:11.5px;font-weight:700;color:${useRef.kind==='gps'?'#1d4ed8':'var(--grey)'};margin-top:4px">${esc(headTxt)}</div>
       <div class="near-list">${inRange.map(({ f, dist }) => `
         <button type="button" class="near-item" data-pickfood="${esc(f.id)}">
           <div><b>${esc(f.shortName || f.name)}</b><small>${useRef.kind==='gps'?'离我':'离'+esc(useRef.label)}直线 ${fmtDist(dist)} · ${esc(f.price)}${f.hoursWarn?' · 早市':''}</small></div>
-          <span class="score-pill">${f.ctrip ? '携程'+esc(f.ctrip.score) : '菜图'}</span>
+          <span class="score-pill">${mapNearRightTag(f)}</span>
         </button>`).join('')}</div>`;
     }
     const closest = nearAll[0];
     const msg = useRef.kind === 'gps'
-      ? `当前 1.5km 内无收录老店（最近：${closest.f.shortName} ${fmtDist(closest.dist)}），可点高德搜身边餐饮。`
+      ? `当前 1.5km 内无收录老店（最近：${closest.f.shortName} ${fmtDist(closest.dist)}）。`
       : (p && p.id === 'lm_station' ? '车站 1.5km 内无收录老店，建议提前备餐或进城吃。'
         : (p && p.id === 'longmen_fengxian' ? '园区内无收录老店，西北门外 578m 有三旦羊肉汤（早市）。'
           : `该点 1.5km 内无收录老店（最近：${closest.f.shortName} ${fmtDist(closest.dist)}）。`));
-    return `<div style="font-size:11.5px;color:var(--grey);margin-top:6px">${esc(msg)} <a href="${nearbyFoodAmapUrl()}" target="_blank" rel="noopener">高德搜餐饮 ↗</a></div>`;
+    return `<div style="font-size:11.5px;color:var(--grey);margin-top:6px">${esc(msg)} <a href="${nearbyFoodAmapUrl()}" target="_blank" rel="noopener">高德搜附近餐饮 ↗</a></div>`;
   }
 
   function renderMapSheet() {
     const sheet = $('mapSheet');
+    if (st.mapSelType === 'nearme' && hasValidFix() && !loc.outOfArea) {
+      const weak = loc.acc > 250 ? ` · 信号较弱 ±${loc.acc}m` : '';
+      sheet.innerHTML = `
+        <div class="sheet-head"><div><span class="pill ice">实时定位</span><h3 style="margin-top:2px">离我最近${esc(weak)}</h3></div><div style="display:flex;gap:5px"><button type="button" class="btn soft" id="btnPickMode">选点</button><button type="button" class="btn" data-locact="stop">关闭</button></div></div>
+        <div id="mapNearDynamic">${buildMapNearListHtml(null)}</div>
+        <div style="margin-top:7px"><a class="btn" href="${nearbyFoodAmapUrl()}" target="_blank" rel="noopener">高德搜周边餐饮 ↗</a></div>
+      `;
+      bindPickMode(); return;
+    }
+    if (st.mapSelType === 'manual' && loc.manualPin) {
+      sheet.innerHTML = `
+        <div class="sheet-head"><div><span class="pill gold">手动参考点</span><h3 style="margin-top:2px">${esc(loc.manualPin.label)}周边食店</h3></div><button type="button" class="btn" data-locact="clearpin">清除</button></div>
+        <div id="mapNearDynamic">${buildMapNearListHtml(null)}</div>
+      `;
+      return;
+    }
+    if (st.mapSelType === 'locfallback') {
+      const title = loc.outOfArea ? `距洛阳约 ${Math.round(loc.distFromLuoyangM / 1000)}km` : (loc.errCode === 1 ? '未开启定位权限' : '暂未获取位置');
+      const desc = loc.outOfArea ? '当前不在 12 家收录范围内，可回洛阳或选景点查附近，或直接打开高德搜身边餐饮。' : esc(loc.errMsg || '可手动点地图或打开高德搜附近。');
+      sheet.innerHTML = `
+        <div class="sheet-head"><div><span class="pill rust">定位提示</span><h3 style="margin-top:2px">${esc(title)}</h3></div></div>
+        <p class="sheet-sub">${desc}</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button type="button" class="btn pri" id="btnPickMode">选点找附近</button>
+          <button type="button" class="btn" data-locact="backly">回洛阳</button>
+          <a class="btn" href="${nearbyFoodAmapUrl()}" target="_blank" rel="noopener">高德搜附近 ↗</a>
+        </div>
+      `;
+      bindPickMode(); return;
+    }
     if (st.mapSelType === 'food') {
       const f = D.foods.find(x => x.id === st.mapSelId) || D.foods[0];
       const ref = getActiveRef();
       const dTxt = ref ? `离${ref.label} · 直线 ${fmtDist(haversineM(ref.lat, ref.lon, f.lat, f.lon))}` : '';
       const navMode = (ref && haversineM(ref.lat, ref.lon, f.lat, f.lon) <= MAX_NEAR_M) ? 'walk' : 'car';
       sheet.innerHTML = `
-        <div class="sheet-head"><div><span class="pill gold">${esc(f.zone)}</span><h3 style="margin-top:2px">${esc(f.name)}</h3></div>${foodRatingBadge(f)}</div>
-        <p class="sheet-sub">${dTxt ? `<strong id="mapSelDist" style="color:#1d4ed8">${esc(dTxt)}</strong> · ` : ''}<strong>地址：</strong>${esc(f.addr)}<br><strong>必点：</strong>${esc(f.must)} · ${esc(f.price)} · ${esc(f.hours)}${f.hoursWarn ? `<br><span style="color:#7c2716;font-weight:600">⚠ ${esc(f.hoursWarn)}</span>` : ''}</p>
+        <div class="sheet-head"><div><span class="pill gold">${esc(f.zone)}</span><h3 style="margin-top:2px">${esc(f.shortName || f.name)}</h3></div>${foodRatingBadge(f)}</div>
+        <p class="sheet-sub">${dTxt ? `<strong id="mapSelDist" style="color:#1d4ed8">${esc(dTxt)}</strong> · ` : ''}${esc(f.price)} · ${esc(f.addr)}${f.hoursWarn ? `<br><span style="color:#7c2716;font-weight:600">⚠ ${esc(f.hoursWarn)}</span>` : ''}</p>
         ${foodProofLinks(f, navMode, false)}
       `;
       return;
@@ -2775,6 +2877,10 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
       <div style="display:flex;gap:6px;flex-wrap:wrap">${amapAnchor(p.name, p.lat, p.lon, 'car')}<button type="button" class="btn" data-copy="${esc(p.name)}">${ico('copy')}复制</button><button type="button" class="btn soft" id="btnPickMode">选点找附近</button></div>
       ${nearHtml}
     `;
+    bindPickMode();
+  }
+
+  function bindPickMode() {
     const pm = $('btnPickMode');
     if (pm) {
       pm.classList.toggle('is-pick', loc.pickMode);
@@ -2811,7 +2917,7 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
 
     $('foodList').innerHTML = `
       ${statusHtml}
-      <div class="card" style="background:#faf6ee;padding:8px 11px;font-size:11px;color:var(--grey)">${esc(D.foodEvidenceNote)}</div>
+      <details class="ev-fold"><summary><span>来源 · 12/27</span><span>展开 ›</span></summary><p>${esc(D.foodEvidenceNote)}</p></details>
       ${withDist.map(({ f, dist }) => {
         const navMode = (dist !== null && dist <= MAX_NEAR_M) ? 'walk' : 'car';
         const dTag = dist !== null ? `<span class="pill ${dist<=MAX_NEAR_M?'ice':''}">离${esc(ref.label)} ${fmtDist(dist)}</span>` : '';
@@ -3024,18 +3130,22 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
       else if (act === 'retry') startLocate(true);
       else if (act === 'follow') {
         if (hasValidFix() && !loc.outOfArea) {
-          loc.following = true; ensureMap(); mapCtrl.focusLL(loc.lon, loc.lat, Math.max(mapCtrl.getState().z, 14.2)); updateLocateUi();
+          loc.following = true; st.mapSelType = 'nearme'; ensureMap();
+          mapCtrl.focusLL(loc.lon, loc.lat, Math.max(mapCtrl.getState().z, 14.2));
+          updateLocateUi(); renderMapSheet();
         }
       } else if (act === 'backly') {
         if (st.tab !== 'map') switchTab('map');
-        ensureMap(); st.lastFitMode = 'day'; setFitBtn('btnFitDay'); mapCtrl.fitDay(st.day);
+        st.mapSelType = 'place'; st.mapSelId = (D.days[st.day].stops.find(s => s.placeId) || {}).placeId || 'luoyi';
+        ensureMap(); st.lastFitMode = 'day'; setFitBtn('btnFitDay'); mapCtrl.fitDay(st.day); renderMapSheet();
       } else if (act === 'pick') {
         if (st.tab !== 'map') switchTab('map');
         loc.pickMode = true; ensureMap(); mapCtrl.setState({ pickMode: true }); toast('请轻点地图任意位置设为参考点');
       } else if (act === 'gospot') {
         switchTab('map');
       } else if (act === 'clearpin') {
-        loc.manualPin = null; if (mapCtrl) mapCtrl.setState({ manualPin: null }); updateLocateUi(); renderMapSheet();
+        loc.manualPin = null; st.mapSelType = 'place'; st.mapSelId = 'luoyi';
+        if (mapCtrl) mapCtrl.setState({ manualPin: null }); updateLocateUi(); renderMapSheet();
       }
       return;
     }
@@ -3052,7 +3162,7 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
     const gm = e.target.closest('[data-gomap]');
     if (gm) { switchTab('map', { type: 'place', id: gm.dataset.gomap }); return; }
     const pf = e.target.closest('[data-pickfood]');
-    if (pf) { switchTab('map', { type: 'food', id: pf.dataset.pickfood }); return; }
+    if (pf) { loc.following = false; switchTab('map', { type: 'food', id: pf.dataset.pickfood }); return; }
     const gt = e.target.closest('[data-gotab]');
     if (gt) { switchTab(gt.dataset.gotab); return; }
     const fz = e.target.closest('[data-fz]');
@@ -3075,8 +3185,10 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
 
   $('btnLocateMap').onclick = () => {
     if (!loc.active || loc.errCode || loc.paused) startLocate(true);
-    else if (hasValidFix() && !loc.outOfArea && !loc.following) {
-      loc.following = true; ensureMap(); mapCtrl.focusLL(loc.lon, loc.lat, Math.max(mapCtrl.getState().z, 14.2)); updateLocateUi();
+    else if (hasValidFix() && !loc.outOfArea && (!loc.following || st.mapSelType !== 'nearme')) {
+      loc.following = true; st.mapSelType = 'nearme'; ensureMap();
+      mapCtrl.focusLL(loc.lon, loc.lat, Math.max(mapCtrl.getState().z, 14.2));
+      updateLocateUi(); renderMapSheet();
     } else stopLocate(false);
   };
   $('btnNearMe').onclick = () => {
