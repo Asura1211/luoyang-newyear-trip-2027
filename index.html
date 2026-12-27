@@ -3,732 +3,654 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>洛阳元旦四天三晚·随行版｜2027.01.02–01.05</title>
-  <meta name="description" content="洛阳元旦四天三晚匿名参考行程：图文路线与原地玩法、天气与雪情提醒、附近美食与高德导航、可平滑缩放的离线矢量地图、预算清单。" />
-  <style>:root {
-  --ink: #1b2f34;
-  --ink-2: #3d5156;
-  --paper: #f6f2ea;
-  --card: #fffdf9;
-  --soft: #ede7db;
-  --line: #dfd7c8;
-  --line-soft: #eae3d5;
-  --rust: #a33e29;
-  --rust-bg: #f8eae5;
-  --pine: #295949;
-  --pine-bg: #e7f0ec;
-  --gold: #94631e;
-  --gold-bg: #f6efde;
-  --ice: #2b5a75;
-  --ice-bg: #e7eff5;
-  --grey: #636f6f;
+  <meta name="color-scheme" content="light" />
+  <title>洛阳随行·晴日版｜2027.01.02–01.05</title>
+  <meta name="description" content="洛阳元旦四天三晚浅色旅行手册预览：晴日观景页眉、清透线性时间轴、实时定位找店、真实平台依据、平滑矢量地图。" />
+  <style>/* 晴日洛阳 · Porcelain Daylight 设计系统（强制亮色，户外高对比 ≥4.5:1，主触区 ≥44px） */
+:root {
+  color-scheme: light;
+  --bg: #F5F9FC;           /* 极浅清透天青瓷底 */
+  --surface: #FFFFFF;      /* 白瓷主面 */
+  --soft: #EDF3F8;         /* 淡雾青辅助面 */
+  --line: #DAE5EE;         /* 清透发丝线 */
+  --line-soft: #E8EFF5;    /* 极轻分隔线 */
+  --ink: #12222E;          /* 深墨正文 (>15:1) */
+  --ink-2: #334A5B;        /* 次正文 (>9:1) */
+  --muted: #506678;        /* 辅助文字 (~6.0:1 on white / ~5.4:1 on soft) */
+  --azure: #0F5C87;        /* 较深青蓝主行动 (~7.1:1 with white) */
+  --azure-hover: #0B496B;
+  --azure-soft: #E5F1F8;   /* 清透天青选态 */
+  --azure-line: #BBD8EA;
+  --amber: #9E470A;        /* 暖橘重要节点/提醒 (~5.9:1 on white / ~5.5:1 on tint) */
+  --amber-soft: #FFF6EB;
+  --amber-line: #F0D2AE;
+  --jade: #0E6856;         /* 清润松青可选/安全 (~6.5:1 on white) */
+  --jade-soft: #EAF6F3;
+  --rose: #B4173E;         /* 小红书辨识色 (~6.2:1 on white) */
+  --rose-soft: #FDF1F4;
+  --rose-line: #ECC6CF;
   --song: "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif;
   --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  --bar-h: 58px;
+  --bar-h: 62px;
+  --shadow-sm: 0 1px 3px rgba(18, 34, 46, 0.05);
+  --shadow-md: 0 4px 16px rgba(18, 34, 46, 0.09);
+}
+
+/* 明确压制系统深色偏好启发式切换，保证始终亮色清透 */
+@media (prefers-color-scheme: dark) {
+  :root, html, body { color-scheme: light; background: #F5F9FC; color: #12222E; }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 html, body {
-  margin: 0;
-  padding: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--sans);
-  font-size: 14px;
-  line-height: 1.54;
-  overflow-x: clip;
-  -webkit-font-smoothing: antialiased;
+  margin: 0; padding: 0;
+  background: var(--bg); color: var(--ink);
+  font-family: var(--sans); font-size: 14px; line-height: 1.54;
+  overflow-x: clip; -webkit-font-smoothing: antialiased;
 }
 button, input, select { font: inherit; color: inherit; }
 button { background: none; border: 0; padding: 0; cursor: pointer; }
-a { color: var(--rust); text-underline-offset: 2px; }
+a { color: var(--azure); text-underline-offset: 2px; }
 img { max-width: 100%; display: block; }
 h1, h2, h3, h4, p { margin: 0; }
 svg.ico { width: 15px; height: 15px; flex: 0 0 auto; display: inline-block; vertical-align: middle; }
-svg.wx-svg { width: 40px; height: 40px; flex: 0 0 auto; display: block; }
+svg.wx-svg { width: 32px; height: 32px; flex: 0 0 auto; display: block; }
 
-/* App shell */
 .app {
-  max-width: 720px;
-  margin: 0 auto;
-  min-height: 100dvh;
+  max-width: 760px; margin: 0 auto; min-height: 100dvh;
   padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom, 0px) + 18px);
 }
 .pane { display: none; }
 .pane.active { display: block; }
 
-/* Sticky compact header */
+/* ===== Sticky Porcelain Top Bar & Light Underline Date Tabs ===== */
 .top-bar {
-  position: sticky;
-  top: 0;
-  z-index: 30;
-  background: rgba(246, 242, 234, 0.96);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--line);
-  padding: 8px 12px 8px;
+  position: sticky; top: 0; z-index: 30;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line-soft);
+  padding: 7px 14px 0;
 }
 .top-brand {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 7px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  min-height: 30px; padding-bottom: 4px;
 }
 .brand-title {
-  font-family: var(--song);
-  font-size: 17px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  color: var(--ink);
+  font-family: var(--song); font-size: 17px; font-weight: 700;
+  letter-spacing: 0.04em; color: var(--ink);
 }
-.brand-date {
-  font-size: 11px;
-  color: var(--grey);
-  font-weight: 500;
-  white-space: nowrap;
-}
+.brand-date { font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 .date-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px;
 }
 .d-btn {
-  padding: 6px 3px 5px;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  background: var(--card);
-  text-align: center;
-  line-height: 1.24;
-  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+  min-height: 48px; padding: 6px 2px 7px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  position: relative; color: var(--muted); text-align: center;
+  border-radius: 10px 10px 0 0;
+  transition: color 0.14s ease, background 0.14s ease;
 }
-.d-btn b { display: block; font-size: 13.5px; font-weight: 750; font-variant-numeric: tabular-nums; }
-.d-btn small { display: block; font-size: 10.5px; color: var(--grey); margin-top: 1px; }
+.d-btn b { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.d-btn small { font-size: 10.5px; margin-top: 2px; line-height: 1.15; color: var(--muted); white-space: nowrap; }
 .d-btn[aria-pressed="true"] {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: #fffaf0;
+  color: var(--azure); background: linear-gradient(180deg, rgba(229,241,248,0) 0%, rgba(229,241,248,0.65) 100%);
 }
-.d-btn[aria-pressed="true"] small { color: rgba(255, 250, 240, 0.78); }
+.d-btn[aria-pressed="true"] b { font-weight: 800; color: var(--azure); }
+.d-btn[aria-pressed="true"] small { color: var(--azure); font-weight: 600; }
+.d-btn[aria-pressed="true"]::after {
+  content: ""; position: absolute; left: 16%; right: 16%; bottom: 0;
+  height: 2.5px; border-radius: 3px 3px 0 0; background: var(--azure);
+}
 
-/* Content container */
-.pad { padding: 10px 12px; display: flex; flex-direction: column; gap: 10px; }
+/* ===== Tab 1: Editorial Viewing Window Masthead ("晴日观景窗") ===== */
+.today-wrap { padding: 10px 12px 14px; display: flex; flex-direction: column; gap: 10px; }
 
-.card {
-  background: var(--card);
+/* ===== Full-Bleed Soft-Fade Scenic Masthead ("晴日观景窗") ===== */
+.masthead {
+  background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 11px 12px;
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
 }
+.mh-hero {
+  position: relative; min-height: 120px;
+  display: flex; align-items: stretch; overflow: hidden;
+  background: var(--surface);
+}
+.mh-bg-btn {
+  position: absolute; top: 0; right: 0; bottom: 0; width: 62%;
+  padding: 0; border: 0; cursor: pointer; overflow: hidden; z-index: 1;
+}
+.mh-bg-btn img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center 40%; display: block;
+}
+.mh-fade {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(90deg, #FFFFFF 0%, #FFFFFF 36%, rgba(255,255,255,0.92) 48%, rgba(255,255,255,0.36) 68%, rgba(255,255,255,0.0) 88%);
+}
+.mh-left {
+  position: relative; z-index: 3; width: 66%;
+  padding: 15px 8px 14px 15px;
+  display: flex; flex-direction: column; justify-content: center; gap: 8px;
+  pointer-events: none;
+}
+.mh-theme {
+  font-family: var(--song); font-size: 21px; font-weight: 700;
+  color: var(--ink); line-height: 1.2; letter-spacing: 0.015em;
+}
+.mh-wx { display: flex; align-items: flex-start; gap: 7px; }
+.mh-wx svg.wx-svg { width: 30px; height: 30px; margin-top: 1px; }
+.mh-wx-txt { min-width: 0; flex: 1; }
+.mh-temp-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 6px; line-height: 1.2; }
+.mh-temp { font-size: 18px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+.mh-cond { font-size: 12px; color: var(--ink-2); font-weight: 550; }
+.mh-wear { font-size: 11.5px; color: var(--ink-2); margin-top: 3px; line-height: 1.38; }
 
-/* Soft subtle chips & buttons */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  padding: 5px 10px;
-  border-radius: 99px;
-  border: 1px solid var(--line);
-  background: var(--card);
-  font-size: 12px;
-  font-weight: 600;
-  text-decoration: none;
-  color: var(--ink);
-  white-space: nowrap;
-  min-height: 30px;
-}
-.btn.pri { background: var(--ink); border-color: var(--ink); color: #fffaf0; }
-.btn.soft { background: var(--soft); border-color: transparent; color: var(--ink-2); }
-.btn:active { opacity: 0.84; }
-
-.pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  padding: 1.5px 6.5px;
-  border-radius: 99px;
-  font-size: 11px;
-  font-weight: 600;
-  white-space: nowrap;
-  background: var(--soft);
-  color: var(--ink-2);
-}
-.pill.rust { background: var(--rust-bg); color: #8c2d1b; }
-.pill.pine { background: var(--pine-bg); color: #1f4b3c; }
-.pill.gold { background: var(--gold-bg); color: #7a5013; }
-.pill.ice  { background: var(--ice-bg);  color: #1f4863; }
-
-/* Slim weather card */
-.wx-card { padding: 8px 11px; }
-.wx-row {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-}
-.wx-body { flex: 1; min-width: 0; }
-.wx-line1 {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 3px 7px;
-}
-.wx-temp { font-size: 19px; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; color: var(--ink); }
-.wx-loc { font-size: 12px; color: var(--ink-2); font-weight: 600; }
-.wx-cond { font-size: 11.5px; color: var(--grey); }
-.wx-wear { font-size: 11.5px; color: var(--ink-2); margin-top: 2px; line-height: 1.38; }
-.wx-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex: 0 0 auto; }
-.wx-refresh {
-  width: 28px; height: 28px; border-radius: 50%;
-  border: 1px solid var(--line); background: var(--paper);
-  display: inline-flex; align-items: center; justify-content: center;
-  color: var(--ink-2); flex: 0 0 auto;
-}
-.wx-detail-btn {
-  display: inline-flex; align-items: center; gap: 2px;
-  font-size: 11px; color: var(--grey); font-weight: 600;
-  padding: 2px 7px; border-radius: 99px; border: 1px solid var(--line-soft);
-  background: var(--paper); cursor: pointer; list-style: none;
-}
-.wx-detail-btn::-webkit-details-marker { display: none; }
-.wx-warn {
-  display: flex; align-items: center; gap: 5px;
-  margin-top: 6px; padding: 5px 8px; border-radius: 8px;
-  background: var(--rust-bg); color: #7c2716; font-size: 11.5px; line-height: 1.38;
-}
-.wx-more { margin-top: 4px; }
-.wx-more summary {
-  font-size: 11px; color: var(--grey); cursor: pointer; font-weight: 600;
-  list-style: none; display: inline-flex; align-items: center; gap: 3px;
-  padding: 2px 8px; border-radius: 99px; background: var(--paper); border: 1px solid var(--line-soft);
-}
-.wx-more summary::-webkit-details-marker { display: none; }
-.wx-foot-row {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px;
-}
-.wx-foot-cue { font-size: 11px; color: var(--ink-2); display: inline-flex; align-items: center; gap: 4px; min-width: 0; }
-.wx-foot-cue.is-warn { color: #7c2716; font-weight: 600; }
-.wx-cols {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 5px; margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--line);
-}
-.wx-cols div { background: #f8f4ec; border-radius: 7px; padding: 4px 6px; }
-.wx-cols small { display: block; color: var(--grey); font-size: 10px; }
-.wx-cols b { font-size: 11.5px; color: var(--ink); font-variant-numeric: tabular-nums; }
-.wx-meta-foot {
-  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px;
-  margin-top: 5px; font-size: 10.5px; color: var(--grey);
-}
-
-/* Single-line key day rule strip (replaces noisy Next card) */
-.day-cue {
+.mh-foot {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  padding: 6px 10px; border-radius: 10px;
-  background: #efeae0; color: var(--ink-2); font-size: 11.5px; line-height: 1.38;
+  padding: 6px 10px 6px 14px;
+  background: var(--bg); border-top: 1px solid var(--line-soft);
+  font-size: 12px; color: var(--ink-2);
 }
-.day-cue strong { color: var(--ink); font-weight: 700; }
-.day-cue.is-warn { background: #f6e9e3; color: #7b2918; }
-.day-cue-left { display: flex; align-items: center; gap: 6px; min-width: 0; }
-.day-cue a { font-weight: 650; white-space: nowrap; flex: 0 0 auto; }
+.mh-foot.is-warn { background: var(--amber-soft); border-top-color: var(--amber-line); color: var(--amber); font-weight: 600; }
+.mh-cue { display: flex; align-items: center; gap: 5px; min-width: 0; flex: 1; line-height: 1.32; }
+.mh-cue svg.ico { width: 13.5px; height: 13.5px; }
+.mh-tools { display: flex; align-items: center; gap: 2px; flex: 0 0 auto; }
+.mh-link-btn {
+  min-height: 32px; padding: 0 8px; border-radius: 99px;
+  font-size: 11.5px; font-weight: 650; color: var(--azure);
+  display: inline-flex; align-items: center; gap: 2px; text-decoration: none;
+}
+.mh-icon-btn {
+  width: 32px; height: 32px; border-radius: 50%;
+  color: var(--muted); display: inline-flex; align-items: center; justify-content: center;
+}
+.mh-icon-btn:active, .mh-link-btn:active { background: var(--azure-soft); }
 
-/* Graphic-text route timeline */
-.route-head {
-  display: flex; justify-content: space-between; align-items: baseline;
-  padding: 2px 2px 0;
+.wx-drawer {
+  padding: 9px 13px 11px; border-top: 1px solid var(--line-soft);
+  background: #FBFCFE; font-size: 11.5px; color: var(--ink-2);
 }
-.route-head h2 { font-family: var(--song); font-size: 16.5px; font-weight: 700; color: var(--ink); }
-.route-head span { font-size: 11px; color: var(--grey); }
+.wx-drawer[hidden] { display: none; }
+.wx-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 6px; }
+.wx-cols div { background: var(--surface); border: 1px solid var(--line-soft); border-radius: 8px; padding: 5px 7px; }
+.wx-cols small { display: block; color: var(--muted); font-size: 10.5px; }
+.wx-cols b { font-size: 12px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.wx-meta-foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px; margin-top: 5px; font-size: 11px; color: var(--muted); }
 
-.route-flow { display: flex; flex-direction: column; }
-
-/* Frameless quiet transit connector between stop cards */
-.leg {
-  display: flex; align-items: center; gap: 6px;
-  padding: 5px 4px 5px 38px;
-  position: relative;
-  font-size: 11.5px; color: var(--grey);
-  line-height: 1.25;
-}
-.leg::before {
-  content: ""; position: absolute; left: 24px; top: 0; bottom: 0;
-  width: 1.5px; background: #dad0be;
-}
-.leg svg.ico { width: 13.5px; height: 13.5px; color: var(--ice); flex: 0 0 auto; }
-.leg-txt { color: var(--grey); font-weight: 500; }
-
-/* Stop card (ultra-clean collapsed state) */
-.stop {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  overflow: hidden;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-.stop.is-open {
-  border-color: #bfb39c;
-  box-shadow: 0 3px 12px rgba(27, 47, 52, 0.06);
-}
-.stop-head {
-  width: 100%;
-  display: grid;
-  grid-template-columns: 70px minmax(0, 1fr) 18px;
-  gap: 11px;
-  align-items: center;
-  padding: 8px 10px 8px 8px;
-  text-align: left;
-}
-.stop-thumb {
-  width: 70px;
-  height: 60px;
-  border-radius: 10px;
-  overflow: hidden;
-  background: var(--soft);
-  position: relative;
-  flex: 0 0 auto;
-}
-.stop-thumb img {
-  width: 100%; height: 100%; object-fit: cover; display: block;
-}
-.stop-thumb.emblem {
-  display: flex; align-items: center; justify-content: center;
-  background: linear-gradient(145deg, #f3ede1, #e8dfd0);
-  color: var(--ink);
-  border: 1px solid #e1d7c6;
-}
-.stop-thumb.emblem.t-ice { background: linear-gradient(145deg, #eaf1f6, #dbe7f0); color: var(--ice); border-color: #cbdce8; }
-.stop-thumb.emblem.t-gold { background: linear-gradient(145deg, #f8f0df, #eee1c6); color: var(--gold); border-color: #e2d1ae; }
-.stop-thumb.emblem.t-rust { background: linear-gradient(145deg, #faeee9, #f1ddd5); color: var(--rust); border-color: #e5c6ba; }
-.stop-thumb.emblem.t-pine { background: linear-gradient(145deg, #e8f1ed, #d8e7e0); color: var(--pine); border-color: #c3d9cf; }
-.stop-thumb.emblem svg.ico { width: 24px; height: 24px; }
-
-.stop-info { min-width: 0; }
-.stop-top {
-  display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 7px;
-  line-height: 1.3;
-}
-.stop-when {
-  font-size: 12px; font-weight: 750; font-variant-numeric: tabular-nums;
-  color: var(--grey); white-space: nowrap;
-}
-.stop-when.fixed { color: var(--rust); }
-.stop-name {
-  font-size: 14.5px; font-weight: 750; color: var(--ink);
-}
-.stop-gist {
-  font-size: 12px; color: var(--ink-2); margin-top: 3px; line-height: 1.38;
-}
-.stop-meta {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px;
-  margin-top: 4px; font-size: 11px; color: var(--grey);
-}
-.stop-meta span { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
-.stop-meta svg.ico { width: 12.5px; height: 12.5px; opacity: 0.85; }
-.stop-meta .m-opt { color: var(--pine); font-weight: 600; }
-.stop-meta .m-warn { color: var(--rust); font-weight: 650; }
-.stop-chev {
-  color: var(--grey); transition: transform 0.16s ease;
-  display: flex; align-items: center; justify-content: center;
-}
-.stop.is-open .stop-chev { transform: rotate(90deg); color: var(--ink); }
-
-/* In-place expanded play guide */
-.stop-detail {
-  padding: 0 11px 11px;
-  border-top: 1px dashed var(--line);
-  font-size: 12.5px;
-  color: var(--ink-2);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.guide-grid {
-  display: flex; flex-direction: column; gap: 5px;
-  padding-top: 8px;
-}
-.g-row {
-  display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 7px;
-  align-items: start; line-height: 1.5;
-}
-.g-lbl {
-  font-size: 11px; font-weight: 700; color: var(--grey);
-  padding-top: 1px; white-space: nowrap;
-}
-.g-val { color: var(--ink-2); }
-.g-val.is-cut { color: #1f4b3c; background: var(--pine-bg); padding: 3px 7px; border-radius: 7px; font-size: 12px; }
-.g-val.is-warn { color: #7c2716; background: var(--rust-bg); padding: 3px 7px; border-radius: 7px; font-size: 12px; }
-
-.stop-acts {
-  display: flex; flex-wrap: wrap; gap: 6px;
-}
-
-/* Inline nearby foods inside stop card */
-.inline-food {
-  background: #f8f4ec;
-  border: 1px solid var(--line-soft);
-  border-radius: 10px;
-  padding: 8px 9px;
-}
-.inline-food-head {
-  display: flex; align-items: center; justify-content: space-between; gap: 6px;
-  font-size: 11.5px; font-weight: 700; color: var(--ink); margin-bottom: 5px;
-}
-.if-more-btn { font-size: 11px; color: var(--rust); font-weight: 600; padding: 0; }
-.inline-food-list { display: flex; flex-direction: column; gap: 5px; }
-.if-item {
-  background: var(--card); border: 1px solid var(--line-soft); border-radius: 8px;
-  padding: 6px 8px; display: flex; flex-direction: column; gap: 3px;
-}
-.if-top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
-.if-top b { font-size: 12.5px; color: var(--ink); }
-.if-score { font-size: 11.5px; font-weight: 750; color: var(--rust); white-space: nowrap; }
-.if-sub { font-size: 11px; color: var(--grey); line-height: 1.4; }
-.if-links { display: flex; gap: 10px; font-size: 11px; margin-top: 1px; }
-.if-links a, .if-links button { color: var(--rust); font-weight: 600; text-decoration: none; }
-.if-links button { padding: 0; }
-
-/* Inline Laojunshan dual-route & retreat table */
-.lj-compact {
-  background: #fcf8ee;
-  border: 1px solid #dccaa8;
-  border-radius: 10px;
-  padding: 8px 9px;
-  font-size: 12px;
-  color: var(--ink-2);
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.lj-routes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-.lj-r { background: var(--card); border: 1px solid #e4d8bf; border-radius: 8px; padding: 6px 7px; font-size: 11.5px; line-height: 1.42; }
-.lj-r b { display: block; color: var(--ink); margin-bottom: 1px; }
-.lj-retreat {
-  width: 100%; border-collapse: collapse; font-size: 11.5px; background: var(--card); border-radius: 7px; overflow: hidden;
-}
-.lj-retreat th, .lj-retreat td { padding: 4px 6px; border: 1px solid #e6dcc8; text-align: left; }
-.lj-retreat th { background: #f3ecdd; color: var(--ink); font-weight: 700; }
-
-/* Quiet return train bar on 1/5 */
+/* Quiet Porcelain Return Rail Bar (1/5) */
 .ret-bar {
   display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-  background: #faf6ee; border: 1px solid #d9cbb1; border-radius: 12px;
-  padding: 9px 11px;
+  background: var(--azure-soft); border: 1px solid var(--azure-line); border-radius: 13px;
+  padding: 8px 11px;
 }
-.ret-bar strong { font-size: 13px; color: var(--ink); display: flex; align-items: center; gap: 5px; }
-.ret-bar small { display: block; font-size: 11px; color: var(--grey); margin-top: 1px; }
+.ret-bar strong { font-size: 13px; color: var(--ink); display: flex; align-items: center; gap: 5px; font-variant-numeric: tabular-nums; }
+.ret-bar small { display: block; font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+.ret-acts { display: flex; gap: 6px; }
 
-/* Map Tab */
+/* ===== Airy Continuous Linear Timeline Sheet ===== */
+.tl-sheet {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.tl-row { position: relative; }
+.tl-row + .tl-row { border-top: 1px solid var(--line-soft); }
+
+.stop-head {
+  width: 100%; min-height: 78px;
+  display: grid; grid-template-columns: 18px 70px minmax(0, 1fr) 16px;
+  gap: 11px; align-items: center;
+  padding: 9px 11px 9px 10px; text-align: left;
+  transition: background 0.14s ease;
+}
+.stop-head:active { background: var(--bg); }
+.tl-row.is-open .stop-head { background: #F4F9FC; }
+
+/* Delicate sky-blue vertical spine */
+.spine {
+  position: relative; align-self: stretch;
+  display: flex; align-items: center; justify-content: center;
+}
+.spine::before {
+  content: ""; position: absolute; top: -14px; bottom: -14px; left: 50%;
+  width: 2px; transform: translateX(-50%); background: #D3E3EE;
+}
+.tl-row:first-child .spine::before { top: 50%; }
+.tl-row:last-child .spine::before { bottom: 50%; }
+.spine-dot {
+  position: relative; z-index: 1; width: 10px; height: 10px; border-radius: 50%;
+  background: var(--surface); border: 2.5px solid var(--azure);
+}
+.spine-dot.is-fixed { border-color: var(--amber); background: var(--amber); }
+.spine-dot.is-opt { border-color: var(--jade); background: var(--jade-soft); }
+
+.stop-thumb {
+  width: 70px; height: 60px; border-radius: 11px; overflow: hidden;
+  background: var(--soft); border: 1px solid var(--line-soft); flex: 0 0 auto;
+}
+.stop-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.stop-thumb.emblem { display: flex; align-items: center; justify-content: center; }
+.stop-thumb.emblem.t-ice { background: var(--azure-soft); color: var(--azure); border-color: #CEE3F0; }
+.stop-thumb.emblem.t-gold { background: var(--amber-soft); color: var(--amber); border-color: #F4DEC0; }
+.stop-thumb.emblem.t-pine { background: var(--jade-soft); color: var(--jade); border-color: #CBE6DF; }
+.stop-thumb.emblem.t-rust { background: var(--amber-soft); color: var(--amber); border-color: #F4DEC0; }
+.stop-thumb.emblem svg.ico { width: 26px; height: 26px; }
+
+.stop-info { min-width: 0; }
+.stop-top { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 7px; line-height: 1.26; }
+.stop-when { font-size: 12.5px; font-weight: 700; color: var(--azure); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stop-when.fixed { color: var(--amber); }
+.stop-name { font-size: 16px; font-weight: 700; color: var(--ink); letter-spacing: 0.005em; }
+.stop-sub {
+  font-size: 13px; color: var(--muted); margin-top: 3px; line-height: 1.38;
+}
+.stop-chev { color: var(--muted); display: flex; align-items: center; justify-content: center; transition: transform 0.16s ease; }
+.tl-row.is-open .stop-chev { transform: rotate(90deg); color: var(--azure); }
+
+/* Clear directional downward transit connector between stops */
+.leg-row {
+  display: grid; grid-template-columns: 18px minmax(0, 1fr);
+  gap: 11px; align-items: center;
+  padding: 5px 12px 5px 10px;
+  background: #F9FCFE;
+  border-top: 1px solid #EEF4F8;
+  font-size: 12px; color: #3D5A6E;
+}
+.leg-stem {
+  position: relative; align-self: stretch; display: flex; align-items: center; justify-content: center;
+}
+.leg-stem::before {
+  content: ""; position: absolute; top: -6px; bottom: -6px; left: 50%;
+  width: 2px; transform: translateX(-50%); background: #D3E3EE;
+}
+.leg-arrow { position: relative; z-index: 1; font-size: 11px; font-weight: 800; background: #F9FCFE; line-height: 1; padding: 1px 0; color: var(--azure); }
+.leg-info { display: inline-flex; align-items: center; gap: 5px; line-height: 1.3; }
+.leg-info svg.ico { width: 13.5px; height: 13.5px; color: var(--azure); flex: 0 0 auto; }
+
+/* In-place expanded play guide (mist wash, zero nested heavy borders) */
+.stop-detail {
+  padding: 4px 13px 13px 38px;
+  background: #F4F9FC;
+  border-top: 1px solid var(--line-soft);
+  font-size: 12.5px; color: var(--ink-2);
+  display: flex; flex-direction: column; gap: 9px;
+}
+.guide-grid { display: flex; flex-direction: column; gap: 6px; padding-top: 5px; }
+.g-row { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 8px; align-items: start; line-height: 1.5; }
+.g-lbl { font-size: 11.5px; font-weight: 650; color: var(--muted); padding-top: 1px; white-space: nowrap; }
+.g-val { color: var(--ink-2); }
+.g-val.is-cut { color: var(--jade); background: var(--jade-soft); padding: 4px 8px; border-radius: 8px; font-size: 12px; }
+.g-val.is-warn { color: var(--amber); background: var(--amber-soft); padding: 4px 8px; border-radius: 8px; font-size: 12px; }
+
+.stop-acts { display: flex; flex-wrap: wrap; gap: 6px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  min-height: 44px; padding: 6px 13px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--surface);
+  font-size: 12.5px; font-weight: 650; text-decoration: none; color: var(--ink);
+  white-space: nowrap;
+}
+.btn.pri { background: var(--azure); border-color: var(--azure); color: #FFFFFF; }
+.btn.soft { background: var(--soft); border-color: transparent; color: var(--ink-2); }
+.btn.sm { min-height: 36px; padding: 4px 10px; font-size: 12px; border-radius: 9px; }
+.btn:active { opacity: 0.85; }
+
+/* Inline Laojunshan A/B & retreat table */
+.lj-compact {
+  background: var(--surface); border: 1px solid var(--amber-line); border-radius: 12px;
+  padding: 9px 10px; font-size: 12px; color: var(--ink-2);
+  display: flex; flex-direction: column; gap: 7px;
+}
+.lj-routes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+.lj-r { background: var(--bg); border-radius: 9px; padding: 6px 8px; font-size: 11.5px; line-height: 1.44; }
+.lj-r b { display: block; color: var(--ink); margin-bottom: 1px; }
+.lj-retreat { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+.lj-retreat th, .lj-retreat td { padding: 5px 7px; border-bottom: 1px solid var(--line-soft); text-align: left; }
+.lj-retreat th { color: var(--muted); font-weight: 650; background: var(--bg); }
+
+/* Inline nearby dining */
+.inline-food { border-top: 1px solid var(--line-soft); padding-top: 8px; display: flex; flex-direction: column; gap: 7px; }
+.inline-food-head { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--ink); }
+.if-more-btn { font-size: 12px; color: var(--azure); font-weight: 650; min-height: 32px; padding: 0 4px; }
+.if-item { background: var(--surface); border: 1px solid var(--line-soft); border-radius: 11px; padding: 9px 10px; }
+.if-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+.if-top b { font-size: 13px; color: var(--ink); }
+.if-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; line-height: 1.42; }
+
+/* Action Trio (>=44px touch targets) */
+.act-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+.act-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 6px 4px; border-radius: 10px;
+  font-size: 12px; font-weight: 650; text-decoration: none; text-align: center;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.act-btn.pri { background: var(--azure); border-color: var(--azure); color: #FFFFFF; }
+.act-btn.dp { background: var(--amber-soft); border-color: var(--amber-line); color: var(--amber); }
+.act-btn.xhs { background: var(--rose-soft); border-color: var(--rose-line); color: var(--rose); }
+.act-btn:active { opacity: 0.85; }
+
+.more-acts { margin-top: 4px; }
+.more-acts summary {
+  font-size: 11.5px; color: var(--muted); font-weight: 600; cursor: pointer;
+  list-style: none; display: inline-flex; align-items: center; min-height: 32px; padding: 0 2px;
+}
+.more-acts summary::-webkit-details-marker { display: none; }
+.more-acts-body {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px;
+  margin-top: 3px; padding: 7px 10px; border-radius: 9px; background: var(--soft); font-size: 12px;
+}
+.more-acts-body a, .more-acts-body button { color: var(--azure); font-weight: 600; text-decoration: none; padding: 2px 0; }
+.more-note { width: 100%; font-size: 11px; color: var(--muted); line-height: 1.4; }
+
+.rating-badge {
+  display: inline-flex; align-items: center; gap: 3px;
+  padding: 2px 7px; border-radius: 99px; font-size: 11px; font-weight: 650;
+  background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-line);
+  text-decoration: none; white-space: nowrap;
+}
+.rating-badge.is-none { background: var(--soft); color: var(--muted); border-color: transparent; font-weight: 600; }
+
+.pill {
+  display: inline-flex; align-items: center; gap: 3px;
+  padding: 1.5px 7px; border-radius: 99px; font-size: 11px; font-weight: 650;
+  white-space: nowrap; background: var(--soft); color: var(--ink-2);
+}
+.pill.ice { background: var(--azure-soft); color: var(--azure); }
+.pill.gold { background: var(--amber-soft); color: var(--amber); }
+.pill.pine { background: var(--jade-soft); color: var(--jade); }
+.pill.rust { background: var(--amber-soft); color: var(--amber); }
+
+/* ===== Tab 2: Daylight Map ===== */
 .map-shell {
-  display: flex;
-  flex-direction: column;
+  display: flex; flex-direction: column;
   height: calc(100dvh - var(--bar-h) - env(safe-area-inset-bottom, 0px));
   position: relative;
 }
 .map-bar {
-  display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  padding: 7px 10px;
-  background: var(--paper);
-  border-bottom: 1px solid var(--line);
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  scrollbar-width: none;
+  display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; gap: 6px;
+  padding: 7px 10px; background: rgba(255,255,255,0.96);
+  border-bottom: 1px solid var(--line-soft);
+  flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
 }
 .map-bar::-webkit-scrollbar { display: none; }
 .map-bar .grp { display: inline-flex; gap: 5px; flex: 0 0 auto; }
+.m-pill {
+  min-height: 36px; padding: 4px 12px; border-radius: 99px;
+  border: 1px solid var(--line); background: var(--surface);
+  font-size: 12.5px; font-weight: 650; color: var(--ink-2); white-space: nowrap;
+}
+.m-pill.pri { background: var(--azure); border-color: var(--azure); color: #FFFFFF; }
+.m-pill.is-pick { background: var(--amber); border-color: var(--amber); color: #FFFFFF; }
+
 .map-canvas-wrap {
-  position: relative;
-  flex: 1 1 0;
-  min-height: 240px;
-  overflow: hidden;
-  background: #f2ede1;
-  touch-action: none;
+  position: relative; flex: 1 1 0; min-height: 240px;
+  overflow: hidden; background: #F0F5F9; touch-action: none;
 }
-#slippyCanvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-  cursor: grab;
-  touch-action: none;
-}
+#slippyCanvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
 #slippyCanvas:active { cursor: grabbing; }
-.map-hud-tl {
-  position: absolute; top: 8px; left: 8px; z-index: 5;
-  display: flex; flex-direction: column; gap: 4px; pointer-events: none;
-}
+.map-hud-tl { position: absolute; top: 10px; left: 10px; z-index: 5; display: flex; flex-direction: column; gap: 4px; pointer-events: none; }
 .map-chip {
-  background: rgba(255, 253, 249, 0.92);
-  border: 1px solid rgba(190, 182, 166, 0.85);
-  border-radius: 7px; padding: 2px 7px; font-size: 11px; font-weight: 700;
-  color: var(--ink); backdrop-filter: blur(6px);
+  background: rgba(255,255,255,0.94); border: 1px solid var(--line);
+  border-radius: 8px; padding: 2px 7px; font-size: 11px; font-weight: 700;
+  color: var(--ink); box-shadow: var(--shadow-sm);
 }
 .map-hud-tr {
-  position: absolute; top: 8px; right: 8px; z-index: 5;
-  background: rgba(255, 253, 249, 0.95);
-  border: 1px solid rgba(190, 182, 166, 0.9);
-  border-radius: 10px; overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  position: absolute; top: 10px; right: 10px; z-index: 5;
+  background: rgba(255,255,255,0.96); border: 1px solid var(--line);
+  border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-md);
 }
-.map-hud-tr button { display: block; width: 34px; height: 34px; font-size: 18px; font-weight: 600; color: var(--ink); }
-.map-hud-tr button + button { border-top: 1px solid var(--line); }
-.map-hud-tr button:active { background: var(--soft); }
-.map-attr {
-  position: absolute; left: 8px; bottom: 7px; z-index: 5;
-  background: rgba(255, 253, 249, 0.88); padding: 2px 6px; border-radius: 5px;
-  font-size: 9.5px; color: var(--grey); pointer-events: none; max-width: calc(100% - 62px);
-}
-.map-hud-br {
-  position: absolute; right: 8px; bottom: 10px; z-index: 6;
-  display: flex; flex-direction: column; gap: 6px;
-}
+.map-hud-tr button { display: block; width: 44px; height: 44px; font-size: 20px; font-weight: 500; color: var(--ink); }
+.map-hud-tr button + button { border-top: 1px solid var(--line-soft); }
+.map-hud-tr button:active { background: var(--azure-soft); color: var(--azure); }
+.map-hud-br { position: absolute; right: 10px; bottom: 12px; z-index: 6; }
 .loc-fab {
-  width: 38px; height: 38px; border-radius: 50%;
-  background: rgba(255, 253, 249, 0.96);
-  border: 1px solid rgba(180, 172, 156, 0.9);
-  color: var(--ink);
-  display: inline-flex; align-items: center; justify-content: center;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.14);
+  width: 44px; height: 44px; border-radius: 50%;
+  background: rgba(255,255,255,0.98); border: 1px solid var(--line);
+  color: var(--ink); display: inline-flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow-md);
 }
-.loc-fab svg { width: 20px; height: 20px; }
-.loc-fab.is-loading { color: #2563eb; border-color: #93c5fd; animation: locPulse 1.2s ease-in-out infinite; }
-.loc-fab.is-active { color: #fff; background: #2563eb; border-color: #1d4ed8; }
-.loc-fab.is-unfollow { color: #2563eb; background: #eff6ff; border-color: #2563eb; }
-.loc-fab.is-err { color: var(--rust); background: var(--rust-bg); border-color: #d99d90; }
-@keyframes locPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(37,99,235,0.35); } 50% { box-shadow: 0 0 0 6px rgba(37,99,235,0); } }
+.loc-fab svg { width: 21px; height: 21px; }
+.loc-fab.is-loading { color: var(--azure); border-color: var(--azure-line); animation: locPulse 1.2s ease-in-out infinite; }
+.loc-fab.is-active { color: #FFFFFF; background: var(--azure); border-color: var(--azure); }
+.loc-fab.is-unfollow { color: var(--azure); background: var(--azure-soft); border-color: var(--azure); }
+.loc-fab.is-err { color: var(--amber); background: var(--amber-soft); border-color: var(--amber-line); }
+@keyframes locPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(15,92,135,0.35); } 50% { box-shadow: 0 0 0 7px rgba(15,92,135,0); } }
 
 .map-loc-pill {
-  position: absolute; left: 8px; right: 56px; bottom: 30px; z-index: 6;
-  background: rgba(255, 253, 249, 0.96); border: 1px solid var(--line);
-  border-radius: 10px; padding: 5px 8px; font-size: 11px; color: var(--ink-2);
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px;
+  position: absolute; left: 10px; right: 62px; bottom: 32px; z-index: 6;
+  background: rgba(255,255,255,0.96); border: 1px solid var(--line);
+  border-radius: 10px; padding: 5px 9px; font-size: 11.5px; color: var(--ink-2);
+  box-shadow: var(--shadow-sm); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px;
 }
 .map-loc-pill[hidden] { display: none; }
 .map-loc-pill strong { color: var(--ink); }
-.map-loc-pill.is-warn { background: #fdf3ee; border-color: #e4bfb2; color: #7c2716; }
-.map-loc-pill button, .map-loc-pill a { font-size: 11px; font-weight: 650; color: var(--rust); text-decoration: none; padding: 0; }
-.map-loc-pill .loc-act-blue { color: #1d4ed8; }
-
-.near-me-btn { padding: 3px 10px; min-height: 26px; font-size: 11.5px; }
-.near-me-btn[aria-pressed="true"] { background: #2563eb; border-color: #1d4ed8; color: #fff; }
-
-.loc-status-card {
-  background: #f2f6fc; border: 1px solid #c9d9f1; border-radius: 12px;
-  padding: 9px 11px; font-size: 12px; color: #1e3a5f; display: flex; flex-direction: column; gap: 6px;
+.map-loc-pill.is-warn { background: var(--amber-soft); border-color: var(--amber-line); color: var(--amber); }
+.map-loc-pill button, .map-loc-pill a { font-size: 11.5px; font-weight: 650; color: var(--azure); text-decoration: none; padding: 0; }
+.map-attr {
+  position: absolute; left: 10px; bottom: 8px; z-index: 5;
+  background: rgba(255,255,255,0.9); padding: 2px 6px; border-radius: 5px;
+  font-size: 9.5px; color: var(--muted); pointer-events: none; max-width: calc(100% - 72px);
 }
-.loc-status-card.is-warn { background: var(--rust-bg); border-color: #e6bfb2; color: #7c2716; }
-.loc-status-acts { display: flex; flex-wrap: wrap; gap: 6px; }
-.loc-status-acts .btn { min-height: 26px; padding: 3px 9px; font-size: 11.5px; }
 
-.act-trio {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 8px;
-}
-.act-btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 3px;
-  min-height: 40px; padding: 6px 5px; border-radius: 10px;
-  font-size: 12px; font-weight: 650; text-decoration: none; text-align: center;
-  border: 1px solid var(--line); background: var(--paper); color: var(--ink);
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-.act-btn.pri { background: var(--ink); border-color: var(--ink); color: #fffaf0; }
-.act-btn.dp { background: #fdf6e9; border-color: #e4c997; color: #92400e; }
-.act-btn.xhs { background: #fdf2f4; border-color: #ebc2cb; color: #be123c; }
-.act-btn:active { opacity: 0.85; }
-
-.more-acts { margin-top: 5px; }
-.more-acts summary {
-  font-size: 11px; color: var(--grey); font-weight: 600; cursor: pointer;
-  list-style: none; display: inline-flex; align-items: center; gap: 3px; padding: 2px 2px;
-}
-.more-acts summary::-webkit-details-marker { display: none; }
-.more-acts-body {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px;
-  margin-top: 4px; padding: 6px 8px; border-radius: 8px; background: #f8f4ec;
-  font-size: 11.5px;
-}
-.more-acts-body a, .more-acts-body button { color: var(--rust); font-weight: 600; text-decoration: none; padding: 0; }
-.more-note { width: 100%; font-size: 10.5px; color: var(--grey); line-height: 1.4; }
-
-.ev-fold { background: #faf6ee; border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; }
-.ev-fold summary { font-size: 11.5px; color: var(--grey); font-weight: 650; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
-.ev-fold summary::-webkit-details-marker { display: none; }
-.ev-fold p { font-size: 11px; color: var(--ink-2); margin-top: 5px; line-height: 1.48; }
-
-.ref-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 11px; color: var(--grey); margin-top: 2px; }
-.rating-badge {
-  display: inline-flex; align-items: center; gap: 3px;
-  padding: 1.5px 6.5px; border-radius: 99px; font-size: 11px; font-weight: 650;
-  background: var(--gold-bg); color: #734c10; white-space: nowrap;
-}
-.rating-badge.is-none { background: var(--soft); color: var(--grey); font-weight: 550; }
-
-.amap-bar {
-  position: fixed; left: 50%; bottom: calc(var(--bar-h) + env(safe-area-inset-bottom, 0px) + 10px);
-  transform: translateX(-50%); width: min(680px, calc(100% - 24px)); z-index: 95;
-  background: var(--ink); color: #fffaf0; border-radius: 12px;
-  padding: 9px 11px; font-size: 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.22);
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
-}
-.amap-bar[hidden] { display: none; }
-.amap-bar .ab-acts { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-.amap-bar .btn { min-height: 26px; padding: 3px 9px; font-size: 11.5px; background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.3); color: #fffaf0; }
-.amap-bar .btn.pri { background: #f6eedf; border-color: #f6eedf; color: var(--ink); }
-.map-bar .btn.is-pick { background: var(--gold); border-color: var(--gold); color: #fff; }
 .map-sheet {
-  flex: 0 0 auto;
-  background: var(--card);
+  flex: 0 0 auto; background: var(--surface);
   border-top: 1px solid var(--line);
-  padding: 9px 12px 11px;
-  max-height: 36%;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior: contain;
+  box-shadow: 0 -4px 16px rgba(18,34,46,0.06);
+  padding: 11px 13px 12px; max-height: 41%;
+  overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
 }
-.sheet-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 4px; }
-.sheet-head h3 { font-family: var(--song); font-size: 16px; color: var(--ink); }
-.sheet-sub { font-size: 12px; color: var(--ink-2); line-height: 1.48; margin-bottom: 6px; }
-.near-list { display: flex; flex-direction: column; gap: 5px; margin-top: 6px; }
+.sheet-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 5px; }
+.sheet-head h3 { font-family: var(--song); font-size: 17px; color: var(--ink); }
+.sheet-sub { font-size: 12px; color: var(--ink-2); line-height: 1.5; margin-bottom: 7px; }
+.near-list { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
 .near-item {
   display: flex; justify-content: space-between; align-items: center; gap: 8px;
-  padding: 6px 9px; border-radius: 9px; background: #f8f4ec; border: 1px solid var(--line-soft);
+  min-height: 48px; padding: 8px 10px; border-radius: 11px;
+  background: var(--bg); border: 1px solid var(--line-soft);
   text-align: left; width: 100%;
 }
-.near-item b { display: block; font-size: 12.5px; color: var(--ink); }
-.near-item small { display: block; font-size: 11px; color: var(--grey); }
-.score-pill { font-weight: 750; font-size: 12px; color: var(--rust); white-space: nowrap; }
+.near-item b { display: block; font-size: 13px; color: var(--ink); }
+.near-item small { display: block; font-size: 11.5px; color: var(--muted); }
+.score-pill { font-weight: 700; font-size: 11.5px; color: var(--amber); white-space: nowrap; }
 
-/* Food Tab */
-.filter-bar { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 1px; }
+/* ===== Tab 3: Food (clean airy sheet list) ===== */
+.pad { padding: 10px 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+.near-me-btn {
+  min-height: 36px; padding: 4px 12px; border-radius: 99px;
+  border: 1px solid var(--azure-line); background: var(--azure-soft); color: var(--azure);
+  font-size: 12px; font-weight: 650;
+}
+.near-me-btn[aria-pressed="true"] { background: var(--azure); border-color: var(--azure); color: #FFFFFF; }
+.filter-bar { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; padding: 4px 0 8px; }
 .filter-bar::-webkit-scrollbar { display: none; }
 .filter-bar button {
-  flex: 0 0 auto; padding: 4px 10px; border-radius: 99px;
-  border: 1px solid var(--line); background: var(--card); font-size: 12px; font-weight: 600;
+  flex: 0 0 auto; min-height: 34px; padding: 4px 12px; border-radius: 99px;
+  border: 1px solid var(--line-soft); background: var(--bg); color: var(--ink-2);
+  font-size: 12px; font-weight: 600;
 }
-.filter-bar button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fffaf0; }
-.food-card h4 { font-size: 14.5px; color: var(--ink); }
-.food-meta { font-size: 11.5px; color: var(--grey); margin: 3px 0 5px; }
+.filter-bar button[aria-pressed="true"] { background: var(--azure); border-color: var(--azure); color: #FFFFFF; }
 
-/* Tools Tab */
-.tool-acc {
-  background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+.ev-fold { background: var(--surface); border: 1px solid var(--line-soft); border-radius: 12px; padding: 8px 12px; }
+.ev-fold summary { font-size: 12px; color: var(--muted); font-weight: 650; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+.ev-fold summary::-webkit-details-marker { display: none; }
+.ev-fold p { font-size: 11.5px; color: var(--ink-2); margin-top: 6px; line-height: 1.5; }
+
+.loc-status-card {
+  background: var(--azure-soft); border: 1px solid var(--azure-line); border-radius: 12px;
+  padding: 10px 12px; font-size: 12px; color: var(--ink); display: flex; flex-direction: column; gap: 7px;
 }
+.loc-status-card.is-warn { background: var(--amber-soft); border-color: var(--amber-line); color: var(--amber); }
+.loc-status-acts { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.food-sheet {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+  box-shadow: var(--shadow-sm); overflow: hidden;
+}
+.food-card { padding: 12px 13px; }
+.food-card + .food-card { border-top: 1px solid var(--line-soft); }
+.food-card h4 { font-size: 15px; font-weight: 700; color: var(--ink); }
+.food-meta { font-size: 11.5px; color: var(--muted); margin: 3px 0 4px; }
+
+.supply-card {
+  background: var(--surface); border: 1px solid var(--amber-line); border-radius: 14px; padding: 11px 13px;
+}
+.supply-card h4 { font-size: 14px; color: var(--amber); margin-bottom: 5px; }
+
+/* ===== Tab 4: Tools (no heavy black blocks!) ===== */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 11px 13px; box-shadow: var(--shadow-sm); }
+.tool-acc { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-sm); overflow: hidden; }
 .tool-acc > summary {
-  list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 8px;
-  padding: 12px 13px; font-size: 14.5px; font-weight: 700; cursor: pointer;
+  list-style: none; min-height: 50px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  padding: 12px 14px; font-size: 14.5px; font-weight: 700; color: var(--ink); cursor: pointer;
 }
 .tool-acc > summary::-webkit-details-marker { display: none; }
-.tool-body { padding: 0 13px 13px; border-top: 1px solid #eee7da; font-size: 12.5px; color: var(--ink-2); }
+.tool-body { padding: 0 14px 14px; border-top: 1px solid var(--line-soft); font-size: 12.5px; color: var(--ink-2); }
 .tool-body > * + * { margin-top: 9px; }
 
-.b-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 9px; }
-.b-box { background: #f8f4ec; border: 1px solid var(--line-soft); border-radius: 10px; padding: 7px 9px; }
-.b-box label { display: block; font-size: 11px; color: var(--grey); font-weight: 650; margin-bottom: 3px; }
-.b-box input, .b-box select { width: 100%; border: 1px solid #cfc6b5; border-radius: 7px; padding: 4px 6px; background: #fffdf9; font-size: 13px; }
+.b-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.b-box { background: var(--bg); border: 1px solid var(--line-soft); border-radius: 10px; padding: 8px 10px; }
+.b-box label { display: block; font-size: 11px; color: var(--muted); font-weight: 650; margin-bottom: 4px; }
+.b-box input, .b-box select {
+  width: 100%; min-height: 36px; border: 1px solid var(--line); border-radius: 8px;
+  padding: 4px 8px; background: var(--surface); color: var(--ink); font-size: 13px;
+}
+.b-box.is-wide { grid-column: 1 / -1; }
+.b-box select { padding-right: 6px; font-size: 13px; }
 .stepper { display: inline-flex; align-items: center; gap: 10px; }
-.stepper button { width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 15px; line-height: 1; }
-.b-sum { background: var(--ink); color: #fffaf0; border-radius: 12px; padding: 11px 12px; margin-top: 9px; }
-.b-sum .tot { font-family: var(--song); font-size: 26px; color: #f6dcb0; }
-.b-row { display: flex; justify-content: space-between; font-size: 12px; margin-top: 4px; gap: 8px; }
+.stepper button {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: var(--azure-soft); border: 1px solid var(--azure-line);
+  color: var(--azure); font-size: 17px; font-weight: 600; line-height: 1;
+}
+/* Refined Light Mist-Azure Budget Summary (replaces heavy black block!) */
+.b-sum {
+  background: var(--azure-soft); border: 1px solid var(--azure-line);
+  color: var(--ink); border-radius: 13px; padding: 13px 14px; margin-top: 10px;
+}
+.b-sum .tot { font-family: var(--song); font-size: 28px; color: var(--azure); font-variant-numeric: tabular-nums; margin: 2px 0 6px; }
+.b-row { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--ink-2); padding: 3px 0; border-bottom: 1px dashed rgba(15,92,135,0.16); gap: 8px; }
+.b-row:last-child { border-bottom: 0; }
+.b-row b { color: var(--ink); font-variant-numeric: tabular-nums; }
 
-.cl-row { display: flex; gap: 8px; align-items: flex-start; padding: 6px 0; border-bottom: 1px dashed var(--line-soft); font-size: 12.5px; cursor: pointer; }
+.cl-row { display: flex; gap: 10px; align-items: flex-start; min-height: 44px; padding: 9px 0; border-bottom: 1px solid var(--line-soft); font-size: 13px; cursor: pointer; }
 .cl-row:last-child { border-bottom: 0; }
-.cl-row input { margin-top: 3px; width: 15px; height: 15px; accent-color: var(--pine); flex: 0 0 auto; }
-.cl-row.done span { text-decoration: line-through; color: #8c9696; }
+.cl-row input { margin-top: 2px; width: 18px; height: 18px; accent-color: var(--azure); flex: 0 0 auto; }
+.cl-row.done span { text-decoration: line-through; color: var(--muted); }
 
-/* Fixed Bottom Nav */
+/* ===== Fixed Bottom Navigation (porcelain, clean top indicator) ===== */
 .bottom-nav {
   position: fixed; left: 50%; transform: translateX(-50%); bottom: 0;
-  width: min(720px, 100%); z-index: 50;
+  width: min(760px, 100%); z-index: 50;
   display: grid; grid-template-columns: repeat(4, 1fr);
-  background: rgba(255, 253, 249, 0.96); backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(14px);
   border-top: 1px solid var(--line);
-  padding: 5px 8px calc(5px + env(safe-area-inset-bottom, 0px));
+  padding: 2px 8px env(safe-area-inset-bottom, 0px);
   height: calc(var(--bar-h) + env(safe-area-inset-bottom, 0px));
 }
 .b-tab {
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-  font-size: 11px; font-weight: 600; color: var(--grey); border-radius: 10px;
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2px; min-height: 48px; font-size: 11px; font-weight: 600; color: var(--muted);
 }
-.b-tab svg { width: 20px; height: 20px; }
-.b-tab[aria-selected="true"] { color: var(--rust); background: var(--rust-bg); }
+.b-tab svg { width: 21px; height: 21px; }
+.b-tab[aria-selected="true"] { color: var(--azure); font-weight: 750; }
+.b-tab[aria-selected="true"]::before {
+  content: ""; position: absolute; top: 0; width: 24px; height: 2.5px;
+  border-radius: 0 0 3px 3px; background: var(--azure);
+}
 
-/* Toast & Modal */
+/* Toast, Amap Fallback Bar & Lightbox */
 .toast {
   position: fixed; left: 50%; bottom: calc(var(--bar-h) + 14px);
   transform: translateX(-50%) translateY(14px);
-  background: var(--ink); color: #fffaf0; padding: 7px 13px; border-radius: 99px;
+  background: var(--ink); color: #FFFFFF; padding: 8px 14px; border-radius: 99px;
   font-size: 12px; font-weight: 600; opacity: 0; pointer-events: none;
   transition: opacity 0.18s ease, transform 0.18s ease; z-index: 90; max-width: 90vw; text-align: center;
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+.amap-bar {
+  position: fixed; left: 50%; bottom: calc(var(--bar-h) + env(safe-area-inset-bottom, 0px) + 10px);
+  transform: translateX(-50%); width: min(680px, calc(100% - 24px)); z-index: 95;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--azure-line);
+  border-radius: 14px; padding: 10px 12px; font-size: 12px; box-shadow: var(--shadow-md);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+}
+.amap-bar[hidden] { display: none; }
+.amap-bar .ab-acts { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+
 .modal {
-  position: fixed; inset: 0; z-index: 120; background: rgba(15, 24, 28, 0.9);
+  position: fixed; inset: 0; z-index: 120; background: rgba(18, 34, 46, 0.88);
   display: none; flex-direction: column; padding: 14px;
 }
 .modal.open { display: flex; }
-.modal-head { display: flex; justify-content: space-between; align-items: center; color: #fffaf0; margin-bottom: 8px; gap: 8px; }
+.modal-head { display: flex; justify-content: space-between; align-items: center; color: #FFFFFF; margin-bottom: 8px; gap: 8px; }
 .modal-title { font-size: 14px; font-weight: 650; }
-.modal-close { background: rgba(255,255,255,0.14); color: #fff; border-color: rgba(255,255,255,0.3); }
+.modal-close { min-height: 40px; background: rgba(255,255,255,0.16); color: #FFFFFF; border-color: rgba(255,255,255,0.34); }
 .modal-body { flex: 1; display: flex; align-items: center; justify-content: center; overflow: auto; }
 .modal-body img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 10px; }
-.modal-cap { color: rgba(255,250,240,0.78); font-size: 11px; text-align: center; margin-top: 8px; }
+.modal-cap { color: rgba(255,255,255,0.86); font-size: 11.5px; text-align: center; margin-top: 8px; }
 
-/* Small phone tuning (<=370px) */
+/* Small screen (<=370px) */
 @media (max-width: 370px) {
-  .stop-head { grid-template-columns: 60px minmax(0, 1fr) 16px; gap: 8px; }
+  .mh-hero { min-height: 120px; }
+  .mh-left { width: 70%; padding: 12px 6px 11px 12px; }
+  .mh-theme { font-size: 18px; }
+  .stop-head { grid-template-columns: 16px 60px minmax(0, 1fr) 14px; gap: 8px; }
   .stop-thumb { width: 60px; height: 54px; }
-  .leg { padding-left: 33px; }
-  .leg::before { left: 20px; }
-  .wx-cols { grid-template-columns: 1fr; }
-  .lj-routes { grid-template-columns: 1fr; }
-  .b-grid { grid-template-columns: 1fr; }
-  .g-row { grid-template-columns: 48px minmax(0, 1fr); }
+  .stop-name { font-size: 15px; }
+  .stop-sub { font-size: 12.5px; }
+  .stop-detail { padding-left: 16px; }
+  .wx-cols, .lj-routes, .b-grid { grid-template-columns: 1fr; }
 }
 
 /* Desktop polish */
 @media (min-width: 820px) {
   .app { max-width: 980px; }
   .bottom-nav { width: 980px; }
-  .route-flow { max-width: 780px; margin: 0 auto; width: 100%; }
-  .wx-card, .day-cue, .ret-bar, .route-head { max-width: 780px; margin: 0 auto; width: 100%; }
+  .today-wrap { max-width: 780px; margin: 0 auto; }
   .map-shell { flex-direction: row; height: calc(100dvh - var(--bar-h)); }
   .map-bar {
     position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 6;
-    border-radius: 99px; border: 1px solid var(--line); box-shadow: 0 2px 10px rgba(0,0,0,0.09);
+    border-radius: 99px; border: 1px solid var(--line); box-shadow: var(--shadow-md);
   }
   .map-canvas-wrap { flex: 1; height: 100%; }
-  .map-sheet { width: 350px; max-height: 100%; border-top: 0; border-left: 1px solid var(--line); }
+  .map-sheet { width: 356px; max-height: 100%; border-top: 0; border-left: 1px solid var(--line); }
 }
 </style>
 </head>
 <body>
   <div class="app">
-    <!-- TAB 1: 行程（首页即用） -->
+    <!-- TAB 1: 行程 -->
     <main class="pane active" id="pane-today">
       <header class="top-bar">
         <div class="top-brand">
-          <h1 class="brand-title">洛阳 · 四天三晚</h1>
-          <span class="brand-date">2027.01.02–01.05 · 随行版</span>
+          <span class="brand-title">洛阳冬日随行</span>
+          <span class="brand-date">2027.01.02–01.05</span>
         </div>
         <div class="date-grid" id="dateGrid" role="tablist" aria-label="选择行程日期"></div>
       </header>
-      <div class="pad" id="todayBody"></div>
+      <div class="today-wrap" id="todayBody"></div>
     </main>
 
-    <!-- TAB 2: 地图（可选工具，平滑连续缩放） -->
+    <!-- TAB 2: 地图 -->
     <section class="pane" id="pane-map" aria-label="离线矢量地图">
       <div class="map-shell">
         <div class="map-bar">
           <div class="grp">
-            <button type="button" class="btn pri" id="btnFitDay">当天</button>
-            <button type="button" class="btn" id="btnFitAll">全程</button>
-            <button type="button" class="btn" id="btnFitNear">附近</button>
-            <button type="button" class="btn" id="btnResetMap" aria-label="重置当前视角">重置</button>
+            <button type="button" class="m-pill pri" id="btnFitDay">当天</button>
+            <button type="button" class="m-pill" id="btnFitAll">全程</button>
+            <button type="button" class="m-pill" id="btnFitNear">附近</button>
+            <button type="button" class="m-pill" id="btnResetMap" aria-label="重置当前视角">重置</button>
           </div>
           <div class="grp">
-            <button type="button" class="btn pri" id="btnToggleFoods" aria-pressed="true">食店</button>
+            <button type="button" class="m-pill pri" id="btnToggleFoods" aria-pressed="true">食店</button>
           </div>
         </div>
         <div class="map-canvas-wrap" id="mapWrap">
@@ -747,7 +669,7 @@ svg.wx-svg { width: 40px; height: 40px; flex: 0 0 auto; display: block; }
             </button>
           </div>
           <div class="map-loc-pill" id="mapLocPill" hidden></div>
-          <div class="map-attr">OpenFreeMap · © OSM · OSRM · 定位仅本地计算不上传</div>
+          <div class="map-attr">OpenFreeMap · © OSM · OSRM · 定位仅本地计算</div>
         </div>
         <aside class="map-sheet" id="mapSheet" aria-live="polite"></aside>
       </div>
@@ -757,8 +679,8 @@ svg.wx-svg { width: 40px; height: 40px; flex: 0 0 auto; display: block; }
     <section class="pane" id="pane-food" aria-label="附近美食">
       <header class="top-bar">
         <div class="top-brand">
-          <h2 class="brand-title">实查食店 · 12 家分店</h2>
-          <button type="button" class="btn near-me-btn" id="btnNearMe" aria-pressed="false">离我最近</button>
+          <h2 class="brand-title">洛阳食单 · 12 家</h2>
+          <button type="button" class="near-me-btn" id="btnNearMe" aria-pressed="false">离我最近</button>
         </div>
         <div class="filter-bar" id="foodZones" role="group" aria-label="按片区筛选"></div>
       </header>
@@ -769,15 +691,15 @@ svg.wx-svg { width: 40px; height: 40px; flex: 0 0 auto; display: block; }
     <section class="pane" id="pane-tools" aria-label="工具与资料">
       <header class="top-bar">
         <div class="top-brand">
-          <h2 class="brand-title">清单 · 预算 · 住宿 · 来源</h2>
-          <span class="brand-date">参考行程 · 离线可用</span>
+          <h2 class="brand-title">行囊与资料</h2>
+          <span class="brand-date">离线可用</span>
         </div>
       </header>
       <div class="pad" id="toolsBody"></div>
     </section>
   </div>
 
-  <!-- Fixed Bottom Navigation (consistent SVG icons) -->
+  <!-- Fixed Bottom Navigation (44px+ touch targets) -->
   <nav class="bottom-nav" aria-label="主导航">
     <button type="button" class="b-tab" data-tab="today" aria-selected="true" id="nav-today"></button>
     <button type="button" class="b-tab" data-tab="map" aria-selected="false" id="nav-map"></button>
@@ -1177,21 +1099,21 @@ window.FIELD_DATA = {
           seq: '山门 → 天王殿 →（远观围挡大佛殿）→ 大雄宝殿 → 清凉台 → 齐云塔院 → 印/缅/泰国际佛殿苑',
           photoSpot: '红墙山门、齐云塔侧影、泰式金顶与缅式白塔。',
           cut: '时间紧把齐云塔院压至 15 分，保大雄宝殿与国际佛殿苑。',
-          leg: { icon: 'eat', short: '午饭休整' },
+          leg: { icon: 'eat', short: '就近午饭' },
           nextDetail: '出山门就近吃午饭，连同转场预留约 2 小时。',
           openTip: '大佛殿、接引殿自 2026-08-16 起围挡封闭修缮（0379-63789090）。',
         },
         {
           id: 's2_lunch', placeId: 'baima', navOverride: '清澜斋素食餐厅白马寺店',
           when: '午间', fixed: false, title: '午饭与转场',
-          gist: '约 2 小时 · 含吃饭、车程、缓冲',
-          stay: '约 2 小时',
+          gist: '饭 45–60分，含车程共约 2h',
+          stay: '共约 2 小时（含车程与缓冲）',
           emblem: { icon: 'taxi', tint: 't-ice' },
           gate: '寺旁清澜斋素食自助（约¥40）或周边简餐；饭后定位「龙门石窟西北服务区游客中心」。',
-          seq: '午饭休整 45–60分 → 打车转场 40–55分（25.9km）→ 步行进园与排队缓冲 15–20分',
+          seq: '午饭休整 45–60分 → 打车转场 40–55分（25.9km）→ 进园排队缓冲 15–20分（合计约 2h）',
           photoSpot: '—',
           cut: '想省钱可改 58 路直达公交（¥1.5，06:15–19:00），但耗时 70–90 分，需更早吃完出发以防错过 16:30 停售。',
-          leg: { icon: 'taxi', short: '约50分' },
+          leg: { icon: 'taxi', short: '打车 40–55分（已计入约2h）' },
           nextDetail: '首选打车 ¥45–65 直达西北游客中心；备 58 路公交 ¥1.5。',
         },
         {
@@ -1553,13 +1475,12 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
 
     function render() {
       ctx.setTransform(st.dpr, 0, 0, st.dpr, 0, 0);
-      ctx.fillStyle = '#f2ede1';
+      ctx.fillStyle = '#F2F6FA';
       ctx.fillRect(0, 0, st.w, st.h);
 
       const m = VEC.macro.layers, mid = VEC.mid.layers, u = VEC.urban.layers;
       const dOld = VEC.detail_old.layers, dLm = VEC.detail_lm.layers;
 
-      // Smooth crossfade alphas (visual detail blends without altering scale or center)
       const aUrbanPoly = smoothAlpha(st.z, 10.0, 10.6);
       const aDetailPoly = smoothAlpha(st.z, 12.6, 13.2);
       const aMidRoad = smoothAlpha(st.z, 9.4, 9.9);
@@ -1567,55 +1488,55 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
       const aDetailRoad = smoothAlpha(st.z, 12.8, 13.3);
       const aMetro = smoothAlpha(st.z, 10.4, 10.9);
 
-      // 1. Macro base always underneath (zero blank edges)
-      drawPolyList(m.green, '#dbe4d4', null, 0, true);
-      drawPolyList(m.water, '#bad4da', null, 0, true);
-      drawPolyList(m.river, null, '#a4c7cf', st.z < 10 ? 1.8 : 2.5, false);
+      // 1. Daylight porcelain macro base
+      drawPolyList(m.green, '#DCECE3', null, 0, true);
+      drawPolyList(m.water, '#CBE2F0', null, 0, true);
+      drawPolyList(m.river, null, '#A9CCE2', st.z < 10 ? 1.8 : 2.5, false);
 
-      // 2. Urban & detail polygons with smooth fade-in
+      // 2. Urban & detail polygons
       if (aUrbanPoly > 0) {
-        drawPolyList(u.city, 'rgba(232,223,206,0.68)', null, 0, true, aUrbanPoly);
-        drawPolyList(u.green, 'rgba(209,224,200,0.8)', null, 0, true, aUrbanPoly);
-        drawPolyList(u.water, '#b5d2d9', null, 0, true, aUrbanPoly);
+        drawPolyList(u.city, 'rgba(229,237,244,0.75)', null, 0, true, aUrbanPoly);
+        drawPolyList(u.green, 'rgba(210,232,220,0.86)', null, 0, true, aUrbanPoly);
+        drawPolyList(u.water, '#C2DCEE', null, 0, true, aUrbanPoly);
       }
       if (aDetailPoly > 0) {
-        drawPolyList(dOld.green, 'rgba(206,222,197,0.85)', null, 0, true, aDetailPoly);
-        drawPolyList(dOld.water, '#b2d0d7', null, 0, true, aDetailPoly);
-        drawPolyList(dLm.green, 'rgba(206,222,197,0.85)', null, 0, true, aDetailPoly);
-        drawPolyList(dLm.water, '#b2d0d7', null, 0, true, aDetailPoly);
+        drawPolyList(dOld.green, 'rgba(205,230,217,0.88)', null, 0, true, aDetailPoly);
+        drawPolyList(dOld.water, '#BDD9EC', null, 0, true, aDetailPoly);
+        drawPolyList(dLm.green, 'rgba(205,230,217,0.88)', null, 0, true, aDetailPoly);
+        drawPolyList(dLm.water, '#BDD9EC', null, 0, true, aDetailPoly);
       }
 
-      // 3. Roads smoothly crossfaded across LODs
+      // 3. Daylight clean roads (porcelain white + pale mist gold highways)
       if (aMidRoad < 0.99) {
         const wFactor = 1 - aMidRoad;
-        drawPolyList(m.primary, null, '#e5d4b2', 1.1, false, wFactor);
-        drawPolyList(m.trunk, null, '#e4be83', 1.6, false, wFactor);
-        drawPolyList(m.motorway, null, '#d9a462', 2.2, false, wFactor);
+        drawPolyList(m.primary, null, '#F4E5CA', 1.1, false, wFactor);
+        drawPolyList(m.trunk, null, '#EFCFA0', 1.6, false, wFactor);
+        drawPolyList(m.motorway, null, '#E3B678', 2.2, false, wFactor);
       }
       if (aMidRoad > 0 && aUrbanRoad < 0.99) {
         const wMid = aMidRoad * (1 - aUrbanRoad);
-        drawPolyList(mid.secondary, null, '#fbf5e8', 1.0, false, wMid);
-        drawPolyList(mid.primary, null, '#edd3a1', 1.5, false, wMid);
-        drawPolyList(mid.trunk, null, '#e6be80', 2.1, false, wMid);
-        drawPolyList(mid.motorway, null, '#d9a25e', 2.7, false, wMid);
+        drawPolyList(mid.secondary, null, '#FFFFFF', 1.1, false, wMid);
+        drawPolyList(mid.primary, null, '#F5E4C5', 1.5, false, wMid);
+        drawPolyList(mid.trunk, null, '#EFCF9E', 2.1, false, wMid);
+        drawPolyList(mid.motorway, null, '#E3B576', 2.7, false, wMid);
       }
       if (aUrbanRoad > 0) {
-        drawPolyList(u.tertiary, null, '#fcf9f1', 1.1, false, aUrbanRoad);
-        drawPolyList(u.secondary, null, '#f8eed9', 1.7, false, aUrbanRoad);
-        drawPolyList(u.primary, null, '#efd29d', 2.4, false, aUrbanRoad);
-        drawPolyList(u.trunk, null, '#e6be7f', 3.0, false, aUrbanRoad);
-        drawPolyList(u.motorway, null, '#d8a15d', 3.5, false, aUrbanRoad);
-        drawPolyList(u.river, null, '#95bec8', 3.2, false, aUrbanRoad);
-        drawPolyList(u.canal, null, '#abcad1', 1.6, false, aUrbanRoad);
+        drawPolyList(u.tertiary, null, '#FFFFFF', 1.1, false, aUrbanRoad);
+        drawPolyList(u.secondary, null, '#FDFBF7', 1.7, false, aUrbanRoad);
+        drawPolyList(u.primary, null, '#F5E4C3', 2.4, false, aUrbanRoad);
+        drawPolyList(u.trunk, null, '#EECC96', 3.0, false, aUrbanRoad);
+        drawPolyList(u.motorway, null, '#E2B374', 3.5, false, aUrbanRoad);
+        drawPolyList(u.river, null, '#9BC4DF', 3.2, false, aUrbanRoad);
+        drawPolyList(u.canal, null, '#B4D3E7', 1.6, false, aUrbanRoad);
       }
       if (aDetailRoad > 0) {
-        drawPolyList(dOld.minor, null, '#fcfaf4', 1.0, false, aDetailRoad);
-        drawPolyList(dOld.tertiary, null, '#fffcf5', 1.7, false, aDetailRoad);
-        drawPolyList(dOld.secondary, null, '#f9efd9', 2.5, false, aDetailRoad);
-        drawPolyList(dOld.primary, null, '#edd19a', 3.2, false, aDetailRoad);
-        drawPolyList(dLm.minor, null, '#fcfaf4', 1.1, false, aDetailRoad);
-        drawPolyList(dLm.path, null, '#cbbda4', 1.4, false, aDetailRoad);
-        drawPolyList(dLm.river, null, '#8fbac6', 4.6, false, aDetailRoad);
+        drawPolyList(dOld.minor, null, '#FFFFFF', 1.0, false, aDetailRoad);
+        drawPolyList(dOld.tertiary, null, '#FFFFFF', 1.7, false, aDetailRoad);
+        drawPolyList(dOld.secondary, null, '#FBF7EE', 2.5, false, aDetailRoad);
+        drawPolyList(dOld.primary, null, '#F3DFBA', 3.2, false, aDetailRoad);
+        drawPolyList(dLm.minor, null, '#FFFFFF', 1.1, false, aDetailRoad);
+        drawPolyList(dLm.path, null, '#BFCED9', 1.4, false, aDetailRoad);
+        drawPolyList(dLm.river, null, '#95C0DD', 4.6, false, aDetailRoad);
       }
 
       // 4. Metro lines
@@ -1631,24 +1552,24 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
       const R = VEC.routes;
       let distBadge = null;
       if (st.z < 10.6 && R.lm_to_laojun) {
-        drawFlatRoute(R.lm_to_laojun.pts, '#a33e29', 3.2, null);
+        drawFlatRoute(R.lm_to_laojun.pts, '#0F5C87', 3.2, null);
         const [sx, sy] = ll2px(112.4527, 34.5943);
         const [lx, ly] = ll2px(111.6436, 33.7208);
-        drawLineLL([[112.4527, 34.5943], [111.6436, 33.7208]], 'rgba(27,47,52,0.42)', 1.4, [4, 4]);
+        drawLineLL([[112.4527, 34.5943], [111.6436, 33.7208]], 'rgba(15,92,135,0.42)', 1.4, [4, 4]);
         distBadge = { x: (sx + lx) / 2 - 42, y: (sy + ly) / 2 - 6, lbl: '直线119km · 驾车150.4km' };
       } else {
         if (st.day === 'd1') {
-          if (R.lm_to_luoyi) drawFlatRoute(R.lm_to_luoyi.pts, 'rgba(163,62,41,0.82)', 3.0, null);
+          if (R.lm_to_luoyi) drawFlatRoute(R.lm_to_luoyi.pts, 'rgba(15,92,135,0.82)', 3.0, null);
         } else if (st.day === 'd2') {
-          if (R.old_to_baima) drawFlatRoute(R.old_to_baima.pts, 'rgba(41,89,73,0.82)', 3.0, null);
-          if (R.baima_to_lm) drawFlatRoute(R.baima_to_lm.pts, 'rgba(148,99,30,0.88)', 3.0, [6, 4]);
-          if (R.lm_to_station) drawFlatRoute(R.lm_to_station.pts, 'rgba(43,90,117,0.75)', 2.4, [5, 4]);
+          if (R.old_to_baima) drawFlatRoute(R.old_to_baima.pts, 'rgba(14,104,86,0.82)', 3.0, null);
+          if (R.baima_to_lm) drawFlatRoute(R.baima_to_lm.pts, 'rgba(180,83,9,0.88)', 3.0, [6, 4]);
+          if (R.lm_to_station) drawFlatRoute(R.lm_to_station.pts, 'rgba(15,92,135,0.75)', 2.4, [5, 4]);
         } else if (st.day === 'd4') {
-          if (R.lm_to_luoyi) drawFlatRoute(R.lm_to_luoyi.pts, 'rgba(43,90,117,0.85)', 3.0, [6, 4]);
+          if (R.lm_to_luoyi) drawFlatRoute(R.lm_to_luoyi.pts, 'rgba(15,92,135,0.85)', 3.0, [6, 4]);
         } else {
-          if (R.lm_to_luoyi) drawFlatRoute(R.lm_to_luoyi.pts, 'rgba(163,62,41,0.7)', 2.6, null);
-          if (R.old_to_baima) drawFlatRoute(R.old_to_baima.pts, 'rgba(41,89,73,0.7)', 2.6, null);
-          if (R.baima_to_lm) drawFlatRoute(R.baima_to_lm.pts, 'rgba(148,99,30,0.75)', 2.6, [6, 4]);
+          if (R.lm_to_luoyi) drawFlatRoute(R.lm_to_luoyi.pts, 'rgba(15,92,135,0.7)', 2.6, null);
+          if (R.old_to_baima) drawFlatRoute(R.old_to_baima.pts, 'rgba(14,104,86,0.7)', 2.6, null);
+          if (R.baima_to_lm) drawFlatRoute(R.baima_to_lm.pts, 'rgba(180,83,9,0.75)', 2.6, [6, 4]);
         }
       }
 
@@ -1704,10 +1625,10 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
           const isSel = st.selType === 'food' && st.selId === f.id;
           ctx.beginPath();
           ctx.arc(x, y, isSel ? 8.5 : 5.8, 0, PI * 2);
-          ctx.fillStyle = isSel ? '#a33e29' : '#b87a24';
+          ctx.fillStyle = isSel ? '#0F5C87' : '#C26713';
           ctx.fill();
-          ctx.lineWidth = isSel ? 2.5 : 1.5;
-          ctx.strokeStyle = '#fffdf9';
+          ctx.lineWidth = isSel ? 2.5 : 1.6;
+          ctx.strokeStyle = '#FFFFFF';
           ctx.stroke();
           renderedHits.push({ type: 'food', id: f.id, x, y, r: isSel ? 16 : 12 });
           if (!isSel && st.z >= 13.3) {
@@ -1747,7 +1668,7 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
         const [x, y] = ll2px(p.lon, p.lat);
         if (x < -20 || x > st.w + 20 || y < -20 || y > st.h + 20) return;
         const isSel = !p.isCluster && st.selType === 'place' && st.selId === p.id;
-        const col = isSel ? '#a33e29' : (p.isCluster ? '#1b2f34' : (p.kind === 'hub' ? '#2b5a75' : (p.kind === 'warn' ? '#9e4722' : '#1b2f34')));
+        const col = isSel ? '#B45309' : (p.isCluster ? '#0F5C87' : (p.kind === 'hub' ? '#0F5C87' : (p.kind === 'warn' ? '#B45309' : '#12222E')));
         ctx.beginPath();
         ctx.arc(x, y, isSel ? 10 : (p.isCluster ? 9.5 : 7.2), 0, PI * 2);
         ctx.fillStyle = col;
@@ -1784,9 +1705,9 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
         const [x, y] = ll2px(lo, la);
         const tw = ctx.measureText(txt).width + 4;
         if (canPlace(x - tw/2, y - 7, tw, 13)) {
-          ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(246,242,234,0.88)';
+          ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(242,246,250,0.92)';
           ctx.strokeText(txt, x, y + 4);
-          ctx.fillStyle = cls === 'c' ? '#495454' : '#737d7b';
+          ctx.fillStyle = cls === 'c' ? '#384E5E' : '#586E7F';
           ctx.fillText(txt, x, y + 4);
         }
       });
@@ -1807,11 +1728,11 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
         ctx.font = '700 12px -apple-system,PingFang SC,sans-serif';
         const h = selDraw.type === 'place' ? 20 : 18;
         const oy = selDraw.type === 'place' ? 29 : 26;
-        ctx.fillStyle = '#a33e29';
-        ctx.strokeStyle = '#fffdf9';
-        ctx.lineWidth = 1.5;
+        ctx.fillStyle = '#0F5C87';
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 1.6;
         roundRect(selDraw.x - selDraw.tw/2, selDraw.y - oy, selDraw.tw, h, h/2); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#fffaf0'; ctx.textAlign = 'center';
+        ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center';
         ctx.fillText(selDraw.lbl, selDraw.x, selDraw.y - oy + h - 5.5);
       }
 
@@ -2094,6 +2015,7 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
     tab: 'today',
     day: defaultDayKey(),
     openStopId: null,
+    wxOpen: false,
     wx: savedWx,
     wxStatus: '离线快照',
     foodZone: '全部',
@@ -2613,14 +2535,23 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
     return { supply: false, list: candidates, emptyNote: stop.nearEmptyNote || '' };
   }
 
+  const DAY_SHORT_THEME = { d1: '夜拍', d2: '双景', d3: '老君山', d4: '返沪' };
+  const DAY_HERO = {
+    d1: { key: 'wenfeng_pagoda', cap: '洛邑古城 · 文峰塔' },
+    d2: { key: 'longmen_overview', cap: '龙门石窟 · 伊河两岸全景' },
+    d3: { key: 'laojunshan_plank', cap: '老君山高空栈道' },
+    d4: { key: 'yingtian_day', cap: '应天门 · 晴日告别' },
+  };
+
   function renderToday() {
     $('dateGrid').innerHTML = ['d1','d2','d3','d4'].map(k => {
       const d = D.days[k];
-      return `<button type="button" class="d-btn" data-day="${k}" aria-pressed="${st.day === k}"><b>${esc(d.label)} ${esc(d.wk)}</b><small>${esc(d.theme.split('·')[0].trim())}</small></button>`;
+      return `<button type="button" class="d-btn" data-day="${k}" aria-pressed="${st.day === k}"><b>${esc(d.label)}</b><small>${esc(d.wk)} · ${esc(DAY_SHORT_THEME[k] || '')}</small></button>`;
     }).join('');
 
     const dayObj = D.days[st.day];
     const w = st.wx.days[dayObj.date];
+    const hero = DAY_HERO[st.day] || DAY_HERO.d1;
     let isNightNow = false;
     try {
       const np = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', hour12:false }).formatToParts(new Date());
@@ -2628,55 +2559,65 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
       if (`${mp.year}-${mp.month}-${mp.day}` === dayObj.date && Number(mp.hour) >= 18) isNightNow = true;
     } catch (e) {}
     const wKind = wmoToKind(w.wmo, isNightNow, w.divergent);
+    const footWarn = !!(w.discrepancy || (dayObj.cue && dayObj.cue.warn));
+    const footText = w.discrepancy
+      ? `${w.discrepancy} · ${dayObj.cue ? dayObj.cue.text : ''}`
+      : (dayObj.cue ? dayObj.cue.text : '行程弹性，可按体力随时调整');
 
-    const wxHtml = `
-      <section class="card wx-card" aria-label="当日天气">
-        <div class="wx-row">
-          ${weatherSvg(wKind, `${w.target} ${dayObj.label} ${w.summary} ${w.temp}`)}
-          <div class="wx-body">
-            <div class="wx-line1">
-              <span class="wx-temp">${esc(w.temp)}</span>
-              <span class="wx-loc">${esc(w.target)}</span>
-              <span class="wx-cond">${esc(w.summary)}</span>
+    const mastheadHtml = `
+      <section class="masthead" aria-label="当日概览与天气">
+        <div class="mh-hero">
+          <div class="mh-left">
+            <h1 class="mh-theme">${esc(dayObj.theme)}</h1>
+            <div class="mh-wx">
+              ${weatherSvg(wKind, `${w.target} ${dayObj.label} ${w.summary} ${w.temp}`)}
+              <div class="mh-wx-txt">
+                <div class="mh-temp-line">
+                  <span class="mh-temp">${esc(w.temp)}</span>
+                  <span class="mh-cond">${esc(w.summary)}</span>
+                </div>
+                <div class="mh-wear">${esc(w.target.replace('（估算）',''))} · ${esc(w.wear)}</div>
+              </div>
             </div>
-            <div class="wx-wear">${esc(w.wear)}</div>
           </div>
-          <button type="button" class="wx-refresh" id="wxRefreshBtn" aria-label="刷新天气" title="刷新天气">${ico('refresh')}</button>
+          <button type="button" class="mh-bg-btn" data-lb="${esc(hero.key)}" data-cap="${esc(hero.cap)}" aria-label="查看${esc(hero.cap)}实拍大图">
+            ${P[hero.key] ? `<img src="${P[hero.key]}" alt="${esc(hero.cap)}" />` : ''}
+          </button>
+          <div class="mh-fade" aria-hidden="true"></div>
         </div>
-        ${w.discrepancy ? `<div class="wx-warn">${ico('alert')}<span>${esc(w.discrepancy)}</span></div>` : ''}
-        <details class="wx-more">
-          <summary>详情</summary>
+        <div class="mh-foot ${footWarn ? 'is-warn' : ''}">
+          <span class="mh-cue">${ico(footWarn ? 'alert' : 'clock')}<span>${footText}</span></span>
+          <span class="mh-tools">
+            ${dayObj.laojunPanel ? `<a class="mh-link-btn" href="https://www.laojunshan.cn/nd.jsp?groupId=-1&id=1938" target="_blank" rel="noopener">手绘图</a>` : ''}
+            <button type="button" class="mh-link-btn" id="wxDrawerToggle" aria-expanded="${st.wxOpen ? 'true' : 'false'}">详情</button>
+            <button type="button" class="mh-icon-btn" id="wxRefreshBtn" aria-label="刷新天气" title="刷新天气">${ico('refresh')}</button>
+          </span>
+        </div>
+        <div class="wx-drawer" id="wxDrawer" ${st.wxOpen ? '' : 'hidden'}>
           <div class="wx-cols">
             <div><small>洛阳市区</small><b>${esc(w.city.temp)}</b></div>
             <div><small>栾川县城</small><b>${esc(w.county.temp)}</b></div>
             <div><small>山顶估算</small><b>${esc(w.peak.temp)}</b></div>
           </div>
-          ${w.discrepancyDetail ? `<p style="font-size:11px;color:#7c2716;margin-top:5px;line-height:1.45">${esc(w.discrepancyDetail)}</p>` : ''}
-          <p style="font-size:11px;color:var(--ink-2);margin-top:5px;line-height:1.45">${esc(w.city.label)}<br>${esc(w.peak.label)}<br>${esc(w.planTip)}</p>
+          ${w.discrepancyDetail ? `<p style="color:var(--amber);margin-bottom:4px;line-height:1.45">${esc(w.discrepancyDetail)}</p>` : ''}
+          <p style="line-height:1.45">${esc(w.city.label)}<br>${esc(w.peak.label)}<br>${esc(w.planTip)}</p>
           <div class="wx-meta-foot">
             <span>${esc(st.wxStatus)} · ${esc(st.wx.fetchedAt)}</span>
             <a href="${esc(st.day === 'd3' ? 'https://m.weather.com.cn/mweather15d/10118090906A.shtml' : 'https://m.weather.com.cn/mweather15d/101180901.shtml')}" target="_blank" rel="noopener">中国天气网 ↗</a>
           </div>
-        </details>
+        </div>
       </section>
     `;
-
-    const cueHtml = dayObj.cue ? `
-      <div class="day-cue ${dayObj.cue.warn ? 'is-warn' : ''}">
-        <div class="day-cue-left">${ico(dayObj.cue.icon)}<span>${dayObj.cue.text}</span></div>
-        ${dayObj.laojunPanel ? `<a href="https://www.laojunshan.cn/nd.jsp?groupId=-1&id=1938" target="_blank" rel="noopener">手绘图 ↗</a>` : ''}
-      </div>
-    ` : '';
 
     const retBar = dayObj.returnBox ? `
       <div class="ret-bar">
         <div>
-          <strong>${ico('train')} ${esc(D.returnTrain.code)} · ${esc(D.returnTrain.from)} ${esc(D.returnTrain.depart)} → ${esc(D.returnTrain.to)} ${esc(D.returnTrain.arrive)}</strong>
+          <strong>${ico('train')} ${esc(D.returnTrain.code)} · ${esc(D.returnTrain.depart)} → 虹桥 ${esc(D.returnTrain.arrive)}</strong>
           <small>${esc(D.returnTrain.dur)} · ${esc(D.returnTrain.note)}</small>
         </div>
-        <div style="display:flex;gap:5px">
-          <a class="btn pri" href="${esc(D.returnTrain.checkUrl)}" target="_blank" rel="noopener">核 12306 ↗</a>
-          <a class="btn" href="${esc(D.returnTrain.timetableUrl)}" target="_blank" rel="noopener">时刻 ↗</a>
+        <div class="ret-acts">
+          <a class="btn pri sm" href="${esc(D.returnTrain.checkUrl)}" target="_blank" rel="noopener">核 12306 ↗</a>
+          <a class="btn sm" href="${esc(D.returnTrain.timetableUrl)}" target="_blank" rel="noopener">时刻 ↗</a>
         </div>
       </div>
     ` : '';
@@ -2688,12 +2629,13 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
         ? `<div class="stop-thumb"><img src="${P[s.photo]}" alt="${esc(s.title)}" /></div>`
         : `<div class="stop-thumb emblem ${esc((s.emblem && s.emblem.tint) || '')}">${ico((s.emblem && s.emblem.icon) || 'pin')}</div>`;
       const near = resolveNearFoods(s, pl);
+      const dotCls = s.fixed ? 'is-fixed' : (s.optional ? 'is-opt' : '');
 
       let detailHtml = '';
       if (isOpen) {
         const navBtn = s.navOverride
-          ? amapAnchor(s.navOverride, '', '', 'car', ico('nav') + '导航片区 ↗', 'btn pri')
-          : (pl ? amapAnchor(pl.name, pl.lat, pl.lon, 'car', ico('nav') + '高德导航 ↗', 'btn pri') : '');
+          ? amapAnchor(s.navOverride, '', '', 'car', ico('nav') + '导航片区', 'btn pri')
+          : (pl ? amapAnchor(pl.name, pl.lat, pl.lon, 'car', ico('nav') + '高德导航', 'btn pri') : '');
         const gallery = Array.isArray(s.gallery) && s.gallery.length ? s.gallery : (s.photo && P[s.photo] ? [{ key: s.photo, cap: s.title }] : []);
         const galBtn = gallery.length
           ? `<button type="button" class="btn soft" data-gal="${esc(s.id)}">${ico('image')}实拍${gallery.length > 1 ? `(${gallery.length})` : ''}</button>`
@@ -2715,7 +2657,7 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
                 <tr><td>看17:50亮灯+拍10分</td><td>需 <strong>20:05+ 车</strong>（默认不等）</td></tr>
               </tbody>
             </table>
-            <div style="font-size:11px;color:var(--grey)">下撤构成：索道及步行50–70分 + 排队20–40分 + 集合15分 = 85–125分，遇长队冰雪再提前。</div>
+            <div style="font-size:11px;color:var(--muted)">下撤构成：索道及步行50–70分 + 排队20–40分 + 集合15分 = 85–125分，遇长队冰雪再提前。</div>
           </div>
         ` : '';
 
@@ -2727,15 +2669,13 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
         ` : (near.list.length ? `
           <div class="inline-food">
             <div class="inline-food-head"><span>${ico('eat')} 离景点 ≤1.5km 食店</span><button type="button" class="if-more-btn" data-gotab="food">全部食店 ›</button></div>
-            <div class="inline-food-list">
-              ${near.list.map(({ f, dist }) => `
-                <div class="if-item">
-                  <div class="if-top"><b>${esc(f.shortName || f.name)}</b>${foodRatingBadge(f)}</div>
-                  <div class="if-sub">离景点直线 ${fmtDist(dist)} · ${esc(f.price)} · 必点：${esc(f.must.split('、').slice(0,2).join('/'))}${f.hoursWarn ? `<br><span style="color:#7c2716;font-weight:600">⚠ ${esc(f.hoursWarn)}</span>` : ''}</div>
-                  ${foodProofLinks(f, 'walk', true)}
-                </div>
-              `).join('')}
-            </div>
+            ${near.list.map(({ f, dist }) => `
+              <div class="if-item">
+                <div class="if-top"><b>${esc(f.shortName || f.name)}</b>${foodRatingBadge(f)}</div>
+                <div class="if-sub">直线 ${fmtDist(dist)} · ${esc(f.price)} · ${esc(f.must.split('、').slice(0,2).join('/'))}${f.hoursWarn ? `<br><span style="color:var(--amber);font-weight:600">⚠ ${esc(f.hoursWarn)}</span>` : ''}</div>
+                ${foodProofLinks(f, 'walk', true)}
+              </div>
+            `).join('')}
           </div>
         ` : (near.emptyNote ? `
           <div class="inline-food">
@@ -2767,25 +2707,36 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
         `;
       }
 
-      const legHtml = (idx < dayObj.stops.length - 1 && s.leg) ? `<div class="leg">${ico(s.leg.icon)}<span class="leg-txt">${esc(s.leg.short)}</span></div>` : '';
+      const legRow = (idx < dayObj.stops.length - 1 && s.leg)
+        ? `<div class="leg-row" aria-label="前往下一站"><span class="leg-stem" aria-hidden="true"><span class="leg-arrow">↓</span></span><span class="leg-info">${ico(s.leg.icon)}<span>${esc(s.leg.short)}</span></span></div>`
+        : '';
+
       return `
-        <article class="stop ${isOpen ? 'is-open' : ''}" id="card-${esc(s.id)}">
+        <div class="tl-row ${isOpen ? 'is-open' : ''}" id="card-${esc(s.id)}">
           <button type="button" class="stop-head" data-stop="${esc(s.id)}" aria-expanded="${isOpen}">
+            <span class="spine" aria-hidden="true"><span class="spine-dot ${dotCls}"></span></span>
             ${thumbHtml}
             <div class="stop-info">
               <div class="stop-top"><span class="stop-when ${s.fixed ? 'fixed' : ''}">${esc(s.when)}</span><span class="stop-name">${esc(s.title)}</span></div>
-              <div class="stop-gist">${esc(s.gist)}</div>
+              <div class="stop-sub">${esc(s.gist)}</div>
             </div>
             <span class="stop-chev">${ico('chev')}</span>
           </button>
           ${detailHtml}
-        </article>
-        ${legHtml}
+        </div>
+        ${legRow}
       `;
     }).join('');
 
-    $('todayBody').innerHTML = `${wxHtml}${cueHtml}${retBar}<div class="route-flow">${stopsHtml}</div>`;
+    $('todayBody').innerHTML = `${mastheadHtml}${retBar}<section class="tl-sheet" aria-label="${esc(dayObj.label)}路线">${stopsHtml}</section>`;
     const rbtn = $('wxRefreshBtn'); if (rbtn) rbtn.onclick = refreshWeather;
+    const wt = $('wxDrawerToggle');
+    if (wt) wt.onclick = () => {
+      st.wxOpen = !st.wxOpen;
+      const dr = $('wxDrawer');
+      if (dr) dr.hidden = !st.wxOpen;
+      wt.setAttribute('aria-expanded', String(st.wxOpen));
+    };
   }
 
   function mapNearRightTag(f) {
@@ -2807,7 +2758,7 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
       ? `离我最近（≤1.5km 直线 · ${fmtTime(useRef.ts)}）`
       : (useRef.kind === 'manual' ? `离${useRef.label}（≤1.5km 直线）` : `离${useRef.label}（≤1.5km 直线）`);
     if (inRange.length) {
-      return `<div style="font-size:11.5px;font-weight:700;color:${useRef.kind==='gps'?'#1d4ed8':'var(--grey)'};margin-top:4px">${esc(headTxt)}</div>
+      return `<div style="font-size:11.5px;font-weight:700;color:${useRef.kind==='gps'?'var(--azure)':'var(--muted)'};margin-top:4px">${esc(headTxt)}</div>
       <div class="near-list">${inRange.map(({ f, dist }) => `
         <button type="button" class="near-item" data-pickfood="${esc(f.id)}">
           <div><b>${esc(f.shortName || f.name)}</b><small>${useRef.kind==='gps'?'离我':'离'+esc(useRef.label)}直线 ${fmtDist(dist)} · ${esc(f.price)}${f.hoursWarn?' · 早市':''}</small></div>
@@ -2820,7 +2771,7 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
       : (p && p.id === 'lm_station' ? '车站 1.5km 内无收录老店，建议提前备餐或进城吃。'
         : (p && p.id === 'longmen_fengxian' ? '园区内无收录老店，西北门外 578m 有三旦羊肉汤（早市）。'
           : `该点 1.5km 内无收录老店（最近：${closest.f.shortName} ${fmtDist(closest.dist)}）。`));
-    return `<div style="font-size:11.5px;color:var(--grey);margin-top:6px">${esc(msg)} <a href="${nearbyFoodAmapUrl()}" target="_blank" rel="noopener">高德搜附近餐饮 ↗</a></div>`;
+    return `<div style="font-size:11.5px;color:var(--muted);margin-top:6px">${esc(msg)} <a href="${nearbyFoodAmapUrl()}" target="_blank" rel="noopener">高德搜附近餐饮 ↗</a></div>`;
   }
 
   function renderMapSheet() {
@@ -2869,7 +2820,7 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
     }
     const p = D.places.find(x => x.id === st.mapSelId) || D.places[0];
     const nearHtml = p.area === '老君山' && !getActiveRef()
-      ? `<div class="wx-warn" style="background:var(--gold-bg);color:#6e4b15">${ico('eat')}<span><strong>${esc(D.laojunSupply.title)}</strong><br>${D.laojunSupply.items.slice(0,2).map(i => '· ' + esc(i)).join('<br>')}</span></div>`
+      ? `<div class="supply-card" style="margin-top:6px"><h4>${esc(D.laojunSupply.title)}</h4><p style="font-size:11.5px;color:var(--ink-2)">${D.laojunSupply.items.slice(0,2).map(i => '· ' + esc(i)).join('<br>')}</p></div>`
       : `<div id="mapNearDynamic">${buildMapNearListHtml(p)}</div>`;
     sheet.innerHTML = `
       <div class="sheet-head"><div><span class="pill ice">${esc(p.area)}</span><h3 style="margin-top:2px">${esc(p.name)}</h3></div>${p.photo && P[p.photo] ? `<button type="button" class="btn soft" data-lb="${p.photo}" data-cap="${esc(p.name)}">${ico('image')}实拍</button>` : ''}</div>
@@ -2918,24 +2869,26 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
     $('foodList').innerHTML = `
       ${statusHtml}
       <details class="ev-fold"><summary><span>来源 · 12/27</span><span>展开 ›</span></summary><p>${esc(D.foodEvidenceNote)}</p></details>
+      <div class="food-sheet">
       ${withDist.map(({ f, dist }) => {
         const navMode = (dist !== null && dist <= MAX_NEAR_M) ? 'walk' : 'car';
         const dTag = dist !== null ? `<span class="pill ${dist<=MAX_NEAR_M?'ice':''}">离${esc(ref.label)} ${fmtDist(dist)}</span>` : '';
         return `
-        <article class="card food-card">
+        <article class="food-card">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;flex-wrap:wrap">
             <div><span class="pill gold">${esc(f.zone)}</span> ${dTag}<h4 style="margin-top:3px">${esc(f.name)}</h4></div>
             ${foodRatingBadge(f)}
           </div>
           <div class="food-meta">${esc(f.price)} · ${esc(f.hours)} · ${esc(f.addr)}</div>
-          ${f.hoursWarn ? `<div style="font-size:11.5px;color:#7c2716;font-weight:600;margin-bottom:3px">⚠ ${esc(f.hoursWarn)}</div>` : ''}
+          ${f.hoursWarn ? `<div style="font-size:11.5px;color:var(--amber);font-weight:600;margin-bottom:3px">⚠ ${esc(f.hoursWarn)}</div>` : ''}
           <p style="font-size:12px;color:var(--ink-2)"><strong>必点：</strong>${esc(f.must)} · ${esc(f.note)}</p>
           ${foodProofLinks(f, navMode, true)}
         </article>`;
       }).join('')}
-      <article class="card" style="background:#fdf9f0;border-color:#d9c6a3">
-        <h4 style="margin-bottom:5px">${esc(D.laojunSupply.title)}</h4>
-        <ul style="margin:0;padding-left:18px;font-size:12px;color:var(--ink-2);line-height:1.55">${D.laojunSupply.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
+      </div>
+      <article class="supply-card">
+        <h4>${esc(D.laojunSupply.title)}</h4>
+        <ul style="margin:0;padding-left:18px;font-size:12px;color:var(--ink-2);line-height:1.58">${D.laojunSupply.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
       </article>
     `;
   }
@@ -2971,7 +2924,7 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
     const doneCnt = clItems.filter(x => st.checked[x.k]).length;
 
     $('toolsBody').innerHTML = `
-      <div class="card" style="background:#faf6ee;padding:9px 11px;font-size:11.5px;color:var(--grey)">${esc(D.meta.note)}</div>
+      <div class="card" style="background:var(--azure-soft);border-color:var(--azure-line);padding:9px 12px;font-size:12px;color:var(--ink-2)">${esc(D.meta.note)}</div>
       <details class="tool-acc" open>
         <summary><span>订票与装备清单</span><span class="pill pine">${doneCnt}/${clItems.length}</span></summary>
         <div class="tool-body" style="padding-top:6px">
@@ -2988,12 +2941,12 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
             <div class="b-box"><label>房间（3晚）</label><div class="stepper"><button type="button" id="brM">−</button><b>${st.budget.rooms}</b><button type="button" id="brP">＋</button></div></div>
             <div class="b-box"><label>每间每晚(元)</label><input id="bhNight" type="number" value="${st.budget.hotelNight}" /></div>
             <div class="b-box"><label>汉服人均(元)</label><input id="bhHanfu" type="number" value="${st.budget.hanfu}" /></div>
-            <div class="b-box"><label>老君山人均(元)</label><select id="bhLj"><option value="385" ${st.budget.lj===385?'selected':''}>车+票+两级索道 ¥385</option><option value="305" ${st.budget.lj===305?'selected':''}>车+票+一级索道 ¥305</option><option value="100" ${st.budget.lj===100?'selected':''}>封山改室内联票 ¥100</option></select></div>
-            <div class="b-box"><label>每日餐饮人均(元)</label><input id="bhFood" type="number" value="${st.budget.foodDay}" /></div>
+            <div class="b-box is-wide"><label>每日餐饮人均(元)</label><input id="bhFood" type="number" value="${st.budget.foodDay}" /></div>
+            <div class="b-box is-wide"><label>老君山人均(元)</label><select id="bhLj"><option value="385" ${st.budget.lj===385?'selected':''}>车+票+两级索道 ¥385</option><option value="305" ${st.budget.lj===305?'selected':''}>车+票+一级索道 ¥305</option><option value="100" ${st.budget.lj===100?'selected':''}>封山改室内联票 ¥100</option></select></div>
           </div>
           <div class="b-sum">
-            <div style="font-size:11px;opacity:0.8">预估总花费（不含往返高铁票）</div>
-            <div class="tot">¥${bh.tot.toLocaleString('zh-CN')} <small style="font-size:12.5px;font-family:var(--sans);opacity:0.85">人均 ¥${bh.per}</small></div>
+            <div style="font-size:11.5px;color:var(--muted);font-weight:600">预估总花费（不含往返高铁票）</div>
+            <div class="tot">¥${bh.tot.toLocaleString('zh-CN')} <small style="font-size:13px;font-family:var(--sans);color:var(--ink-2)">人均 ¥${bh.per}</small></div>
             ${bh.rows.map(([k, v]) => `<div class="b-row"><span>${esc(k)}</span><b>¥${v.toLocaleString('zh-CN')}</b></div>`).join('')}
             <div class="b-row"><span>长途高铁（G666 参考）</span><b>未计入</b></div>
           </div>
@@ -3016,7 +2969,7 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
         <div class="tool-body" style="padding-top:8px">
           ${D.hanfuCandidates.map(h => `<div style="padding:8px 0;border-bottom:1px dashed var(--line-soft)">
             <strong>${esc(h.name)}</strong>
-            <p style="margin-top:2px">${esc(h.addr)}<br><small style="color:var(--grey)">${esc(h.basis)}（${esc(h.srcLabel)}）</small></p>
+            <p style="margin-top:2px">${esc(h.addr)}<br><small style="color:var(--muted)">${esc(h.basis)}（${esc(h.srcLabel)}）</small></p>
             <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:5px">
               <a class="btn" href="${esc(h.srcUrl)}" target="_blank" rel="noopener">来源 ↗</a>
               <a class="btn" href="${xhsWebSearchUrl(h.xhsKw)}" target="_blank" rel="noopener">小红书搜索 ↗</a>
@@ -3029,19 +2982,19 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
       <details class="tool-acc">
         <summary><span>核查来源 · 口碑覆盖 · 图源授权</span><span class="pill">${D.sources.length + D.xhsRefs.length}</span></summary>
         <div class="tool-body" style="padding-top:8px;line-height:1.56">
-          <p style="background:#f2f6fc;color:#1e3a5f;padding:7px 9px;border-radius:8px;font-size:11.5px">
+          <p style="background:var(--azure-soft);color:var(--ink);border:1px solid var(--azure-line);padding:8px 10px;border-radius:9px;font-size:11.5px">
             <strong>隐私说明：</strong>实时定位坐标仅在浏览器内存中用于本地距离计算与蓝点显示，不上传服务器、不缓存、不拼进高德或其他外链。
           </p>
-          <p style="background:var(--rust-bg);color:#7d2817;padding:7px 9px;border-radius:8px;font-size:11.5px">
+          <p style="background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber-line);padding:8px 10px;border-radius:9px;font-size:11.5px">
             <strong>餐馆口碑覆盖（2026-12-27）：</strong>大众点评官方菜单相册直链 8/12（数字为菜单图数非点赞）；携程门店实时评分/评价数 8/12（三旦7评、牡丹宴3评已标低样本）；小红书 1/12 攻略提及原笔记 ID（牡丹宴 69d5f7290000000021039b94，无赞数/非顾客实测），其余提供官方 App 搜店协议（xhsdiscover://）与网页搜索。以下 3 条为外部文章转引（未打开原帖、不写赞评）：
           </p>
           ${D.xhsRefs.map(r => `<div style="padding:4px 0;border-bottom:1px dashed var(--line-soft)">${esc(r.title)}：<a href="${esc(r.xhs)}" target="_blank" rel="noopener">XHS原链 ↗</a> · <a href="${esc(r.via)}" target="_blank" rel="noopener">${esc(r.viaLabel)} ↗</a></div>`).join('')}
           ${D.sources.map(s => `<div style="padding:4px 0;border-bottom:1px dashed var(--line-soft)"><span class="pill" style="margin-right:5px">${esc(s.tag)}</span>${esc(s.title)} <a href="${esc(s.url)}" target="_blank" rel="noopener">↗</a></div>`).join('')}
-          <div style="margin-top:8px;padding-top:6px;border-top:1px solid var(--line-soft);font-size:11px;color:var(--grey)">
+          <div style="margin-top:8px;padding-top:6px;border-top:1px solid var(--line-soft);font-size:11px;color:var(--muted)">
             <strong>实拍图署名（Wikimedia Commons）：</strong><br>
             ${PC.map(c => `${esc(c.title)} — ${esc(c.artist)} (${esc(c.license)})${c.url ? ` <a href="${esc(c.url)}" target="_blank" rel="noopener">↗</a>` : ''}`).join('<br>')}
           </div>
-          <p style="font-size:11px;color:var(--grey);margin-top:6px">应急电话：老君山救援 0379-66775268 · 白马寺 0379-63789090 · 龙门东北小件寄存 0379-69920437 · 政务 0379-12345。</p>
+          <p style="font-size:11px;color:var(--muted);margin-top:6px">应急电话：老君山救援 0379-66775268 · 白马寺 0379-63789090 · 龙门东北小件寄存 0379-69920437 · 政务 0379-12345。</p>
         </div>
       </details>
     `;
