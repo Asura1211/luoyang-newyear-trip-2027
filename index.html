@@ -343,11 +343,45 @@ svg.wx-svg { width: 32px; height: 32px; flex: 0 0 auto; display: block; }
 }
 .more-acts summary::-webkit-details-marker { display: none; }
 .more-acts-body {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px;
-  margin-top: 3px; padding: 7px 10px; border-radius: 9px; background: var(--soft); font-size: 12px;
+  display: flex; flex-direction: column; gap: 7px;
+  margin-top: 4px; padding: 8px 10px; border-radius: 10px; background: var(--soft); font-size: 12px;
 }
+.more-links-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
 .more-acts-body a, .more-acts-body button { color: var(--azure); font-weight: 600; text-decoration: none; padding: 2px 0; }
-.more-note { width: 100%; font-size: 11px; color: var(--muted); line-height: 1.4; }
+.more-note { width: 100%; font-size: 11px; color: var(--muted); line-height: 1.42; }
+
+/* Verified XHS primary note strip & extra notes */
+.pause-warn {
+  margin: 5px 0 3px; padding: 6px 9px; border-radius: 9px;
+  background: var(--amber-soft); border: 1px solid var(--amber-line);
+  color: var(--amber); font-size: 12px; font-weight: 650; line-height: 1.38;
+}
+.xhs-lead {
+  margin-top: 7px; padding: 8px 10px; border-radius: 10px;
+  background: #FAFBFD; border: 1px solid var(--line-soft);
+  border-left: 3px solid var(--rose);
+  display: flex; flex-direction: column; gap: 3px;
+}
+.xhs-lead-top {
+  display: flex; justify-content: space-between; align-items: center; gap: 6px;
+  font-size: 11px; color: var(--muted); line-height: 1.3;
+}
+.xhs-lead-date { font-variant-numeric: tabular-nums; white-space: nowrap; flex: 0 0 auto; }
+.xhs-lead-title { font-size: 12.5px; font-weight: 650; color: var(--ink); line-height: 1.36; }
+.xhs-lead-stats {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 8px;
+  font-size: 11.5px; line-height: 1.3;
+}
+.xhs-lead-stats b { color: var(--rose); font-weight: 700; font-variant-numeric: tabular-nums; }
+.xhs-lead-stats span { color: var(--muted); font-size: 10.5px; }
+.xhs-lead-advice { font-size: 11.5px; color: var(--ink-2); line-height: 1.42; }
+
+.xhs-extra-list { display: flex; flex-direction: column; gap: 7px; padding-bottom: 6px; border-bottom: 1px dashed var(--line); }
+.xhs-extra-item {
+  background: var(--surface); border: 1px solid var(--line-soft); border-radius: 9px;
+  padding: 7px 9px; display: flex; flex-direction: column; gap: 3px;
+}
+.xhs-extra-acts { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 2px; font-size: 12px; }
 
 .rating-badge {
   display: inline-flex; align-items: center; gap: 3px;
@@ -867,7 +901,7 @@ window.FIELD_DATA = {
   ],
 
   /* 12 家实查美食分店（真实平台核验快照日期：2026-12-27） */
-  foodEvidenceNote: '口碑快照 2026-12-27：8 家大众点评官方菜单相册直链（数字为菜单图数非点赞）、8 家携程门店评分/评价数；小红书 1 家攻略提及原笔记 ID（无赞数/非顾客实测），其余提供官方 App 搜店与网页搜索。',
+  foodEvidenceNote: '口碑与原帖快照 2026-12-27：12 家店共 24 篇小红书实核原帖（每店首篇主推，赞藏评为快照互动量非餐厅评分，3 篇未显示评论数已标「评未显示」，分店或攻略热度不等同总店口碑；3 篇视频走 video_feed、21 篇图文走 item，网页优先按完整原题搜索以避开 /explore 404）；点评官方菜单相册 8/12（数字为菜单图数非点赞），携程门店评分 8/12。',
   foods: [
     { id: 'f_nanguan', name: '河洛郑波·南关小碗牛肉汤（总店）', shortName: '南关小碗牛肉汤', zone: '老城/洛邑古城', lat: 34.677446, lon: 112.477245, approx: true,
       addr: '老城区校场街与九都东路交叉口南40米（167号，高德 B017B0QBBK）',
@@ -875,42 +909,50 @@ window.FIELD_DATA = {
       dpUrl: 'https://www.dianping.com/shop/15959523/photos', dpMenuCnt: 38,
       ctrip: { score: '4.4', count: 22, url: 'https://gs.ctrip.com/html5/you/foods/fooddetail/198/7412381.html' },
       note: '可免费续汤；下午收摊勿跑空。',
-      xhsKw: '洛阳 南关小碗牛肉汤 总店' },
+      xhsKw: '洛阳 南关小碗牛肉汤 总店',
+      xhsNotes: [{"id":"69d5ef610000000023011dfe","title":"洛阳 河洛郑波·南关小碗牛肉汤(总店)","likes":"7","saves":"3","comments":"2","noteDate":"2026-04-08","checked":"2026-12-27","scope":"总店 · 单店笔记","advice":"付钱、取汤、买饼分窗口，下午饼可能卖完。分清总店和巷子里的南关老店。","kind":"item"},{"id":"6a030059000000003700fac3","title":"洛阳南关小碗牛肉汤（南关老店） 别走错啦","likes":"319","saves":"222","comments":"23","noteDate":"2026-05-12","checked":"2026-12-27","scope":"分店辨认 · 南关老店","advice":"总店和巷子里的南关老店是两个点，看清导航再出发。","kind":"item"}] },
     { id: 'f_majieshan', name: '清真马杰山牛肉汤馆', shortName: '马杰山牛肉汤', zone: '老城', lat: 34.696765, lon: 112.500874, approx: false,
       addr: '瀍河区启明东路235号（距白马寺方向顺路）',
       must: '牛肉汤配饼丝', price: '¥15–28/人', hours: '早间至午初',
       dpUrl: 'https://www.dianping.com/shop/6183047/photos', dpMenuCnt: 32,
       ctrip: { score: '4.3', count: 37, url: 'https://gs.ctrip.com/html5/you/foods/fooddetail/0/15451423.html' },
-      note: '百年老字号汤清肉烂，适合去白马寺途中喝。',
-      xhsKw: '洛阳 马杰山牛肉汤 启明东路' },
+      hoursWarn: '12/25 起暂停营业（复业待确认），出发前先核实',
+      pausedAlert: '实拍 12/25 起暂停营业，复业待确认（勿当正常营业首推）',
+      note: '顾客 12/26 拍到门贴暂停营业，未确认复业前建议改去南关或酒店旁喝汤。',
+      xhsKw: '洛阳 马杰山牛肉汤 启明东路',
+      xhsNotes: [{"id":"6b2f5a31000000000a03c09c","title":"别跑空啦！马杰山牛肉汤歇业啦😂","likes":"17","saves":"4","comments":"40","noteDate":"2026-12-26","checked":"2026-12-27","scope":"到店实拍 · 第 3 张为门口通知","advice":"顾客拍到门贴，12 月 25 日起暂停营业，恢复时间另行通知。出发前先确认，没确认就换一家。","kind":"item"},{"id":"692cf3d8000000001e029bdf","title":"打卡洛阳100家汤馆-No.18马杰山牛肉汤","likes":"115","saves":"61","comments":"27","noteDate":"2025-12-01","checked":"2026-12-27","scope":"往期探店 · 短视频","advice":"看店内环境，评论有人喜欢牛肉丸子。是否复业需另行确认。","kind":"video"}] },
     { id: 'f_guanji', name: '管记水席老店（仙果市街店）', shortName: '管记水席老店', zone: '老城/洛邑古城', lat: 34.682503, lon: 112.470446, approx: false,
       addr: '老城区仙果市街12号（老集菜市场南约200m）',
       must: '连汤肉片、焦炸丸子、牡丹燕菜（单点）', price: '¥35–60/人', hours: '11:00–21:00',
       dpUrl: 'https://www.dianping.com/shop/2384215/photos', dpMenuCnt: 101,
       ctrip: { score: '3.5', count: 203, url: 'https://gs.ctrip.com/html5/you/foods/fooddetail/2/106822.html' },
       note: '大众平价水席，酸辣勾芡，环境较简陋。',
-      xhsKw: '洛阳 管记水席老店 仙果市街' },
+      xhsKw: '洛阳 管记水席老店 仙果市街',
+      xhsNotes: [{"id":"6a0ecdac00000000080323de","title":"管记水席—洛阳特色","likes":"7","saves":"2","comments":"3","noteDate":"2026-05-21","checked":"2026-12-27","scope":"仙果市街店 · 点菜记录","advice":"食客更喜欢酸辣的连汤肉片，觉得小酥肉偏油。搭配蜜汁红薯可换换口味。","kind":"item"},{"id":"6b058f66000000002a02df91","title":"洛阳老城管记水席，第一绝对是燕菜","likes":"3","saves":"5","comments":null,"noteDate":"2026-11-24","checked":"2026-12-27","scope":"老城店名，未列门牌","advice":"想尝水席可点牡丹燕菜和蜜汁红薯，作者觉得连汤肉片偏淡。","kind":"item"},{"id":"69061fe300000000050327b3","title":"洛阳 管记水席","likes":"63","saves":"26","comments":null,"noteDate":"2025-11-01","checked":"2026-12-27","scope":"店名相符，未列门牌","advice":"另一位食客觉得连汤肉片酸爽，配炸馍片不错，丸子评价一般。","kind":"item"}] },
     { id: 'f_zhenbutong', name: '真不同饭店（中州东路店）', shortName: '真不同饭店', zone: '老城/洛邑古城', lat: 34.684370, lon: 112.471041, approx: false,
       addr: '老城区中州东路359号（以高德 B0FFGSG4JX 为准；携程标393号）',
       must: '牡丹燕菜、连汤肉片（单点2–3道）', price: '¥80–120/人', hours: '10:00–14:00 / 17:00–21:00',
       dpUrl: 'https://www.dianping.com/shop/558146/photos', dpMenuCnt: 79,
       ctrip: { score: '4.0', count: 320, url: 'https://gs.ctrip.com/html5/you/foods/fooddetail/2035835/4926390.html' },
       note: '百年老字号，评价两极，勿点24道全席。',
-      xhsKw: '洛阳 真不同饭店 中州东路' },
+      xhsKw: '洛阳 真不同饭店 中州东路',
+      xhsNotes: [{"id":"69d781ff000000001a02f0de","title":"洛阳点菜乌龙😭外地人千万别瞎点水席！","likes":"158","saves":"122","comments":"126","noteDate":"2026-04-10","checked":"2026-12-27","scope":"点菜经验 · 未列分店","advice":"一家三口连点三道酸汤觉得太相似。第一次选一道尝鲜，配干菜或主食。","kind":"item"},{"id":"69d39c3d000000001a0328a5","title":"洛阳·真不同饭店","likes":"11","saves":"3","comments":"2","noteDate":"2026-04-06","checked":"2026-12-27","scope":"单店笔记 · 未列分店","advice":"作者喜欢牡丹燕菜，汤偏酸辣、胡椒味重，怕辣可先问口味。","kind":"item"}] },
     { id: 'f_gaoji', name: '高记清香园绝味不翻汤', shortName: '高记不翻汤', zone: '老城/丽景门', lat: 34.682667, lon: 112.469072, approx: true,
       addr: '老城区西大街195号（书亦烧仙草旁）',
       must: '招牌不翻汤、焦炸丸子', price: '¥12–20/人', hours: '08:30–22:00',
       dpUrl: 'https://www.dianping.com/shop/5713317/photos', dpMenuCnt: 7,
       ctrip: { score: '4.2', count: 105, url: 'https://gs.ctrip.com/html5/you/foods/fooddetail/198/4926399.html' },
       note: '胡椒酸辣极暖寒，夜拍完回温合适。',
-      xhsKw: '洛阳 高记清香园不翻汤 西大街' },
+      xhsKw: '洛阳 高记清香园不翻汤 西大街',
+      xhsNotes: [{"id":"6b0823ea000000002a01b8c3","title":"问下洛阳当地人，这家不翻汤店换老板了吧？","likes":"1","saves":"1","comments":"15","noteDate":"2026-11-26","checked":"2026-12-27","scope":"丽景门清香园 · 回访","advice":"老客回访觉得口味有变化，逛丽景门时先尝一碗。","kind":"item"},{"id":"5ebd910f000000000101ca38","title":"洛阳旅行｜舌尖上的中国里的清香园不翻汤！","likes":"157","saves":"118","comments":"17","noteDate":"2020-05-15","checked":"2026-12-27","scope":"西大街 195 号 · 2020 年旧帖","advice":"旧帖介绍绿豆饼泡汤，饱腹感强。看吃法就好，价格和配料以现场为准。","kind":"item"}] },
     { id: 'f_dongji', name: '董记擀面皮（西大街4号总店）', shortName: '董记擀面皮', zone: '老城/丽景门', lat: 34.682850, lon: 112.465400, approx: true,
       addr: '老城区西大街4号（近丽景门内）',
       must: '擀面皮、面筋（可微辣）', price: '¥10–15/人', hours: '日间至晚间',
       dpUrl: '', dpSearchKw: '董记擀面皮 西大街',
       corroborate: { label: '新浪旧文·西大街4号', url: 'https://k.sina.com.cn/article_6445993589_180360e7500100980o.html' },
-      note: '酸辣筋香，冬季可搭不翻汤热食。',
-      xhsKw: '洛阳 董记擀面皮 西大街' },
+      note: '酸辣筋香，近期营业情况需再确认，冬季可搭不翻汤热食。',
+      xhsKw: '洛阳 董记擀面皮 西大街',
+      xhsNotes: [{"id":"69900af8000000001a02421a","title":"全世界最好吃的擀面皮儿","likes":"128","saves":"118","comments":"67","noteDate":"2026-02-14","checked":"2026-12-27","scope":"老城十字街 · 食客笔记","advice":"老客喜欢筋道的口感和辣椒油，作者觉得一碗分量足。","kind":"item"},{"id":"66bcb87c000000001e01a129","title":"洛阳·董记擀面皮（西大街店）","likes":"38","saves":"9","comments":"2","noteDate":"2024-08-14","checked":"2026-12-27","scope":"西大街店 · 2024 年旧帖","advice":"可参考原店在西大街和十字街交叉口的位置，近期营业情况需再确认。","kind":"video"}] },
     { id: 'f_panxinyuan', name: '泮甡园酱肉（民主街66号）', shortName: '泮甡园酱肉', zone: '老城/洛邑古城', lat: 34.686718, lon: 112.478484, approx: true,
       addr: '老城区民主街66号（洛邑古城北门旁）',
       must: '酱肘子、酱牛肉夹现打烧饼', price: '¥25–40/人', hours: '日间（早/午买）',
@@ -918,21 +960,24 @@ window.FIELD_DATA = {
       extraLink: { label: 'Trip 页', url: 'https://hk.trip.com/restaurant/china/luoyang/detail/restaurant-36346941/' },
       corroborate: { label: '河南广电实访·民主街', url: 'https://www.hntv.tv/ms/article/1/1186456093904211968' },
       note: '烧饼夹肉方便垫饥或带上车。',
-      xhsKw: '洛阳 泮甡园酱肉 民主街' },
+      xhsKw: '洛阳 泮甡园酱肉 民主街',
+      xhsNotes: [{"id":"673ad7b200000000070291ca","title":"洛阳百年老字号泮甡园","likes":"34","saves":"23","comments":"18","noteDate":"2024-11-18","checked":"2026-12-27","scope":"单店视频 · 评论提及民主街","advice":"评论有食客觉得肉炖得软烂但偏咸，尝鲜可以先分一份卷饼。","kind":"video"}] },
     { id: 'f_guotie', name: '西工饭庄快餐厅（西工小街店·小街锅贴）', shortName: '西工小街锅贴', zone: '西工/应天门', lat: 34.671601, lon: 112.440264, approx: false,
       addr: '西工区西工小街内（地铁1号线「周王城广场站」）',
       must: '招牌猪肉/牛肉锅贴、桂花汤圆', price: '¥15–30/人', hours: '08:00–22:00',
       dpUrl: 'https://www.dianping.com/shop/l1jeOLKZl19YZ7eL/photos', dpMenuCnt: 58,
       extraLink: { label: 'Trip 页', url: 'https://tw.trip.com/restaurant/china/luoyang/detail/xiaojie-163665/' },
       note: '非遗冰花底酥脆；排队久就打包带走。',
-      xhsKw: '洛阳 西工小街锅贴' },
+      xhsKw: '洛阳 西工小街锅贴',
+      xhsNotes: [{"id":"6a87bebe000000003b014b74","title":"西工饭庄（小街锅贴）河南省非物质物化遗产","likes":"14","saves":"10","comments":"4","noteDate":"2026-08-21","checked":"2026-12-27","scope":"西工饭庄 · 单店笔记","advice":"按这篇的点法，猪肉大葱锅贴按两买，牛肉和素馅按份卖。先少点，配酸辣鸡蛋汤。","kind":"item"},{"id":"6a5f81bd000000000301c502","title":"慕名而来……","likes":"105","saves":"81","comments":"24","noteDate":"2026-07-21","checked":"2026-12-27","scope":"西工小街 · 份量提醒","advice":"作者点多了，建议到大堂先问能否单点，小份尝鲜再加。","kind":"item"}] },
     { id: 'f_tianfu', name: '小街天府（西工总店）', shortName: '小街天府', zone: '西工/应天门', lat: 34.6722, lon: 112.4396, approx: true,
       addr: '西工区西工小街与人民东路交叉口东约90m（百货楼后）',
       must: '担担面、糖醋麻辣小土豆、美玲粥、涮牛肚', price: '¥20–35/人', hours: '24小时营业',
       dpUrl: 'https://www.dianping.com/shop/1892092/photos', dpMenuCnt: 70,
       ctrip: { score: '4.0', count: 25, url: 'https://gs.ctrip.com/html5/you/foods/fooddetail/2089244/15451327.html' },
       note: '自助扫码极稳，夜宵或返程午间兜底救星。',
-      xhsKw: '洛阳 小街天府 西工' },
+      xhsKw: '洛阳 小街天府 西工',
+      xhsNotes: [{"id":"6a6ca8070000000035016b9c","title":"洛阳小街天府｜人均20+吃撑！保姆级点单攻略","likes":"444","saves":"313","comments":"2","noteDate":"2026-07-31","checked":"2026-12-27","scope":"西工小街 · 点单攻略","advice":"两人分工，一人找座，一人点单。取好纸票，按窗口号把同一窗口的菜一起取。","kind":"item"},{"id":"6ab88e6a00000000180164f6","title":"洛阳西工小吃街✨小街天府美食实测","likes":"29","saves":"15","comments":null,"noteDate":"2026-09-27","checked":"2026-12-27","scope":"西工小街 · 两人实测","advice":"两个人还想多尝几样，先点一份担担面分着吃。食客提醒花椒麻味会慢慢上来。","kind":"item"}] },
     { id: 'f_qinglan', name: '清澜斋素食餐厅（白马寺店）', shortName: '清澜斋素食', zone: '白马寺', lat: 34.7215, lon: 112.5965, approx: true,
       addr: '洛白路6号白马寺景区旁（行前核对营业）',
       must: '素食自助（热菜、粥品、杂粮）', price: '约 ¥40/人', hours: '午市为主',
@@ -940,7 +985,8 @@ window.FIELD_DATA = {
       extraLink: { label: 'HappyCow', url: 'https://www.happycow.net/reviews/qinglanzhai-vegetarian-restaurant-luoyang-439770' },
       corroborate: { label: '门面参考·西广场81号', url: 'https://zhongyouke.com/en/p/21537' },
       note: '紧邻白马寺，逛完就近吃热素食省心。',
-      xhsKw: '洛阳 清澜斋素食 白马寺' },
+      xhsKw: '洛阳 清澜斋素食 白马寺',
+      xhsNotes: [{"id":"6ad067c8000000001b022217","title":"导游实测｜来白马寺想吃素斋可以来","likes":"5","saves":"3","comments":"4","noteDate":"2026-10-15","checked":"2026-12-27","scope":"白马寺检票口附近 · 导游探店","advice":"导游 10 月探店时自助餐每位 39.8 元，提到银条、焖面筋。当天价格看门店。","kind":"item"},{"id":"6996c56d000000000b00bcd0","title":"白马寺旁素食里的仪式感","likes":"297","saves":"140","comments":"159","noteDate":"2026-02-19","checked":"2026-12-27","scope":"白马寺旁 · 探店展示，原帖写清灡斋","advice":"可看自助餐环境和冷热菜，属于探店展示，实际菜品以当天为准。","kind":"item"}] },
     { id: 'f_sandan', name: '龙门李家三旦羊肉汤馆', shortName: '三旦羊肉汤', zone: '龙门', lat: 34.5735, lon: 112.4675, approx: true,
       addr: '洛龙区龙门大道863号（龙门地热宾馆内）',
       must: '羊肉汤配现烤馍/饼丝', price: '¥20–35/人', hours: '早市',
@@ -948,15 +994,16 @@ window.FIELD_DATA = {
       dpUrl: 'https://www.dianping.com/shop/19010169/photos', dpMenuCnt: 9,
       ctrip: { score: '4.0', count: 7, lowSample: true, url: 'https://gs.ctrip.com/html5/you/foods/fooddetail/1445020/7414494.html' },
       note: '距西山较近，出发前先核当日营业。',
-      xhsKw: '洛阳 龙门 李家三旦羊肉汤' },
+      xhsKw: '洛阳 龙门 李家三旦羊肉汤',
+      xhsNotes: [{"id":"692456a8000000001f005e44","title":"龙门旁的宝藏羊肉汤🐑","likes":"119","saves":"112","comments":"5","noteDate":"2026-01-04","checked":"2026-12-27","scope":"龙门地热宾馆旁 · 早餐","advice":"作者周日 9 点半到店已经满座，饼要去对面买。这次下午游石窟，别把它当午饭。","kind":"item"}] },
     { id: 'f_mudanyan', name: '牡丹宴·洛阳菜发起者·正宗水席（应天门洛邑古城店）', shortName: '牡丹宴水席', zone: '龙门/洛龙', lat: 34.657584, lon: 112.463564, approx: true,
       addr: '洛龙区龙门大道与滨河南路交叉口路北（近洛阳博物馆，勿混古墓博物馆店）',
       must: '牡丹燕菜、黄河大鲤鱼、连汤肉片', price: '约 ¥80/人', hours: '午晚正餐',
       dpUrl: '', dpSearchKw: '牡丹宴 龙门大道 滨河南路',
       ctrip: { score: '4.3', count: 3, lowSample: true, url: 'https://gs.ctrip.com/html5/you/foods/fooddetail/198/129895930.html' },
-      xhsNote: { id: '69d5f7290000000021039b94', label: '小红书 · 攻略提及', web: 'https://www.rednote.com/zh/discovery/item/69d5f7290000000021039b94', app: 'xhsdiscover://item/69d5f7290000000021039b94', tip: '综合攻略提及本店及黄河大鲤鱼（非顾客实测/无赞数，网页端可能需登录验证）' },
       note: '距龙门石窟约 9.9km，需乘车往返。',
-      xhsKw: '洛阳 牡丹宴 滨河南路 龙门大道' },
+      xhsKw: '洛阳 牡丹宴 滨河南路 龙门大道',
+      xhsNotes: [{"id":"6abdbe82000000000a0258b8","title":"来洛阳吃席，听劝直接冲牡丹宴✨","likes":"63","saves":"27","comments":"1","noteDate":"2026-10-01","checked":"2026-12-27","scope":"博物馆应天门店 · 单店探店","advice":"可看燕菜、黄河大鲤鱼和黑豆腐。鲤鱼口味有分歧，先问分量和酱汁。","kind":"item"},{"id":"6adb4f6e000000003301f6ad","title":"洛阳牡丹宴｜大踩雷！慕名来吃被狠狠背刺🤬","likes":"6","saves":"2","comments":"11","noteDate":"2026-10-23","checked":"2026-12-27","scope":"个人口味反馈 · 未列分店","advice":"另有食客觉得黄河鲤鱼酱味偏咸，点整鱼前先问做法和分量。","kind":"item"},{"id":"69d5f7290000000021039b94","title":"被自己做的洛阳旅游攻略满意得睡不着。。","likes":"107","saves":"67","comments":"7","noteDate":"2026-04-08","checked":"2026-12-27","scope":"应天门博物馆店 · 综合攻略提及","advice":"攻略提到黄河大鲤鱼，互动数属于整篇路线攻略。","kind":"item"}] },
   ],
 
   laojunSupply: {
@@ -1076,7 +1123,7 @@ window.FIELD_DATA = {
           gist: '30–40分 · 南关或酒店旁',
           stay: '30–40分',
           emblem: { icon: 'eat', tint: 't-gold' },
-          gate: '住老城步行南关小碗；去白马寺途中可顺路瀍河马杰山启明东路店。',
+          gate: '住老城步行南关小碗（早市）；马杰山据 12/26 顾客实拍 12/25 起暂停营业、复业待确认，未核实前勿专程跑。',
           seq: '小碗牛肉汤配饼丝/油旋（约¥15–25，可免费续汤）→ 出发白马寺',
           photoSpot: '—',
           cut: '睡晚就在酒店旁简餐，保 08:30–09:00 抵白马寺。',
@@ -2430,7 +2477,41 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
   }
   function setFitBtn(id) { ['btnFitDay', 'btnFitAll', 'btnFitNear'].forEach(k => $(k).classList.toggle('pri', k === id)); }
 
-  /* ===== 真实平台口碑 + 3 大触控主按钮 + 收起二级操作 ===== */
+  /* ===== 真实平台口碑 + 小红书实核原帖 + 3 大触控主按钮 + 收起二级操作 ===== */
+  function xhsNoteAppUrl(n) {
+    const scheme = n && n.kind === 'video' ? 'video_feed' : 'item';
+    return `xhsdiscover://${scheme}/${encodeURIComponent(n.id)}`;
+  }
+  function xhsNoteWebUrl(id) {
+    return `https://www.xiaohongshu.com/explore/${encodeURIComponent(id)}`;
+  }
+  function xhsTypeLabel(n) {
+    return n && n.kind === 'video' ? '视频 · ' : '';
+  }
+  function fmtNoteStats(n) {
+    const cmt = (n.comments === null || n.comments === undefined || n.comments === '') ? '评未显示' : `评 ${n.comments}`;
+    return `赞 ${n.likes} · 藏 ${n.saves} · ${cmt}`;
+  }
+  function fmtShortDate(iso) {
+    return iso && iso.length >= 10 ? iso.slice(5).replace('-', '/') : (iso || '');
+  }
+  function xhsLeadHtml(f) {
+    const notes = Array.isArray(f.xhsNotes) ? f.xhsNotes : [];
+    if (!notes.length) return '';
+    const lead = notes[0];
+    const snap = fmtShortDate(lead.checked) || '12/27';
+    return `<div class="xhs-lead">
+      <div class="xhs-lead-top"><span>首推原帖 · ${xhsTypeLabel(lead)}${esc(lead.scope)}</span><span class="xhs-lead-date">${esc(lead.noteDate)}</span></div>
+      <div class="xhs-lead-title">${esc(lead.title)}</div>
+      <div class="xhs-lead-stats"><b>${esc(fmtNoteStats(lead))}</b><span>互动非评分 · ${esc(snap)}快照</span></div>
+      <div class="xhs-lead-advice">${esc(lead.advice)}</div>
+    </div>`;
+  }
+  function pausedBannerHtml(f) {
+    if (!f.pausedAlert) return '';
+    return `<div class="pause-warn">⚠ ${esc(f.pausedAlert)}</div>`;
+  }
+
   function foodRatingBadge(f) {
     if (f.ctrip) {
       const low = f.ctrip.lowSample || f.ctrip.count < 10 ? ' · 低样本' : '';
@@ -2443,35 +2524,54 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
   }
 
   function foodProofLinks(f, mode, showMapBtn) {
-    // 主操作：固定 3 个大触区按钮（>=40px），彻底解除密集小字误触
+    const notes = Array.isArray(f.xhsNotes) ? f.xhsNotes : [];
+    const lead = notes[0] || null;
+    const extras = notes.slice(1);
+
+    // 主操作：固定 3 个大触区按钮（>=44px），彻底解除密集小字误触
     const navBtn = amapAnchor(f.name, f.lat, f.lon, mode || 'walk', '高德去这里', 'act-btn pri');
     const dpBtn = f.dpUrl
       ? `<a class="act-btn dp" href="${esc(f.dpUrl)}" target="_blank" rel="noopener">点评菜图${f.dpMenuCnt ? `(${f.dpMenuCnt})` : ''}</a>`
       : `<a class="act-btn dp" href="${dpSearchUrl(f.dpSearchKw || f.name)}" target="_blank" rel="noopener">点评搜店</a>`;
-    const xhsMainBtn = f.xhsNote
-      ? `<a class="act-btn xhs" href="${esc(f.xhsNote.web)}" target="_blank" rel="noopener" data-xhsapp="${esc(f.xhsNote.app)}">小红书攻略</a>`
-      : `<a class="act-btn xhs" href="${esc(xhsWebSearchUrl(f.xhsKw))}" target="_blank" rel="noopener" data-xhsapp="${esc(xhsAppSearchUrl(f.xhsKw))}">小红书搜店</a>`;
+    const xhsMainBtn = lead
+      ? `<a class="act-btn xhs" href="${esc(xhsWebSearchUrl(lead.title))}" target="_blank" rel="noopener" data-xhsapp="${esc(xhsNoteAppUrl(lead))}" data-xhstip="正在打开小红书${lead.kind === 'video' ? '视频' : '原帖'}（若未拉起请展开「更多」按原题搜或复制原题）">小红书${lead.kind === 'video' ? '视频' : '原帖'}</a>`
+      : `<a class="act-btn xhs" href="${esc(xhsWebSearchUrl(f.xhsKw))}" target="_blank" rel="noopener" data-xhsapp="${esc(xhsAppSearchUrl(f.xhsKw))}" data-xhstip="正在打开小红书搜店（若未拉起请点「网页搜」或「复制店名」）">小红书搜店</a>`;
 
-    // 二级收起：复制 / 网页备选 / 地图 / 外部佐证（非评分）
-    const moreItems = [
-      `<button type="button" data-copy="${esc(f.shortName || f.name)}">复制店名</button>`,
-      `<a href="${esc(xhsWebSearchUrl(f.xhsKw))}" target="_blank" rel="noopener">小红书网页搜 ↗</a>`,
-    ];
-    if (f.xhsNote) {
-      moreItems.push(`<a href="${esc(f.xhsNote.web)}" target="_blank" rel="noopener">原攻略页 ↗</a>`);
+    // 二级收起：原帖兜底 / 更多原帖 / 复制 / 地图 / 外部佐证（非评分）
+    const moreItems = [];
+    if (lead) {
+      moreItems.push(`<a href="${esc(xhsWebSearchUrl(lead.title))}" target="_blank" rel="noopener">按原题搜 ↗</a>`);
+      moreItems.push(`<button type="button" data-copy="${esc(lead.title)}">复制原题</button>`);
+      moreItems.push(`<a href="${esc(xhsNoteWebUrl(lead.id))}" target="_blank" rel="noopener">原帖ID页(可能404) ↗</a>`);
     }
+    moreItems.push(`<a href="${esc(xhsWebSearchUrl(f.xhsKw))}" target="_blank" rel="noopener">小红书搜店 ↗</a>`);
+    moreItems.push(`<button type="button" data-copy="${esc(f.shortName || f.name)}">复制店名</button>`);
     if (showMapBtn) {
       moreItems.push(`<button type="button" data-pickfood="${esc(f.id)}">地图定位</button>`);
     }
     if (f.corroborate) {
       moreItems.push(`<a href="${esc(f.corroborate.url)}" target="_blank" rel="noopener">佐证：${esc(f.corroborate.label)} ↗</a>`);
     }
-    const moreNote = f.xhsNote
-      ? `<div class="more-note">${esc(f.xhsNote.tip)}</div>`
-      : (f.corroborate ? `<div class="more-note">以上外部佐证仅核门店存在与地址，非口碑评分。</div>` : '');
 
-    return `<div class="act-trio">${navBtn}${dpBtn}${xhsMainBtn}</div>
-      <details class="more-acts"><summary>更多 ›</summary><div class="more-acts-body">${moreItems.join('')}${moreNote}</div></details>`;
+    const extrasHtml = extras.length ? `<div class="xhs-extra-list">${extras.map(n => `
+      <div class="xhs-extra-item">
+        <div class="xhs-lead-top"><span>${xhsTypeLabel(n)}${esc(n.scope)}</span><span class="xhs-lead-date">${esc(n.noteDate)}</span></div>
+        <div class="xhs-lead-title">${esc(n.title)}</div>
+        <div class="xhs-lead-stats"><b>${esc(fmtNoteStats(n))}</b><span>互动非评分</span></div>
+        <div class="xhs-lead-advice">${esc(n.advice)}</div>
+        <div class="xhs-extra-acts">
+          <a href="${esc(xhsWebSearchUrl(n.title))}" target="_blank" rel="noopener" data-xhsapp="${esc(xhsNoteAppUrl(n))}" data-xhstip="正在打开小红书${n.kind === 'video' ? '视频' : '原帖'}（若未拉起请按原题搜或复制原题）">${n.kind === 'video' ? '打开视频' : '打开原帖'} ↗</a>
+          <button type="button" data-copy="${esc(n.title)}">复制原题</button>
+          <a href="${esc(xhsWebSearchUrl(n.title))}" target="_blank" rel="noopener">按原题搜 ↗</a>
+          <a href="${esc(xhsNoteWebUrl(n.id))}" target="_blank" rel="noopener">ID页(可能404) ↗</a>
+        </div>
+      </div>`).join('')}</div>` : '';
+
+    const moreNote = `<div class="more-note">注：赞藏评为 12/27 快照互动量，非餐厅评分；分店或综合攻略热度不等同总店口碑。网页直开纯 ID 页可能 404，默认优先按完整原题搜索（同标题看日期与赞藏数区分）。${f.corroborate ? '外部佐证仅核门店存在与地址。' : ''}</div>`;
+    const summaryTxt = extras.length ? `更多原帖 (${extras.length}) 与备用 ›` : '原帖备用与更多 ›';
+
+    return `${xhsLeadHtml(f)}<div class="act-trio">${navBtn}${dpBtn}${xhsMainBtn}</div>
+      <details class="more-acts"><summary>${summaryTxt}</summary><div class="more-acts-body">${extrasHtml}<div class="more-links-row">${moreItems.join('')}</div>${moreNote}</div></details>`;
   }
 
   /* ===== 天气刷新 ===== */
@@ -2672,7 +2772,8 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
             ${near.list.map(({ f, dist }) => `
               <div class="if-item">
                 <div class="if-top"><b>${esc(f.shortName || f.name)}</b>${foodRatingBadge(f)}</div>
-                <div class="if-sub">直线 ${fmtDist(dist)} · ${esc(f.price)} · ${esc(f.must.split('、').slice(0,2).join('/'))}${f.hoursWarn ? `<br><span style="color:var(--amber);font-weight:600">⚠ ${esc(f.hoursWarn)}</span>` : ''}</div>
+                ${pausedBannerHtml(f)}
+                <div class="if-sub">直线 ${fmtDist(dist)} · ${esc(f.price)} · ${esc(f.must.split('、').slice(0,2).join('/'))}${f.hoursWarn && !f.pausedAlert ? `<br><span style="color:var(--amber);font-weight:600">⚠ ${esc(f.hoursWarn)}</span>` : ''}</div>
                 ${foodProofLinks(f, 'walk', true)}
               </div>
             `).join('')}
@@ -2740,6 +2841,7 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
   }
 
   function mapNearRightTag(f) {
+    if (f.pausedAlert) return '暂停待确认';
     if (f.ctrip) return '携程 ' + esc(f.ctrip.score);
     if (f.dpUrl) return '点评菜图';
     return '看店';
@@ -2761,7 +2863,7 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
       return `<div style="font-size:11.5px;font-weight:700;color:${useRef.kind==='gps'?'var(--azure)':'var(--muted)'};margin-top:4px">${esc(headTxt)}</div>
       <div class="near-list">${inRange.map(({ f, dist }) => `
         <button type="button" class="near-item" data-pickfood="${esc(f.id)}">
-          <div><b>${esc(f.shortName || f.name)}</b><small>${useRef.kind==='gps'?'离我':'离'+esc(useRef.label)}直线 ${fmtDist(dist)} · ${esc(f.price)}${f.hoursWarn?' · 早市':''}</small></div>
+          <div><b>${esc(f.shortName || f.name)}</b><small>${useRef.kind==='gps'?'离我':'离'+esc(useRef.label)}直线 ${fmtDist(dist)} · ${esc(f.price)}${f.pausedAlert?' · 暂停待确认':(f.hoursWarn?' · 早市':'')}</small></div>
           <span class="score-pill">${mapNearRightTag(f)}</span>
         </button>`).join('')}</div>`;
     }
@@ -2812,8 +2914,9 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
       const dTxt = ref ? `离${ref.label} · 直线 ${fmtDist(haversineM(ref.lat, ref.lon, f.lat, f.lon))}` : '';
       const navMode = (ref && haversineM(ref.lat, ref.lon, f.lat, f.lon) <= MAX_NEAR_M) ? 'walk' : 'car';
       sheet.innerHTML = `
-        <div class="sheet-head"><div><span class="pill gold">${esc(f.zone)}</span><h3 style="margin-top:2px">${esc(f.shortName || f.name)}</h3></div>${foodRatingBadge(f)}</div>
-        <p class="sheet-sub">${dTxt ? `<strong id="mapSelDist" style="color:#1d4ed8">${esc(dTxt)}</strong> · ` : ''}${esc(f.price)} · ${esc(f.addr)}${f.hoursWarn ? `<br><span style="color:#7c2716;font-weight:600">⚠ ${esc(f.hoursWarn)}</span>` : ''}</p>
+        <div class="sheet-head"><div><span class="pill ${f.pausedAlert?'rust':'gold'}">${esc(f.pausedAlert ? '暂停待确认' : f.zone)}</span><h3 style="margin-top:2px">${esc(f.shortName || f.name)}</h3></div>${foodRatingBadge(f)}</div>
+        ${pausedBannerHtml(f)}
+        <p class="sheet-sub">${dTxt ? `<strong id="mapSelDist" style="color:var(--azure)">${esc(dTxt)}</strong> · ` : ''}${esc(f.price)} · ${esc(f.addr)}${f.hoursWarn && !f.pausedAlert ? `<br><span style="color:var(--amber);font-weight:600">⚠ ${esc(f.hoursWarn)}</span>` : ''}</p>
         ${foodProofLinks(f, navMode, false)}
       `;
       return;
@@ -2876,11 +2979,12 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
         return `
         <article class="food-card">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;flex-wrap:wrap">
-            <div><span class="pill gold">${esc(f.zone)}</span> ${dTag}<h4 style="margin-top:3px">${esc(f.name)}</h4></div>
+            <div><span class="pill ${f.pausedAlert?'rust':'gold'}">${esc(f.pausedAlert ? '暂停待确认' : f.zone)}</span> ${dTag}<h4 style="margin-top:3px">${esc(f.name)}</h4></div>
             ${foodRatingBadge(f)}
           </div>
+          ${pausedBannerHtml(f)}
           <div class="food-meta">${esc(f.price)} · ${esc(f.hours)} · ${esc(f.addr)}</div>
-          ${f.hoursWarn ? `<div style="font-size:11.5px;color:var(--amber);font-weight:600;margin-bottom:3px">⚠ ${esc(f.hoursWarn)}</div>` : ''}
+          ${f.hoursWarn && !f.pausedAlert ? `<div style="font-size:11.5px;color:var(--amber);font-weight:600;margin-bottom:3px">⚠ ${esc(f.hoursWarn)}</div>` : ''}
           <p style="font-size:12px;color:var(--ink-2)"><strong>必点：</strong>${esc(f.must)} · ${esc(f.note)}</p>
           ${foodProofLinks(f, navMode, true)}
         </article>`;
@@ -2986,7 +3090,7 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
             <strong>隐私说明：</strong>实时定位坐标仅在浏览器内存中用于本地距离计算与蓝点显示，不上传服务器、不缓存、不拼进高德或其他外链。
           </p>
           <p style="background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber-line);padding:8px 10px;border-radius:9px;font-size:11.5px">
-            <strong>餐馆口碑覆盖（2026-12-27）：</strong>大众点评官方菜单相册直链 8/12（数字为菜单图数非点赞）；携程门店实时评分/评价数 8/12（三旦7评、牡丹宴3评已标低样本）；小红书 1/12 攻略提及原笔记 ID（牡丹宴 69d5f7290000000021039b94，无赞数/非顾客实测），其余提供官方 App 搜店协议（xhsdiscover://）与网页搜索。以下 3 条为外部文章转引（未打开原帖、不写赞评）：
+            <strong>餐馆口碑与原帖覆盖（2026-12-27）：</strong>12 店共 24 篇小红书实核原帖（每店首篇主推，赞藏评为 12/27 快照互动量非餐厅评分，3 篇未显示评论数已标「评未显示」，分店或综合攻略热度不等同总店口碑；3 篇视频走 video_feed、21 篇图文走 item；网页纯 ID /explore 链接可能 404，默认优先按完整原题搜索并保留复制原题与搜店兜底）；大众点评官方菜单相册直链 8/12（数字为菜单图数非点赞）；携程门店评分/评价数 8/12（三旦 7 评、牡丹宴 3 评已标低样本）。以下 3 条为外部文章转引（未打开原帖、不写赞评）：
           </p>
           ${D.xhsRefs.map(r => `<div style="padding:4px 0;border-bottom:1px dashed var(--line-soft)">${esc(r.title)}：<a href="${esc(r.xhs)}" target="_blank" rel="noopener">XHS原链 ↗</a> · <a href="${esc(r.via)}" target="_blank" rel="noopener">${esc(r.viaLabel)} ↗</a></div>`).join('')}
           ${D.sources.map(s => `<div style="padding:4px 0;border-bottom:1px dashed var(--line-soft)"><span class="pill" style="margin-right:5px">${esc(s.tag)}</span>${esc(s.title)} <a href="${esc(s.url)}" target="_blank" rel="noopener">↗</a></div>`).join('')}
@@ -3072,7 +3176,7 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
       if (env.isMobile && !env.isWeChat) {
         e.preventDefault();
         try { window.location.href = xhsEl.dataset.xhsapp; } catch (err) {}
-        toast('正在打开小红书搜店（若未拉起请点「网页搜」或「复制店名」）');
+        toast(xhsEl.dataset.xhstip || '正在打开小红书（若未拉起请点网页或复制原题）');
       }
       return;
     }
