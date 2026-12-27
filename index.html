@@ -483,6 +483,30 @@ svg.wx-svg { width: 32px; height: 32px; flex: 0 0 auto; display: block; }
 .sheet-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 5px; }
 .sheet-head h3 { font-family: var(--song); font-size: 17px; color: var(--ink); }
 .sheet-sub { font-size: 12px; color: var(--ink-2); line-height: 1.5; margin-bottom: 7px; }
+.near-head { font-size: 11.5px; font-weight: 700; color: var(--muted); margin-top: 6px; }
+.near-head.is-gps { color: var(--azure); }
+.sheet-empty { font-size: 11.5px; color: var(--muted); margin-top: 4px; line-height: 1.48; }
+.sheet-ref-note {
+  margin: 4px 0 6px; padding: 6px 9px; border-radius: 9px;
+  background: var(--azure-soft); border: 1px solid var(--azure-line);
+  font-size: 11.5px; color: var(--ink-2); line-height: 1.42;
+}
+.ov-days { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 6px 0; }
+.ov-day-btn {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 1px;
+  min-height: 46px; padding: 6px 10px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink); text-align: left;
+}
+.ov-day-btn b { font-size: 13px; color: var(--azure); font-variant-numeric: tabular-nums; }
+.ov-day-btn small { font-size: 11px; color: var(--muted); }
+.ov-day-btn.is-cur { border-color: var(--azure); background: var(--azure-soft); }
+.ov-places { display: flex; flex-wrap: wrap; gap: 5px; margin: 4px 0 7px; }
+.ov-chip {
+  min-height: 32px; padding: 4px 10px; border-radius: 99px;
+  border: 1px solid var(--line); background: var(--surface);
+  font-size: 11.5px; font-weight: 600; color: var(--ink-2);
+}
+.ov-chip.is-cur { background: var(--azure); border-color: var(--azure); color: #FFFFFF; }
 .near-list { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
 .near-item {
   display: flex; justify-content: space-between; align-items: center; gap: 8px;
@@ -678,7 +702,7 @@ svg.wx-svg { width: 32px; height: 32px; flex: 0 0 auto; display: block; }
       <div class="map-shell">
         <div class="map-bar">
           <div class="grp">
-            <button type="button" class="m-pill pri" id="btnFitDay">当天</button>
+            <button type="button" class="m-pill pri" id="btnFitDay">当天 1/2</button>
             <button type="button" class="m-pill" id="btnFitAll">全程</button>
             <button type="button" class="m-pill" id="btnFitNear">附近</button>
             <button type="button" class="m-pill" id="btnResetMap" aria-label="重置当前视角">重置</button>
@@ -1415,6 +1439,47 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
   const WHEEL_LOG2_PER_PX = 0.00145;          // 100px standard wheel notch => 2^0.145 = 1.106× (1.08–1.15×)
   const WHEEL_MAX_DELTA_LOG2 = 0.24;          // safety cap <= 1.18× per single wheel event
 
+  // Single source of truth for per-day map scope (zoom only changes detail, never switches day/routes)
+  const DAY_MAP = {
+    d1: {
+      label: '1/2',
+      shortTitle: '抵洛·洛邑古城',
+      primaryPlaceId: 'luoyi',
+      placeIds: ['lm_station', 'yingtian', 'luoyi', 'lijing', 'xigong'],
+      fitIds: ['lm_station', 'yingtian', 'luoyi', 'lijing', 'xigong'],
+      routes: ['lm_to_luoyi'],
+    },
+    d2: {
+      label: '1/3',
+      shortTitle: '白马寺·龙门石窟',
+      primaryPlaceId: 'baima',
+      placeIds: ['yingtian', 'baima', 'longmen_nw', 'longmen_fengxian', 'longmen_ne'],
+      fitIds: ['yingtian', 'baima', 'longmen_nw', 'longmen_fengxian', 'longmen_ne'],
+      routes: ['old_to_baima', 'baima_to_lm'],
+    },
+    d3: {
+      label: '1/4',
+      shortTitle: '老君山',
+      primaryPlaceId: 'laojun_base',
+      placeIds: ['lm_station', 'laojun_base', 'laojun_top'],
+      fitIds: ['lm_station', 'laojun_base', 'laojun_top'],
+      routes: ['lm_to_laojun'],
+    },
+    d4: {
+      label: '1/5',
+      shortTitle: '轻松返程',
+      primaryPlaceId: 'lm_station',
+      placeIds: ['luoyi', 'yingtian', 'xigong', 'lm_station'],
+      fitIds: ['luoyi', 'yingtian', 'xigong', 'lm_station'],
+      routes: ['lm_to_luoyi'],
+    },
+  };
+  const ALL_ROUTES = ['lm_to_luoyi', 'old_to_baima', 'baima_to_lm', 'lm_to_laojun'];
+  const ALL_CORE_PLACE_IDS = ['lm_station', 'luoyi', 'lijing', 'yingtian', 'baima', 'longmen_nw', 'xigong', 'laojun_base', 'laojun_top'];
+  const URBAN_REF = { id: '_urban_hub', short: '洛阳市区', kind: 'ref', lat: 34.668, lon: 112.468 };
+  const LAOJUN_BADGE_TXT = '龙门站附近→索道口 约150km（参考）';
+  window.LY_DAY_MAP = DAY_MAP;
+
   window.FieldMap = function (canvas, opts) {
     const VEC = window.FIELD_VEC;
     const D = window.FIELD_DATA;
@@ -1425,7 +1490,10 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
       w: 390, h: 380, dpr: Math.min(window.devicePixelRatio || 1, 2),
       selType: 'place', selId: 'luoyi',
       day: 'd1',
+      mode: 'day',       // 'day' | 'all' | 'near'
+      nearSource: 'day', // 'day' | 'all' | 'jump'
       showFoods: true,
+      autoFit: 'none', // 'day' | 'all' | 'none' (ResizeObserver refits ONLY auto-fitted views)
       userLoc: null,   // { lat, lon, acc } WGS-84 in-memory only
       manualPin: null, // { lat, lon, label } optional user-picked reference point
       pickMode: false,
@@ -1455,13 +1523,19 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
 
     function resize() {
       const rect = canvas.parentElement.getBoundingClientRect();
-      st.w = Math.max(200, Math.round(rect.width));
-      st.h = Math.max(220, Math.round(rect.height));
+      const nw = Math.max(200, Math.round(rect.width));
+      const nh = Math.max(220, Math.round(rect.height));
+      if (nw === st.w && nh === st.h && canvas.width === nw * st.dpr && canvas.height === nh * st.dpr) return;
+      st.w = nw;
+      st.h = nh;
       canvas.width = st.w * st.dpr;
       canvas.height = st.h * st.dpr;
       canvas.style.width = st.w + 'px';
       canvas.style.height = st.h + 'px';
-      schedule();
+      // 只对尚未被用户手动操作过的自动适配视角重算，绝不抢焦点
+      if (st.autoFit === 'all') applyFitAll();
+      else if (st.autoFit === 'day') applyFitDay(st.day);
+      else schedule();
     }
 
     function drawPolyList(list, fill, stroke, lw, isClosed, alpha) {
@@ -1520,6 +1594,107 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
       ctx.restore();
     }
 
+    function activeRouteKeys() {
+      if (st.mode === 'all') return ALL_ROUTES;
+      if (st.mode === 'day') return (DAY_MAP[st.day] && DAY_MAP[st.day].routes) || [];
+      // mode === 'near': keep relevant routes only, never force unrelated mountain/city line
+      if (st.selType === 'place') {
+        const p = D.places.find(x => x.id === st.selId);
+        if (p) {
+          if (DAY_MAP[st.day] && DAY_MAP[st.day].placeIds.includes(p.id)) return DAY_MAP[st.day].routes;
+          if (st.nearSource === 'all') return ALL_ROUTES;
+          const altDay = (p.days || []).find(dk => DAY_MAP[dk]);
+          return altDay ? DAY_MAP[altDay].routes : [];
+        }
+      }
+      if (st.nearSource === 'all') return ALL_ROUTES;
+      return [];
+    }
+
+    function activePlaceList(hasLaojunRoute) {
+      const showDetails = st.z >= 12.6;
+      const isOverviewMacro = st.mode === 'all' && st.z < 10.6;
+      const isDayLaojunMacro = hasLaojunRoute && st.mode !== 'all' && st.z < 10.6;
+      if (isOverviewMacro) {
+        const baseIds = ['lm_station', 'baima', 'laojun_base', 'laojun_top'];
+        const list = [Object.assign({}, URBAN_REF, { isCluster: true })];
+        baseIds.forEach(id => {
+          const p = D.places.find(x => x.id === id);
+          if (p) list.push(p);
+        });
+        if (st.selType === 'place' && st.selId && !baseIds.includes(st.selId)) {
+          const sp = D.places.find(x => x.id === st.selId);
+          if (sp) list.push(sp);
+        }
+        return list;
+      }
+      if (isDayLaojunMacro) {
+        const ids = (DAY_MAP.d3.placeIds || []).slice();
+        const list = [Object.assign({}, URBAN_REF, { isRef: true })];
+        ids.forEach(id => {
+          const p = D.places.find(x => x.id === id);
+          if (p) list.push(p);
+        });
+        return list;
+      }
+      let scopeIds;
+      if (st.mode === 'all' || (st.mode === 'near' && st.nearSource === 'all')) {
+        scopeIds = ALL_CORE_PLACE_IDS.slice();
+        if (showDetails) scopeIds.push('longmen_fengxian', 'longmen_ne');
+      } else if (st.mode === 'day') {
+        scopeIds = (DAY_MAP[st.day] ? DAY_MAP[st.day].placeIds : []).slice();
+      } else {
+        // mode === 'near'
+        if (st.selType === 'place') {
+          const sp = D.places.find(x => x.id === st.selId);
+          if (sp && DAY_MAP[st.day] && DAY_MAP[st.day].placeIds.includes(sp.id)) {
+            scopeIds = DAY_MAP[st.day].placeIds.slice();
+          } else if (sp) {
+            const altDay = (sp.days || []).find(dk => DAY_MAP[dk]);
+            scopeIds = altDay ? DAY_MAP[altDay].placeIds.slice() : [sp.id];
+          } else {
+            scopeIds = (DAY_MAP[st.day] ? DAY_MAP[st.day].placeIds : []).slice();
+          }
+        } else {
+          // near around food / GPS / manual pin: show non-detail landmarks as orientation
+          scopeIds = D.places.filter(p => p.kind !== 'detail' || showDetails).map(p => p.id);
+        }
+      }
+      if (st.selType === 'place' && st.selId && !scopeIds.includes(st.selId)) scopeIds.push(st.selId);
+      const out = [];
+      const seen = new Set();
+      scopeIds.forEach(id => {
+        if (seen.has(id)) return;
+        seen.add(id);
+        const p = D.places.find(x => x.id === id);
+        if (!p) return;
+        if (p.kind === 'detail' && !showDetails && !(st.selType === 'place' && st.selId === p.id)) return;
+        out.push(p);
+      });
+      return out;
+    }
+
+    function placeShortLabel(p, isMacroLaojun) {
+      if (p.isCluster || p.isRef) return p.short;
+      if (isMacroLaojun) {
+        if (p.id === 'laojun_base') return '索道口';
+        if (p.id === 'laojun_top') return '金顶';
+      }
+      return p.short;
+    }
+
+    function drawPillLabel(txt, x, y, tw, h, bg, stroke, fg, lw, font) {
+      ctx.font = font;
+      ctx.fillStyle = bg;
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = lw;
+      roundRect(x, y, tw, h, h / 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = fg;
+      ctx.textAlign = 'center';
+      ctx.fillText(txt, x + tw / 2, y + h - (h >= 20 ? 5.5 : 4.8));
+    }
     function render() {
       ctx.setTransform(st.dpr, 0, 0, st.dpr, 0, 0);
       ctx.fillStyle = '#F2F6FA';
@@ -1595,33 +1770,53 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
         ctx.restore();
       }
 
-      // 5. OSRM real routes matching active day
+      // 5. OSRM real routes strictly determined by explicit mode & day (NEVER by zoom threshold)
       const R = VEC.routes;
+      const routeKeys = activeRouteKeys();
+      const routeStyles = {
+        lm_to_luoyi:  ['rgba(15,92,135,0.84)', st.mode === 'all' ? 2.5 : 3.0, st.day === 'd4' && st.mode !== 'all' ? [6, 4] : null],
+        old_to_baima: ['rgba(14,104,86,0.84)', st.mode === 'all' ? 2.5 : 3.0, null],
+        baima_to_lm:  ['rgba(180,83,9,0.88)',  st.mode === 'all' ? 2.5 : 3.0, [6, 4]],
+        lm_to_laojun: ['#0F5C87',              st.mode === 'all' ? 3.0 : 3.3, null],
+      };
       let distBadge = null;
-      if (st.z < 10.6 && R.lm_to_laojun) {
-        drawFlatRoute(R.lm_to_laojun.pts, '#0F5C87', 3.2, null);
-        const [sx, sy] = ll2px(112.4527, 34.5943);
-        const [lx, ly] = ll2px(111.6436, 33.7208);
-        drawLineLL([[112.4527, 34.5943], [111.6436, 33.7208]], 'rgba(15,92,135,0.42)', 1.4, [4, 4]);
-        distBadge = { x: (sx + lx) / 2 - 42, y: (sy + ly) / 2 - 6, lbl: '直线119km · 驾车150.4km' };
-      } else {
-        if (st.day === 'd1') {
-          if (R.lm_to_luoyi) drawFlatRoute(R.lm_to_luoyi.pts, 'rgba(15,92,135,0.82)', 3.0, null);
-        } else if (st.day === 'd2') {
-          if (R.old_to_baima) drawFlatRoute(R.old_to_baima.pts, 'rgba(14,104,86,0.82)', 3.0, null);
-          if (R.baima_to_lm) drawFlatRoute(R.baima_to_lm.pts, 'rgba(180,83,9,0.88)', 3.0, [6, 4]);
-          if (R.lm_to_station) drawFlatRoute(R.lm_to_station.pts, 'rgba(15,92,135,0.75)', 2.4, [5, 4]);
-        } else if (st.day === 'd4') {
-          if (R.lm_to_luoyi) drawFlatRoute(R.lm_to_luoyi.pts, 'rgba(15,92,135,0.85)', 3.0, [6, 4]);
-        } else {
-          if (R.lm_to_luoyi) drawFlatRoute(R.lm_to_luoyi.pts, 'rgba(15,92,135,0.7)', 2.6, null);
-          if (R.old_to_baima) drawFlatRoute(R.old_to_baima.pts, 'rgba(14,104,86,0.7)', 2.6, null);
-          if (R.baima_to_lm) drawFlatRoute(R.baima_to_lm.pts, 'rgba(180,83,9,0.75)', 2.6, [6, 4]);
+      routeKeys.forEach(rk => {
+        const r = R[rk];
+        if (!r || !routeStyles[rk]) return;
+        const [col, lw, dash] = routeStyles[rk];
+        drawFlatRoute(r.pts, col, lw, dash);
+      });
+      const hasLaojunRoute = routeKeys.includes('lm_to_laojun') && R.lm_to_laojun;
+      if (hasLaojunRoute) {
+        const pts = R.lm_to_laojun.pts;
+        const [sx, sy] = ll2px(pts[0], pts[1]);
+        const [ex, ey] = ll2px(pts[pts.length - 2], pts[pts.length - 1]);
+        // Join short last-mile offsets when zoomed in closely so line end meets pin cleanly
+        if (st.z >= 12.2) {
+          const base = D.places.find(p => p.id === 'laojun_base');
+          const sta = D.places.find(p => p.id === 'lm_station');
+          if (base) drawLineLL([[pts[pts.length - 2], pts[pts.length - 1]], [base.lon, base.lat]], 'rgba(15,92,135,0.48)', 2.0, [4, 4]);
+          if (sta) drawLineLL([[pts[0], pts[1]], [sta.lon, sta.lat]], 'rgba(15,92,135,0.48)', 2.0, [4, 4]);
+        }
+        // Solid anchor dots directly on route geometry endpoints
+        ctx.fillStyle = '#0F5C87';
+        ctx.beginPath(); ctx.arc(sx, sy, 3.2, 0, PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(ex, ey, 3.2, 0, PI * 2); ctx.fill();
+        if (Math.hypot(ex - sx, ey - sy) >= 110) {
+          const midIdx = Math.floor(pts.length / 4) * 2;
+          const [mx, my] = ll2px(pts[midIdx], pts[midIdx + 1]);
+          distBadge = { x: mx, y: my, lbl: LAOJUN_BADGE_TXT };
         }
       }
 
-      // 6. Labels (collision-checked, selected pin always on top)
-      const boxes = [];
+      // 6. Labels (collision-checked, HUD-safe, selected pin always on top)
+      const boxes = [
+        [0, 0, 92, 62],                                        // top-left N + scale
+        [st.w - 60, 0, 60, 108],                               // top-right zoom +/-
+        [st.w - 62, st.h - 62, 62, 62],                        // bottom-right locate FAB
+        [0, st.h - 26, Math.min(256, st.w - 66), 26],          // bottom-left attribution
+      ];
+      if (st.w >= 820) boxes.push([st.w / 2 - 190, 0, 380, 56]); // floating desktop map-bar
       function canPlace(x, y, w, h) {
         if (x < 6 || y < 6 || x + w > st.w - 6 || y + h > st.h - 6) return false;
         for (const b of boxes) {
@@ -1631,115 +1826,155 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
         return true;
       }
 
-      if (distBadge) {
-        ctx.font = '700 11px -apple-system,PingFang SC,sans-serif';
-        const tw = ctx.measureText(distBadge.lbl).width + 14;
-        boxes.push([distBadge.x - tw/2, distBadge.y - 12, tw, 24]);
-      }
+      const isMacroLaojun = hasLaojunRoute && st.z < 11.4;
+      const activePlaces = activePlaceList(hasLaojunRoute);
 
       let selDraw = null;
-      const isMacro = st.z < 9.6;
-      if (!isMacro) {
-        if (st.selType === 'food') {
-          const f = D.foods.find(x => x.id === st.selId);
-          if (f && st.showFoods && st.z >= 11.6) {
-            const [x, y] = ll2px(f.lon, f.lat);
-            ctx.font = '700 12px -apple-system,PingFang SC,sans-serif';
-            const lbl = f.shortName || f.name.split('（')[0];
-            const tw = ctx.measureText(lbl).width + 10;
-            boxes.push([x - tw/2, y - 28, tw, 20]);
-            selDraw = { type: 'food', lbl, x, y, tw };
-          }
-        } else {
-          const p = D.places.find(x => x.id === st.selId);
-          if (p) {
-            const [x, y] = ll2px(p.lon, p.lat);
-            ctx.font = '700 12px -apple-system,PingFang SC,sans-serif';
-            const lbl = p.short;
-            const tw = ctx.measureText(lbl).width + 12;
-            boxes.push([x - tw/2, y - 30, tw, 22]);
-            selDraw = { type: 'place', lbl, x, y, tw };
-          }
+      if (st.selType === 'food') {
+        const f = D.foods.find(x => x.id === st.selId);
+        if (f) {
+          const [x, y] = ll2px(f.lon, f.lat);
+          ctx.font = '700 12px -apple-system,PingFang SC,sans-serif';
+          const lbl = f.shortName || f.name.split('（')[0];
+          const tw = ctx.measureText(lbl).width + 12;
+          const bx = Math.max(6, Math.min(st.w - tw - 6, x - tw / 2));
+          const by = Math.max(6, y - 30);
+          boxes.push([bx, by, tw, 20]);
+          selDraw = { type: 'food', lbl, x, y, bx, by, tw, h: 20 };
         }
+      } else if (st.selType === 'place') {
+        const p = activePlaces.find(x => !x.isCluster && !x.isRef && x.id === st.selId) || D.places.find(x => x.id === st.selId);
+        if (p) {
+          const [x, y] = ll2px(p.lon, p.lat);
+          ctx.font = '700 12px -apple-system,PingFang SC,sans-serif';
+          const lbl = placeShortLabel(p, isMacroLaojun);
+          const tw = ctx.measureText(lbl).width + 14;
+          let bx = x - tw / 2;
+          let by = y - 31;
+          if (isMacroLaojun && p.id === 'lm_station') { bx = x - tw - 10; by = y - 8; }
+          else if (isMacroLaojun && p.id === 'laojun_base') { bx = x - tw - 10; by = y - 22; }
+          else if (isMacroLaojun && p.id === 'laojun_top') { bx = x + 10; by = y + 4; }
+          bx = Math.max(6, Math.min(st.w - tw - 6, bx));
+          by = Math.max(6, Math.min(st.h - 32, by));
+          // Avoid top-right +/- HUD overlap (e.g. 白马寺 on narrow 360x640 screens)
+          if (bx + tw > st.w - 60 && by < 108) bx = Math.max(6, st.w - 62 - tw);
+          // Avoid top-left N/scale HUD overlap
+          if (bx < 92 && by < 62) bx = Math.min(st.w - tw - 6, 94);
+          // Avoid bottom-left attribution bar overlap
+          if (by + 21 > st.h - 28 && bx < Math.min(256, st.w - 66)) by = Math.max(6, st.h - 50);
+          boxes.push([bx, by, tw, 21]);
+          selDraw = { type: 'place', lbl, x, y, bx, by, tw, h: 21 };
+        }
+      }
+
+      if (distBadge) {
+        ctx.font = '700 10.5px -apple-system,PingFang SC,sans-serif';
+        const tw = ctx.measureText(distBadge.lbl).width + 14;
+        const bx = Math.max(8, Math.min(st.w - tw - 8, distBadge.x - tw / 2));
+        const by = Math.max(64, Math.min(st.h - 56, distBadge.y - 11));
+        distBadge.bx = bx; distBadge.by = by; distBadge.tw = tw; distBadge.h = 22;
+        boxes.push([bx, by, tw, 22]);
       }
 
       renderedHits = [];
       const foodVisible = st.showFoods && st.z >= 11.6;
-      if (foodVisible) {
-        D.foods.forEach(f => {
-          const [x, y] = ll2px(f.lon, f.lat);
-          if (x < -16 || x > st.w + 16 || y < -16 || y > st.h + 16) return;
-          const isSel = st.selType === 'food' && st.selId === f.id;
-          ctx.beginPath();
-          ctx.arc(x, y, isSel ? 8.5 : 5.8, 0, PI * 2);
-          ctx.fillStyle = isSel ? '#0F5C87' : '#C26713';
-          ctx.fill();
-          ctx.lineWidth = isSel ? 2.5 : 1.6;
-          ctx.strokeStyle = '#FFFFFF';
-          ctx.stroke();
-          renderedHits.push({ type: 'food', id: f.id, x, y, r: isSel ? 16 : 12 });
-          if (!isSel && st.z >= 13.3) {
-            ctx.font = '600 10.5px -apple-system,PingFang SC,sans-serif';
-            const lbl = f.shortName || f.name.split('（')[0];
-            const tw = ctx.measureText(lbl).width + 8;
-            if (canPlace(x - tw/2, y - 24, tw, 16)) {
-              ctx.fillStyle = 'rgba(255,253,249,0.92)';
-              roundRect(x - tw/2, y - 24, tw, 16, 8); ctx.fill();
-              ctx.fillStyle = '#5e4314'; ctx.textAlign = 'center';
-              ctx.fillText(lbl, x, y - 12.5);
-            }
+      const selFoodObj = st.selType === 'food' ? D.foods.find(x => x.id === st.selId) : null;
+      const foodsToDraw = foodVisible ? D.foods : (selFoodObj ? [selFoodObj] : []);
+      foodsToDraw.forEach(f => {
+        const [x, y] = ll2px(f.lon, f.lat);
+        if (x < -16 || x > st.w + 16 || y < -16 || y > st.h + 16) return;
+        const isSel = st.selType === 'food' && st.selId === f.id;
+        ctx.beginPath();
+        ctx.arc(x, y, isSel ? 8.5 : 5.8, 0, PI * 2);
+        ctx.fillStyle = isSel ? '#0F5C87' : '#C26713';
+        ctx.fill();
+        ctx.lineWidth = isSel ? 2.5 : 1.6;
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.stroke();
+        if (isSel) {
+          ctx.beginPath(); ctx.arc(x, y, 13.5, 0, PI * 2);
+          ctx.strokeStyle = 'rgba(15,92,135,0.34)'; ctx.lineWidth = 2; ctx.stroke();
+        }
+        renderedHits.push({ type: 'food', id: f.id, x, y, r: isSel ? 16 : 12 });
+        if (!isSel && foodVisible && st.z >= 13.3) {
+          ctx.font = '600 10.5px -apple-system,PingFang SC,sans-serif';
+          const lbl = f.shortName || f.name.split('（')[0];
+          const tw = ctx.measureText(lbl).width + 8;
+          if (canPlace(x - tw / 2, y - 24, tw, 16)) {
+            ctx.fillStyle = 'rgba(255,253,249,0.92)';
+            roundRect(x - tw / 2, y - 24, tw, 16, 8); ctx.fill();
+            ctx.fillStyle = '#5e4314'; ctx.textAlign = 'center';
+            ctx.fillText(lbl, x, y - 12.5);
           }
-        });
-      }
+        }
+      });
 
-      const activePlaces = isMacro
-        ? [
-            { id: '_urban_hub', short: '洛阳市区', kind: 'hub', lat: 34.668, lon: 112.468, isCluster: true },
-            ...D.places.filter(p => p.id === 'laojun_top'),
-          ]
-        : D.places.filter(p => {
-            if (st.z < 10.6) return ['lm_station', 'luoyi', 'baima', 'longmen_nw', 'laojun_top'].includes(p.id);
-            if (st.z < 12.6) return p.kind !== 'detail';
-            return true;
-          });
-
-      if (isMacro) {
-        ctx.font = '700 12px -apple-system,PingFang SC,sans-serif';
-        activePlaces.forEach(p => {
-          const [x, y] = ll2px(p.lon, p.lat);
-          const tw = ctx.measureText(p.short).width + 14;
-          boxes.push([x - tw/2, y - 29, tw, 22]);
-        });
-      }
+      const drawnPlaceIds = [];
+      const drawnPinPos = [];
       activePlaces.forEach(p => {
         const [x, y] = ll2px(p.lon, p.lat);
         if (x < -20 || x > st.w + 20 || y < -20 || y > st.h + 20) return;
-        const isSel = !p.isCluster && st.selType === 'place' && st.selId === p.id;
-        const col = isSel ? '#B45309' : (p.isCluster ? '#0F5C87' : (p.kind === 'hub' ? '#0F5C87' : (p.kind === 'warn' ? '#B45309' : '#12222E')));
-        ctx.beginPath();
-        ctx.arc(x, y, isSel ? 10 : (p.isCluster ? 9.5 : 7.2), 0, PI * 2);
-        ctx.fillStyle = col;
-        ctx.fill();
-        ctx.lineWidth = isSel || p.isCluster ? 2.4 : 1.9;
-        ctx.strokeStyle = '#fffdf9';
-        ctx.stroke();
-        if (isSel) {
-          ctx.beginPath(); ctx.arc(x, y, 14.5, 0, PI * 2);
-          ctx.strokeStyle = 'rgba(163,62,41,0.36)'; ctx.lineWidth = 2; ctx.stroke();
+        const isSel = !p.isCluster && !p.isRef && st.selType === 'place' && st.selId === p.id;
+        drawnPlaceIds.push(p.id);
+        drawnPinPos.push(`${p.id}:${Math.round(x)},${Math.round(y)}`);
+        if (p.isRef) {
+          // Subtle non-clickable geographic reference dot (e.g. 洛阳市区 on 1/4 far zoom)
+          ctx.beginPath(); ctx.arc(x, y, 5, 0, PI * 2);
+          ctx.fillStyle = '#EEF3F7'; ctx.fill();
+          ctx.lineWidth = 1.8; ctx.strokeStyle = '#586E7F'; ctx.stroke();
+        } else {
+          const col = isSel ? '#B45309' : (p.isCluster ? '#0F5C87' : (p.kind === 'hub' ? '#0F5C87' : (p.kind === 'warn' ? '#B45309' : '#12222E')));
+          ctx.beginPath();
+          ctx.arc(x, y, isSel ? 9.5 : (p.isCluster ? 9 : (isMacroLaojun && p.id === 'laojun_top' ? 5.8 : 7.0)), 0, PI * 2);
+          ctx.fillStyle = col;
+          ctx.fill();
+          ctx.lineWidth = isSel || p.isCluster ? 2.4 : 1.9;
+          ctx.strokeStyle = '#fffdf9';
+          ctx.stroke();
+          if (isSel) {
+            ctx.beginPath(); ctx.arc(x, y, 14, 0, PI * 2);
+            ctx.strokeStyle = 'rgba(180,83,9,0.34)'; ctx.lineWidth = 2; ctx.stroke();
+          }
+          renderedHits.push({ type: p.isCluster ? 'cluster' : 'place', id: p.id, x, y, r: 18 });
         }
-        renderedHits.push({ type: p.isCluster ? 'cluster' : 'place', id: p.id, x, y, r: 18 });
         if (!isSel) {
-          ctx.font = (p.isCluster ? '700 12px' : '700 11px') + ' -apple-system,PingFang SC,sans-serif';
-          const lbl = p.short;
+          const lbl = placeShortLabel(p, isMacroLaojun);
+          const font = (p.isCluster ? '700 11.5px' : (p.isRef ? '600 10.5px' : '700 11px')) + ' -apple-system,PingFang SC,sans-serif';
+          ctx.font = font;
           const tw = ctx.measureText(lbl).width + (p.isCluster ? 14 : 10);
-          if (isMacro || canPlace(x - tw/2, y - 27, tw, 18)) {
-            ctx.fillStyle = p.isCluster ? '#1b2f34' : 'rgba(255,253,249,0.94)';
-            ctx.strokeStyle = p.isCluster ? '#fffdf9' : 'rgba(27,47,52,0.2)';
-            ctx.lineWidth = p.isCluster ? 1.5 : 1;
-            roundRect(x - tw/2, y - (p.isCluster ? 29 : 27), tw, p.isCluster ? 20 : 18, 10); ctx.fill(); ctx.stroke();
-            ctx.fillStyle = p.isCluster ? '#fffaf0' : '#1b2f34';
-            ctx.textAlign = 'center';
-            ctx.fillText(lbl, x, y - (p.isCluster ? 15 : 14.5));
+          const lh = p.isCluster ? 20 : 18;
+          // Explicit non-overlapping anchor hints on macro views
+          const candidates = [];
+          if (p.isCluster) {
+            candidates.push([x - tw - 10, y - lh / 2 - 6], [x - tw - 4, y - lh - 6], [x + 8, y - lh - 6]);
+          } else if (p.isRef) {
+            candidates.push([x + 8, y - lh - 6], [x - tw / 2, y - lh - 11]);
+          } else if (isMacroLaojun && p.id === 'lm_station') {
+            candidates.push([x - tw - 10, y - 8], [x + 10, y - 6]);
+          } else if (isMacroLaojun && p.id === 'laojun_base') {
+            candidates.push([x - tw - 10, y - 20], [x - tw / 2, y - lh - 10]);
+          } else if (isMacroLaojun && p.id === 'laojun_top') {
+            candidates.push([x + 10, y - 10], [x + 10, y - 22], [x + 10, y + 4], [x - tw / 2, y + 10]);
+          } else {
+            candidates.push([x - tw / 2, y - lh - 9], [x + 10, y - lh / 2], [x - tw - 10, y - lh / 2], [x - tw / 2, y + 10]);
+          }
+          const forceMacro = isMacroLaojun && ['_urban_hub', 'lm_station', 'laojun_base', 'laojun_top'].includes(p.id);
+          let placed = null;
+          for (const [cx0, cy0] of candidates) {
+            const bx = Math.max(6, Math.min(st.w - tw - 6, cx0));
+            const by = Math.max(6, Math.min(st.h - lh - 6, cy0));
+            if (canPlace(bx, by, tw, lh)) { placed = [bx, by]; break; }
+          }
+          if (!placed && forceMacro) {
+            const [cx0, cy0] = candidates[0];
+            placed = [Math.max(6, Math.min(st.w - tw - 6, cx0)), Math.max(6, Math.min(st.h - lh - 6, cy0))];
+            boxes.push([placed[0], placed[1], tw, lh]);
+          }
+          if (placed) {
+            const bg = p.isCluster ? '#1b2f34' : (p.isRef ? 'rgba(242,246,250,0.92)' : 'rgba(255,253,249,0.95)');
+            const bd = p.isCluster ? '#fffdf9' : (p.isRef ? 'rgba(88,110,127,0.45)' : 'rgba(27,47,52,0.22)');
+            const fg = p.isCluster ? '#fffaf0' : (p.isRef ? '#384E5E' : '#1b2f34');
+            drawPillLabel(lbl, placed[0], placed[1], tw, lh, bg, bd, fg, p.isCluster ? 1.5 : 1, font);
           }
         }
       });
@@ -1751,7 +1986,7 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
         if (st.z < 9.5 && cls !== 'c') return;
         const [x, y] = ll2px(lo, la);
         const tw = ctx.measureText(txt).width + 4;
-        if (canPlace(x - tw/2, y - 7, tw, 13)) {
+        if (canPlace(x - tw / 2, y - 7, tw, 13)) {
           ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(242,246,250,0.92)';
           ctx.strokeText(txt, x, y + 4);
           ctx.fillStyle = cls === 'c' ? '#384E5E' : '#586E7F';
@@ -1760,27 +1995,20 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
       });
 
       if (distBadge) {
-        ctx.font = '700 11px -apple-system,PingFang SC,sans-serif';
-        const tw = ctx.measureText(distBadge.lbl).width + 14;
-        ctx.fillStyle = 'rgba(255,253,249,0.96)';
-        ctx.strokeStyle = 'rgba(163,62,41,0.52)';
-        ctx.lineWidth = 1.2;
-        roundRect(distBadge.x - tw/2, distBadge.y - 11, tw, 22, 11); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#8a2d1b'; ctx.textAlign = 'center';
-        ctx.fillText(distBadge.lbl, distBadge.x, distBadge.y + 4);
+        drawPillLabel(
+          distBadge.lbl, distBadge.bx, distBadge.by, distBadge.tw, distBadge.h,
+          'rgba(255,255,255,0.97)', 'rgba(15,92,135,0.52)', '#0F5C87', 1.2,
+          '700 10.5px -apple-system,PingFang SC,sans-serif'
+        );
       }
 
       // Draw selected pin label on absolute top (zero occlusion!)
       if (selDraw) {
-        ctx.font = '700 12px -apple-system,PingFang SC,sans-serif';
-        const h = selDraw.type === 'place' ? 20 : 18;
-        const oy = selDraw.type === 'place' ? 29 : 26;
-        ctx.fillStyle = '#0F5C87';
-        ctx.strokeStyle = '#FFFFFF';
-        ctx.lineWidth = 1.6;
-        roundRect(selDraw.x - selDraw.tw/2, selDraw.y - oy, selDraw.tw, h, h/2); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center';
-        ctx.fillText(selDraw.lbl, selDraw.x, selDraw.y - oy + h - 5.5);
+        drawPillLabel(
+          selDraw.lbl, selDraw.bx, selDraw.by, selDraw.tw, selDraw.h,
+          '#0F5C87', '#FFFFFF', '#FFFFFF', 1.6,
+          '700 12px -apple-system,PingFang SC,sans-serif'
+        );
       }
 
       // Draw manual reference pin if active
@@ -1793,7 +2021,7 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
           ctx.font = '700 11px -apple-system,PingFang SC,sans-serif';
           const lbl = st.manualPin.label || '参考点';
           const tw = ctx.measureText(lbl).width + 10;
-          ctx.fillStyle = '#94631e'; roundRect(mx - tw/2, my - 28, tw, 18, 9); ctx.fill();
+          ctx.fillStyle = '#94631e'; roundRect(mx - tw / 2, my - 28, tw, 18, 9); ctx.fill();
           ctx.fillStyle = '#fffaf0'; ctx.textAlign = 'center'; ctx.fillText(lbl, mx, my - 15.5);
         }
       }
@@ -1807,7 +2035,6 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
           ctx.beginPath(); ctx.arc(ux, uy, rAcc, 0, PI * 2);
           ctx.fillStyle = 'rgba(37, 99, 235, 0.14)'; ctx.fill();
           ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(37, 99, 235, 0.36)'; ctx.stroke();
-          // Outer soft ring + crisp blue dot
           ctx.beginPath(); ctx.arc(ux, uy, 8.5, 0, PI * 2);
           ctx.fillStyle = '#2563eb'; ctx.fill();
           ctx.lineWidth = 2.8; ctx.strokeStyle = '#ffffff'; ctx.stroke();
@@ -1819,7 +2046,15 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
       const barW = Math.round(tM / mpp);
       canvas.dataset.zoom = st.z.toFixed(5);
       canvas.dataset.center = `${st.cx.toFixed(6)},${st.cy.toFixed(6)}`;
-      if (opts.onScale) opts.onScale(barW, tM >= 1000 ? (tM/1000)+'km' : tM+'m', st.z);
+      canvas.dataset.mode = st.mode;
+      canvas.dataset.day = st.day;
+      canvas.dataset.routes = routeKeys.join(',');
+      canvas.dataset.sel = `${st.selType}:${st.selId}`;
+      canvas.dataset.places = drawnPlaceIds.join(',');
+      canvas.dataset.pins = drawnPinPos.join(';');
+      canvas.dataset.size = `${st.w}x${st.h}`;
+      canvas.dataset.badge = distBadge ? distBadge.lbl : '';
+      if (opts.onScale) opts.onScale(barW, tM >= 1000 ? (tM / 1000) + 'km' : tM + 'm', st.z);
     }
 
     function roundRect(x, y, w, h, r) {
@@ -1841,14 +2076,53 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
       let minLo = 1e9, maxLo = -1e9, minLa = 1e9, maxLa = -1e9;
       lls.forEach(([lo, la]) => { if (lo < minLo) minLo = lo; if (lo > maxLo) maxLo = lo; if (la < minLa) minLa = la; if (la > maxLa) maxLa = la; });
       if (lls.length === 1) { st.cx = minLo; st.cy = minLa; st.z = 13.8; clamp(); schedule(); return; }
-      st.cx = (minLo + maxLo) / 2;
-      st.cy = (minLa + maxLa) / 2;
+      const padT = st.w >= 820 ? Math.max(72, st.h * p) : Math.max(46, st.h * Math.min(p, 0.11));
+      const padB = Math.max(58, st.h * Math.min(p, 0.13));
+      const padL = Math.max(50, st.w * Math.min(p, 0.12));
+      const padR = st.w >= 820 ? Math.max(56, st.w * Math.min(p, 0.12)) : Math.max(62, st.w * Math.min(p, 0.15));
+      const availW = Math.max(120, st.w - padL - padR);
+      const availH = Math.max(120, st.h - padT - padB);
       const dx = Math.max(0.00003, lonToWx(maxLo) - lonToWx(minLo));
       const dy = Math.max(0.00003, latToWy(minLa) - latToWy(maxLa));
-      const zX = Math.log2((st.w * (1 - p * 2)) / (256 * dx));
-      const zY = Math.log2((st.h * (1 - p * 2)) / (256 * dy));
+      const zX = Math.log2(availW / (256 * dx));
+      const zY = Math.log2(availH / (256 * dy));
       st.z = Math.min(zX, zY, 14.2);
+      const wp = 256 * Math.pow(2, st.z);
+      const midWx = (lonToWx(minLo) + lonToWx(maxLo)) / 2;
+      const midWy = (latToWy(minLa) + latToWy(maxLa)) / 2;
+      st.cx = wxToLon(midWx - (padL - padR) / (2 * wp));
+      st.cy = wyToLat(midWy - (padT - padB) / (2 * wp));
       clamp(); schedule();
+    }
+
+    function applyFitAll() {
+      const pts = ALL_CORE_PLACE_IDS
+        .map(id => D.places.find(p => p.id === id))
+        .filter(Boolean)
+        .map(p => [p.lon, p.lat]);
+      pts.push([URBAN_REF.lon, URBAN_REF.lat]);
+      appendRoutePts(pts, ALL_ROUTES);
+      fitPoints(pts, 0.14);
+    }
+
+    function applyFitDay(day) {
+      const cfg = DAY_MAP[day] || DAY_MAP.d1;
+      const pts = cfg.fitIds
+        .map(id => D.places.find(p => p.id === id))
+        .filter(Boolean)
+        .map(p => [p.lon, p.lat]);
+      if (day === 'd3') pts.push([URBAN_REF.lon, URBAN_REF.lat]);
+      appendRoutePts(pts, cfg.routes);
+      fitPoints(pts.length ? pts : [[112.462, 34.675]], day === 'd3' ? 0.14 : 0.16);
+    }
+
+    function appendRoutePts(out, routeKeys) {
+      const R = VEC.routes || {};
+      routeKeys.forEach(rk => {
+        const pts = R[rk] && R[rk].pts;
+        if (!pts) return;
+        for (let i = 0; i < pts.length; i += 2) out.push([pts[i], pts[i + 1]]);
+      });
     }
 
     function zoomAt(nz, mx, my) {
@@ -1891,7 +2165,10 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
       if (ptrs.size === 1 && !pinched) {
         const dx = cur.x - prev.x, dy = cur.y - prev.y;
         moved += Math.hypot(dx, dy);
-        if (moved >= 5 && opts.onDrag) opts.onDrag();
+        if (moved >= 5) {
+          st.autoFit = 'none';
+          if (opts.onDrag) opts.onDrag();
+        }
         const wp = worldPx();
         st.cx = wxToLon(lonToWx(st.cx) - dx / wp);
         st.cy = wyToLat(latToWy(st.cy) - dy / wp);
@@ -1901,6 +2178,7 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
         const dist = Math.hypot(a.x - b.x, a.y - b.y);
         const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
         if (lastPinch && lastPinch.dist > 10 && dist > 10) {
+          st.autoFit = 'none';
           if (opts.onDrag) opts.onDrag();
           const r = canvas.getBoundingClientRect();
           // Translate slightly if fingers shifted together
@@ -1934,7 +2212,8 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
           }
           if (best && opts.onSelect) {
             if (best.type === 'cluster') {
-              st.cx = 112.465; st.cy = 34.675; st.z = 12.1; clamp(); schedule();
+              st.autoFit = 'none';
+              st.cx = 112.485; st.cy = 34.668; st.z = 11.8; clamp(); schedule();
               opts.onSelect('place', 'luoyi');
             } else {
               opts.onSelect(best.type, best.id);
@@ -1959,32 +2238,54 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
       if (!dy) return;
       let dz = -dy * WHEEL_LOG2_PER_PX;
       dz = Math.max(-WHEEL_MAX_DELTA_LOG2, Math.min(WHEEL_MAX_DELTA_LOG2, dz));
+      st.autoFit = 'none';
       const r = canvas.getBoundingClientRect();
       zoomAt(st.z + dz, e.clientX - r.left, e.clientY - r.top);
     }, { passive: false });
+
+    // Keep canvas bitmap & viewport height strictly synced whenever bottom sheet height changes
+    if (typeof ResizeObserver !== 'undefined' && canvas.parentElement) {
+      const ro = new ResizeObserver(() => {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        if (rect.width >= 200 && rect.height >= 220) resize();
+      });
+      ro.observe(canvas.parentElement);
+    }
 
     // Prevent accidental double-click zoom jump
     canvas.addEventListener('dblclick', (e) => e.preventDefault());
 
     return {
       resize,
-      stepZoom: (dir) => zoomAt(st.z + (dir >= 0 ? BTN_STEP_LOG2 : -BTN_STEP_LOG2), st.w / 2, st.h / 2),
-      zoomBy: (dz) => zoomAt(st.z + dz, st.w / 2, st.h / 2),
+      stepZoom: (dir) => { st.autoFit = 'none'; zoomAt(st.z + (dir >= 0 ? BTN_STEP_LOG2 : -BTN_STEP_LOG2), st.w / 2, st.h / 2); },
+      zoomBy: (dz) => { st.autoFit = 'none'; zoomAt(st.z + dz, st.w / 2, st.h / 2); },
       px2ll,
       ll2px,
       setState: (patch) => { Object.assign(st, patch); schedule(); },
       getState: () => Object.assign({}, st),
-      focusLL: (lon, lat, z) => { st.cx = lon; st.cy = lat; if (z) st.z = z; clamp(); schedule(); },
-      fitAll: () => fitPoints([[112.598, 34.724], [112.453, 34.594], [111.644, 33.721]], 0.16),
-      fitDay: (day) => {
-        const pts = D.places.filter(p => p.days.includes(day)).map(p => [p.lon, p.lat]);
-        fitPoints(pts.length ? pts : [[112.462, 34.675]], 0.18);
+      focusLL: (lon, lat, z) => { st.autoFit = 'none'; st.cx = lon; st.cy = lat; if (z) st.z = z; clamp(); schedule(); },
+      fitAll: () => {
+        st.autoFit = 'all';
+        applyFitAll();
       },
-      fitNearby: () => {
-        const obj = st.selType === 'food'
-          ? D.foods.find(f => f.id === st.selId)
-          : D.places.find(p => p.id === st.selId);
-        if (obj) { st.cx = obj.lon; st.cy = obj.lat; st.z = obj.area === '老君山' ? 12.2 : 13.8; clamp(); schedule(); }
+      fitDay: (day) => {
+        st.day = day;
+        st.autoFit = 'day';
+        applyFitDay(day);
+      },
+      fitNearby: (anchor) => {
+        st.autoFit = 'none';
+        const obj = anchor || (
+          st.selType === 'nearme' && st.userLoc ? { lon: st.userLoc.lon, lat: st.userLoc.lat, area: '' }
+          : st.selType === 'manual' && st.manualPin ? { lon: st.manualPin.lon, lat: st.manualPin.lat, area: '' }
+          : st.selType === 'food' ? D.foods.find(f => f.id === st.selId)
+          : D.places.find(p => p.id === st.selId)
+        );
+        if (obj) {
+          st.cx = obj.lon; st.cy = obj.lat;
+          st.z = obj.area === '老君山' ? 12.6 : 13.8;
+          clamp(); schedule();
+        }
       },
     };
   };
@@ -2038,11 +2339,16 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
     }
   } catch (e) {}
 
+  const DAY_MAP = window.LY_DAY_MAP;
+  const getDayMeta = (dk) => DAY_MAP[dk] || DAY_MAP.d1;
+  const initDay = defaultDayKey();
+
   // 实时定位状态：仅存 JS 内存，绝不写入 localStorage/URL/上传服务器！
   const loc = {
     active: false,     // 是否正在定位/持有定位会话
     loading: false,
     following: false,  // 是否随定位自动居中
+    userRequestedNear: false, // 仅用户主动点定位/回蓝点时允许首次定位切卡片，绝不抢占手选/跳入目标
     paused: false,     // 页面切后台已暂停 watchPosition
     watchId: null,
     lat: null,
@@ -2060,7 +2366,7 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
 
   const st = {
     tab: 'today',
-    day: defaultDayKey(),
+    day: initDay,
     openStopId: null,
     wxOpen: false,
     wx: savedWx,
@@ -2070,9 +2376,11 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
     checked: savedCl,
     legacyGrottoTicked,
     budget: savedBudget,
-    mapSelType: 'place',
-    mapSelId: 'baima',
-    lastFitMode: 'day',
+    mapMode: 'day',          // 'day' | 'all' | 'near'
+    nearSource: 'day',       // 'day' | 'all' | 'jump'
+    mapSelType: 'place',     // 'overview' | 'place' | 'food' | 'nearme' | 'manual' | 'locfallback'
+    mapSelId: getDayMeta(initDay).primaryPlaceId,
+    pendingMapFit: true,     // 初进或切换行程日期后，进地图自动重置并适配当天
   };
 
   const $ = (id) => document.getElementById(id);
@@ -2260,21 +2568,93 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
     loc.watchId = null;
   }
 
+  function syncMapDayBtn() {
+    const b = $('btnFitDay');
+    if (b) {
+      const dm = getDayMeta(st.day);
+      b.textContent = `当天 ${dm.label}`;
+      b.setAttribute('aria-label', `查看当天 ${dm.label} ${dm.shortTitle}路线`);
+    }
+  }
+
+  function syncMapCtrlState(extra) {
+    if (!mapCtrl) return;
+    mapCtrl.setState(Object.assign({
+      mode: st.mapMode,
+      nearSource: st.nearSource,
+      day: st.day,
+      selType: st.mapSelType,
+      selId: st.mapSelId,
+      userLoc: hasValidFix() ? { lat: loc.lat, lon: loc.lon, acc: loc.acc } : null,
+      manualPin: loc.manualPin,
+      pickMode: loc.pickMode,
+    }, extra || {}));
+  }
+
+  function resetMapToDay(dayKey, shouldFit) {
+    if (dayKey && DAY_MAP[dayKey]) st.day = dayKey;
+    st.mapMode = 'day';
+    st.nearSource = 'day';
+    st.mapSelType = 'place';
+    st.mapSelId = getDayMeta(st.day).primaryPlaceId;
+    loc.following = false;
+    loc.userRequestedNear = false;
+    loc.pickMode = false;
+    syncMapDayBtn();
+    setFitBtn('btnFitDay');
+    if (st.tab === 'map') {
+      // 先渲染底卡确定 #mapWrap 真实高度，再 resize 并 fit，防止底部标记被裁切
+      renderMapSheet();
+      updateLocateUi();
+    }
+    if (mapCtrl) {
+      if (st.tab === 'map') mapCtrl.resize();
+      syncMapCtrlState();
+      if (shouldFit) mapCtrl.fitDay(st.day);
+    }
+  }
+
+  function enterAllMode() {
+    st.mapMode = 'all';
+    st.nearSource = 'all';
+    st.mapSelType = 'overview';
+    st.mapSelId = '';
+    st.pendingMapFit = false;
+    loc.following = false;
+    loc.userRequestedNear = false;
+    loc.pickMode = false;
+    setFitBtn('btnFitAll');
+    renderMapSheet();
+    updateLocateUi();
+    ensureMap();
+    syncMapCtrlState();
+    mapCtrl.fitAll();
+  }
+
   function stopLocate(silent) {
     clearWatchOnly();
     loc.active = false;
     loc.loading = false;
     loc.following = false;
+    loc.userRequestedNear = false;
     loc.paused = false;
     loc.lat = null; loc.lon = null; loc.acc = null; loc.ts = null;
     loc.errCode = 0; loc.errMsg = '';
     loc.outOfArea = false; loc.firstCentered = false;
     st.sortByNear = false;
     if (st.mapSelType === 'nearme' || st.mapSelType === 'locfallback') {
-      st.mapSelType = 'place';
-      st.mapSelId = (D.days[st.day].stops.find(s => s.placeId) || {}).placeId || 'luoyi';
+      if (st.mapMode === 'all') {
+        st.mapSelType = 'overview';
+        st.mapSelId = '';
+      } else {
+        st.mapMode = 'day';
+        st.nearSource = 'day';
+        st.mapSelType = 'place';
+        st.mapSelId = getDayMeta(st.day).primaryPlaceId;
+        setFitBtn('btnFitDay');
+      }
     }
-    if (mapCtrl) mapCtrl.setState({ userLoc: null });
+    syncMapCtrlState({ userLoc: null });
     updateLocateUi();
     if (st.tab === 'map') renderMapSheet();
     if (st.tab === 'food') renderFoodTab();
@@ -2295,18 +2675,26 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
 
     if (mapCtrl) {
       mapCtrl.setState({ userLoc: { lat: loc.lat, lon: loc.lon, acc: loc.acc } });
-      if (!loc.outOfArea && (!loc.firstCentered || loc.following)) {
-        const isFirst = !loc.firstCentered;
+      // 仅用户主动开启定位跟随时才居中并切「离我最近」；手选/跳入/全程/切日后异步定位绝不抢焦点！
+      if (!loc.outOfArea && loc.following && loc.userRequestedNear && st.tab === 'map') {
+        const shouldSwitchCard = !loc.firstCentered;
         loc.firstCentered = true;
-        loc.following = true;
-        if (isFirst) st.mapSelType = 'nearme'; // 仅首次定位直切「离我最近」，后续绝不抢用户选店
+        if (shouldSwitchCard) {
+          st.mapMode = 'near';
+          st.nearSource = 'jump';
+          st.mapSelType = 'nearme';
+          st.mapSelId = '';
+          setFitBtn('btnFitNear');
+          syncMapCtrlState();
+        }
         mapCtrl.focusLL(loc.lon, loc.lat, !mapCtrl.getState().z || mapCtrl.getState().z < 13.5 ? 14.2 : undefined);
-      } else if (loc.outOfArea && st.mapSelType !== 'food' && st.mapSelType !== 'manual') {
+      } else if (loc.outOfArea && loc.userRequestedNear && st.tab === 'map') {
         st.mapSelType = 'locfallback';
+        st.mapSelId = '';
+        syncMapCtrlState();
       }
     }
     updateLocateUi();
-    // 后续 GPS 刷新仅更新距离列表，绝不覆盖用户手动选的店或重置视角
     if (st.tab === 'map') {
       if (st.mapSelType === 'nearme' || st.mapSelType === 'locfallback') renderMapSheet();
       else updateMapDistancesOrSheet();
@@ -2317,20 +2705,27 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
   function onGeoError(err) {
     loc.loading = false;
     clearWatchOnly();
+    const shouldShowFallback = loc.userRequestedNear && st.tab === 'map';
     loc.following = false;
+    loc.userRequestedNear = false;
     loc.errCode = (err && err.code) || 2;
     if (loc.errCode === 1) loc.errMsg = '定位权限被拒绝（未开启位置权限），可改用选景点或手动选点找附近。';
     else if (loc.errCode === 3) loc.errMsg = '定位超时，室内或信号弱可点重试，或改选景点。';
     else loc.errMsg = '暂无法获取位置，请检查定位开关或改用选景点。';
-    st.mapSelType = 'locfallback';
+    if (shouldShowFallback) {
+      st.mapSelType = 'locfallback';
+      st.mapSelId = '';
+      syncMapCtrlState();
+    }
     updateLocateUi();
-    if (st.tab === 'map') renderMapSheet();
+    if (st.tab === 'map' && shouldShowFallback) renderMapSheet();
     if (st.tab === 'food') renderFoodTab();
   }
 
   function startLocate(autoFocusMap) {
     if (!window.isSecureContext && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
       loc.active = true; loc.loading = false; loc.errCode = 4;
+      loc.following = false; loc.userRequestedNear = false;
       loc.errMsg = '当前打开方式非 HTTPS，浏览器限制定位。请访问线上 HTTPS 页面，或改用选景点/手动选点。';
       updateLocateUi();
       if (st.tab === 'map') renderMapSheet();
@@ -2339,6 +2734,7 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
     }
     if (!navigator.geolocation) {
       loc.active = true; loc.loading = false; loc.errCode = 4;
+      loc.following = false; loc.userRequestedNear = false;
       loc.errMsg = '当前浏览器不支持地理定位，请改用选景点或打开高德搜身边餐饮。';
       updateLocateUi();
       if (st.tab === 'map') renderMapSheet();
@@ -2351,7 +2747,14 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
     loc.paused = false;
     loc.errCode = 0;
     loc.errMsg = '';
-    if (autoFocusMap) loc.following = true;
+    if (autoFocusMap) {
+      loc.following = true;
+      loc.userRequestedNear = true;
+      loc.firstCentered = false;
+    } else {
+      loc.following = false;
+      loc.userRequestedNear = false;
+    }
     updateLocateUi();
     try {
       loc.watchId = navigator.geolocation.watchPosition(onGeoSuccess, onGeoError, {
@@ -2414,10 +2817,11 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
   }
 
   function updateMapDistancesOrSheet() {
-    // 仅刷新「附近」距离行，不覆盖当前选中门店/景点卡片或重置视角
+    // 仅刷新当前锚点自身对应的距离文字，绝不把已选景点/店的「附近」替换成后台 GPS/手动点
     const slot = $('mapNearDynamic');
-    if (slot && st.mapSelType === 'place') {
-      slot.innerHTML = buildMapNearListHtml(D.places.find(x => x.id === st.mapSelId) || D.places[0]);
+    if (slot && (st.mapSelType === 'nearme' || st.mapSelType === 'manual')) {
+      const a = resolveCurrentAnchor();
+      if (a) slot.innerHTML = buildMapNearListHtml(a);
       return;
     }
     const fDist = $('mapSelDist');
@@ -2452,13 +2856,23 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
           $('mapScale').style.minWidth = Math.min(88, Math.max(40, wPx)) + 'px';
         },
         onDrag: () => {
-          if (loc.following) { loc.following = false; updateLocateUi(); }
+          if (loc.following || loc.userRequestedNear) {
+            loc.following = false;
+            loc.userRequestedNear = false;
+            updateLocateUi();
+          }
         },
         onPickCoord: (lat, lon) => {
           loc.pickMode = false;
+          loc.following = false;
+          loc.userRequestedNear = false;
           loc.manualPin = { lat, lon, label: '自选点' };
+          st.mapMode = 'near';
+          st.nearSource = 'jump';
           st.mapSelType = 'manual';
-          mapCtrl.setState({ pickMode: false, manualPin: loc.manualPin });
+          st.mapSelId = '';
+          setFitBtn('btnFitNear');
+          syncMapCtrlState();
           $('btnPickMode') && $('btnPickMode').classList.remove('is-pick');
           updateLocateUi();
           renderMapSheet();
@@ -2466,10 +2880,14 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
         },
         onSelect: (type, id) => {
           loc.following = false; // 用户主动点了景点/食店，停止自动拉回蓝点
-          st.mapSelType = type; st.mapSelId = id;
+          loc.userRequestedNear = false;
+          loc.pickMode = false;
+          st.mapSelType = type;
+          st.mapSelId = id;
+          st.pendingMapFit = false;
           updateLocateUi();
           renderMapSheet();
-          mapCtrl.setState({ selType: type, selId: id });
+          syncMapCtrlState();
         },
       });
     }
@@ -2847,42 +3265,81 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
     return '看店';
   }
 
-  /* ===== Tab 2: 地图底部卡片（定位蓝点下先看「离我最近」，绝不留无关白马寺误导） ===== */
-  function buildMapNearListHtml(p) {
-    const ref = getActiveRef();
-    const useRef = ref || (p ? { kind: 'place', lat: p.lat, lon: p.lon, label: p.short } : null);
-    if (!useRef) return '';
+  /* ===== Tab 2: 地图底部卡片（严格围绕当前选中店/景点/手动点/实时点，全程有独立概览） ===== */
+  function resolveCurrentAnchor() {
+    if (st.mapSelType === 'nearme' && hasValidFix() && !loc.outOfArea) {
+      return { kind: 'gps', lat: loc.lat, lon: loc.lon, acc: loc.acc, ts: loc.ts, label: '实时位置', area: '' };
+    }
+    if (st.mapSelType === 'manual' && loc.manualPin) {
+      return { kind: 'manual', lat: loc.manualPin.lat, lon: loc.manualPin.lon, label: loc.manualPin.label || '自选点', area: '' };
+    }
+    if (st.mapSelType === 'food') {
+      const f = D.foods.find(x => x.id === st.mapSelId);
+      if (f) return { kind: 'food', id: f.id, lat: f.lat, lon: f.lon, label: f.shortName || f.name, area: f.zone, excludeId: f.id };
+    }
+    if (st.mapSelType === 'place') {
+      const p = D.places.find(x => x.id === st.mapSelId);
+      if (p) return { kind: 'place', id: p.id, lat: p.lat, lon: p.lon, label: p.short, area: p.area };
+    }
+    return null;
+  }
+
+  function buildMapNearListHtml(anchor) {
+    if (!anchor) return '';
     const nearAll = D.foods
-      .map(f => ({ f, dist: haversineM(useRef.lat, useRef.lon, f.lat, f.lon) }))
+      .filter(f => !anchor.excludeId || f.id !== anchor.excludeId)
+      .map(f => ({ f, dist: haversineM(anchor.lat, anchor.lon, f.lat, f.lon) }))
       .sort((a, b) => a.dist - b.dist);
     const inRange = nearAll.filter(x => x.dist <= MAX_NEAR_M).slice(0, 3);
-    const headTxt = useRef.kind === 'gps'
-      ? `离我最近（≤1.5km 直线 · ${fmtTime(useRef.ts)}）`
-      : (useRef.kind === 'manual' ? `离${useRef.label}（≤1.5km 直线）` : `离${useRef.label}（≤1.5km 直线）`);
+    const headTxt = anchor.kind === 'gps'
+      ? `围绕「实时位置」（≤1.5km 直线 · ${fmtTime(anchor.ts)}）`
+      : `围绕「${anchor.label}」（≤1.5km 直线）`;
     if (inRange.length) {
-      return `<div style="font-size:11.5px;font-weight:700;color:${useRef.kind==='gps'?'var(--azure)':'var(--muted)'};margin-top:4px">${esc(headTxt)}</div>
+      return `<div class="near-head ${anchor.kind === 'gps' ? 'is-gps' : ''}">${esc(headTxt)}</div>
       <div class="near-list">${inRange.map(({ f, dist }) => `
         <button type="button" class="near-item" data-pickfood="${esc(f.id)}">
-          <div><b>${esc(f.shortName || f.name)}</b><small>${useRef.kind==='gps'?'离我':'离'+esc(useRef.label)}直线 ${fmtDist(dist)} · ${esc(f.price)}${f.pausedAlert?' · 暂停待确认':(f.hoursWarn?' · 早市':'')}</small></div>
+          <div><b>${esc(f.shortName || f.name)}</b><small>离「${esc(anchor.label)}」直线 ${fmtDist(dist)} · ${esc(f.price)}${f.pausedAlert ? ' · 暂停待确认' : (f.hoursWarn ? ' · 早市' : '')}</small></div>
           <span class="score-pill">${mapNearRightTag(f)}</span>
         </button>`).join('')}</div>`;
     }
     const closest = nearAll[0];
-    const msg = useRef.kind === 'gps'
-      ? `当前 1.5km 内无收录老店（最近：${closest.f.shortName} ${fmtDist(closest.dist)}）。`
-      : (p && p.id === 'lm_station' ? '车站 1.5km 内无收录老店，建议提前备餐或进城吃。'
-        : (p && p.id === 'longmen_fengxian' ? '园区内无收录老店，西北门外 578m 有三旦羊肉汤（早市）。'
-          : `该点 1.5km 内无收录老店（最近：${closest.f.shortName} ${fmtDist(closest.dist)}）。`));
-    return `<div style="font-size:11.5px;color:var(--muted);margin-top:6px">${esc(msg)} <a href="${nearbyFoodAmapUrl()}" target="_blank" rel="noopener">高德搜附近餐饮 ↗</a></div>`;
+    const msg = anchor.kind === 'gps'
+      ? `实时位置 1.5km 内无收录老店（最近：${closest.f.shortName} ${fmtDist(closest.dist)}）。`
+      : (anchor.id === 'lm_station' ? '车站 1.5km 内无收录老店，建议提前备餐或进城吃。'
+        : (anchor.id === 'longmen_fengxian' ? '园区内无收录老店，西北门外 578m 有三旦羊肉汤（早市）。'
+          : (anchor.area === '老君山' ? `「${anchor.label}」1.5km 内无收录正餐店（下方附山上补给参考）。`
+            : `「${anchor.label}」1.5km 内无收录其他老店（最近：${closest.f.shortName} ${fmtDist(closest.dist)}）。`)));
+    return `<div class="near-head ${anchor.kind === 'gps' ? 'is-gps' : ''}">${esc(headTxt)}</div>
+      <div class="sheet-empty">${esc(msg)} <a href="${nearbyFoodAmapUrl()}" target="_blank" rel="noopener">高德搜附近餐饮 ↗</a></div>`;
   }
 
   function renderMapSheet() {
     const sheet = $('mapSheet');
+    if (st.mapSelType === 'overview') {
+      const dayBtns = ['d1', 'd2', 'd3', 'd4'].map(dk => {
+        const dm = getDayMeta(dk);
+        return `<button type="button" class="ov-day-btn ${st.day === dk ? 'is-cur' : ''}" data-mapday="${dk}"><b>${esc(dm.label)}</b><small>${esc(dm.shortTitle)}</small></button>`;
+      }).join('');
+      const spotChips = ['luoyi', 'baima', 'longmen_nw', 'laojun_base', 'laojun_top', 'lm_station'].map(pid => {
+        const p = D.places.find(x => x.id === pid);
+        if (!p) return '';
+        const lbl = pid === 'laojun_base' ? '老君山索道' : (pid === 'laojun_top' ? '老君山金顶' : p.short);
+        return `<button type="button" class="ov-chip" data-ovplace="${esc(pid)}">${esc(lbl)}</button>`;
+      }).join('');
+      sheet.innerHTML = `
+        <div class="sheet-head"><div><span class="pill ice">全程概览</span><h3 style="margin-top:2px">四天三晚路线总览</h3></div></div>
+        <p class="sheet-sub">点选日期切入当天路线，或轻点地图图钉查看详情。</p>
+        <div class="ov-days">${dayBtns}</div>
+        <div class="sheet-ref-note">老君山参考线：龙门站附近→索道口约 150km（直通车集合点未定）；放大可看市区与山顶细节点。</div>
+        <div class="ov-places">${spotChips}</div>
+      `;
+      return;
+    }
     if (st.mapSelType === 'nearme' && hasValidFix() && !loc.outOfArea) {
       const weak = loc.acc > 250 ? ` · 信号较弱 ±${loc.acc}m` : '';
       sheet.innerHTML = `
         <div class="sheet-head"><div><span class="pill ice">实时定位</span><h3 style="margin-top:2px">离我最近${esc(weak)}</h3></div><div style="display:flex;gap:5px"><button type="button" class="btn soft" id="btnPickMode">选点</button><button type="button" class="btn" data-locact="stop">关闭</button></div></div>
-        <div id="mapNearDynamic">${buildMapNearListHtml(null)}</div>
+        <div id="mapNearDynamic">${buildMapNearListHtml(resolveCurrentAnchor())}</div>
         <div style="margin-top:7px"><a class="btn" href="${nearbyFoodAmapUrl()}" target="_blank" rel="noopener">高德搜周边餐饮 ↗</a></div>
       `;
       bindPickMode(); return;
@@ -2890,7 +3347,7 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
     if (st.mapSelType === 'manual' && loc.manualPin) {
       sheet.innerHTML = `
         <div class="sheet-head"><div><span class="pill gold">手动参考点</span><h3 style="margin-top:2px">${esc(loc.manualPin.label)}周边食店</h3></div><button type="button" class="btn" data-locact="clearpin">清除</button></div>
-        <div id="mapNearDynamic">${buildMapNearListHtml(null)}</div>
+        <div id="mapNearDynamic">${buildMapNearListHtml(resolveCurrentAnchor())}</div>
       `;
       return;
     }
@@ -2913,20 +3370,46 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
       const ref = getActiveRef();
       const dTxt = ref ? `离${ref.label} · 直线 ${fmtDist(haversineM(ref.lat, ref.lon, f.lat, f.lon))}` : '';
       const navMode = (ref && haversineM(ref.lat, ref.lon, f.lat, f.lon) <= MAX_NEAR_M) ? 'walk' : 'car';
+      const nearFoodsHtml = st.mapMode === 'near'
+        ? `<div id="mapNearDynamic" style="margin-top:8px">${buildMapNearListHtml({ kind: 'food', id: f.id, lat: f.lat, lon: f.lon, label: f.shortName || f.name, area: f.zone, excludeId: f.id })}</div>`
+        : '';
+      const backBtn = st.mapMode === 'all' ? `<button type="button" class="btn soft" data-backov="1">回全程概览</button>` : '';
       sheet.innerHTML = `
-        <div class="sheet-head"><div><span class="pill ${f.pausedAlert?'rust':'gold'}">${esc(f.pausedAlert ? '暂停待确认' : f.zone)}</span><h3 style="margin-top:2px">${esc(f.shortName || f.name)}</h3></div>${foodRatingBadge(f)}</div>
+        <div class="sheet-head"><div><span class="pill ${f.pausedAlert ? 'rust' : 'gold'}">${esc(f.pausedAlert ? '暂停待确认' : (st.mapMode === 'all' ? `全程 · ${f.zone}` : f.zone))}</span><h3 style="margin-top:2px">${esc(f.shortName || f.name)}</h3></div>${foodRatingBadge(f)}</div>
         ${pausedBannerHtml(f)}
         <p class="sheet-sub">${dTxt ? `<strong id="mapSelDist" style="color:var(--azure)">${esc(dTxt)}</strong> · ` : ''}${esc(f.price)} · ${esc(f.addr)}${f.hoursWarn && !f.pausedAlert ? `<br><span style="color:var(--amber);font-weight:600">⚠ ${esc(f.hoursWarn)}</span>` : ''}</p>
         ${foodProofLinks(f, navMode, false)}
+        ${backBtn ? `<div style="margin-top:7px">${backBtn}</div>` : ''}
+        ${nearFoodsHtml}
       `;
       return;
     }
-    const p = D.places.find(x => x.id === st.mapSelId) || D.places[0];
-    const nearHtml = p.area === '老君山' && !getActiveRef()
-      ? `<div class="supply-card" style="margin-top:6px"><h4>${esc(D.laojunSupply.title)}</h4><p style="font-size:11.5px;color:var(--ink-2)">${D.laojunSupply.items.slice(0,2).map(i => '· ' + esc(i)).join('<br>')}</p></div>`
-      : `<div id="mapNearDynamic">${buildMapNearListHtml(p)}</div>`;
+    const p = D.places.find(x => x.id === st.mapSelId) || D.places.find(x => x.id === getDayMeta(st.day).primaryPlaceId) || D.places[0];
+    const dm = getDayMeta(st.day);
+    const inCurDay = dm.placeIds.includes(p.id);
+    const scopePrefix = st.mapMode === 'all' ? '全程' : (inCurDay ? dm.label : ((p.days && DAY_MAP[p.days[0]]) ? DAY_MAP[p.days[0]].label : dm.label));
+    const laojunQuick = p.area === '老君山'
+      ? `<div class="sheet-ref-note">参考路线：龙门站附近→索道口约 150km（直通车集合点未定）。</div>
+         <div class="ov-places">
+           <button type="button" class="ov-chip ${p.id === 'laojun_base' ? 'is-cur' : ''}" data-ovplace="laojun_base">索道下站</button>
+           <button type="button" class="ov-chip ${p.id === 'laojun_top' ? 'is-cur' : ''}" data-ovplace="laojun_top">金顶道观群</button>
+           <button type="button" class="ov-chip" data-ovplace="lm_station">龙门站参考</button>
+         </div>`
+      : '';
+    const dayDrillHtml = (st.mapMode === 'all' && Array.isArray(p.days) && p.days.length)
+      ? `<div class="ov-places">
+           <button type="button" class="ov-chip" data-backov="1">回全程概览</button>
+           ${p.days.filter(dk => DAY_MAP[dk]).map(dk => `<button type="button" class="ov-chip" data-mapday="${dk}">切到 ${esc(DAY_MAP[dk].label)}</button>`).join('')}
+         </div>`
+      : '';
+    const nearHtml = p.area === '老君山'
+      ? `<div id="mapNearDynamic">${buildMapNearListHtml({ kind: 'place', id: p.id, lat: p.lat, lon: p.lon, label: p.short, area: p.area })}</div>
+         <div class="supply-card" style="margin-top:6px"><h4>${esc(D.laojunSupply.title)}</h4><p style="font-size:11.5px;color:var(--ink-2)">${D.laojunSupply.items.slice(0, 2).map(i => '· ' + esc(i)).join('<br>')}</p></div>`
+      : `<div id="mapNearDynamic">${buildMapNearListHtml({ kind: 'place', id: p.id, lat: p.lat, lon: p.lon, label: p.short, area: p.area })}</div>`;
     sheet.innerHTML = `
-      <div class="sheet-head"><div><span class="pill ice">${esc(p.area)}</span><h3 style="margin-top:2px">${esc(p.name)}</h3></div>${p.photo && P[p.photo] ? `<button type="button" class="btn soft" data-lb="${p.photo}" data-cap="${esc(p.name)}">${ico('image')}实拍</button>` : ''}</div>
+      <div class="sheet-head"><div><span class="pill ice">${esc(scopePrefix)} · ${esc(p.area)}</span><h3 style="margin-top:2px">${esc(p.name)}</h3></div>${p.photo && P[p.photo] ? `<button type="button" class="btn soft" data-lb="${p.photo}" data-cap="${esc(p.name)}">${ico('image')}实拍</button>` : ''}</div>
+      ${laojunQuick}
+      ${dayDrillHtml}
       <p class="sheet-sub"><strong>出入口：</strong>${esc(p.gate)}<br><strong>顺序：</strong>${esc(p.seq)}</p>
       <div style="display:flex;gap:6px;flex-wrap:wrap">${amapAnchor(p.name, p.lat, p.lon, 'car')}<button type="button" class="btn" data-copy="${esc(p.name)}">${ico('copy')}复制</button><button type="button" class="btn soft" id="btnPickMode">选点找附近</button></div>
       ${nearHtml}
@@ -3126,13 +3609,33 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
     document.querySelectorAll('.b-tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
     window.scrollTo(0, 0);
     if (tab === 'map') {
-      if (mapTarget) { st.mapSelType = mapTarget.type; st.mapSelId = mapTarget.id; }
-      else if (!st.mapSelId) { st.mapSelType = 'place'; st.mapSelId = (D.days[st.day].stops.find(s => s.placeId) || {}).placeId || 'luoyi'; }
-      renderMapSheet();
-      ensureMap();
-      mapCtrl.setState({ selType: st.mapSelType, selId: st.mapSelId, day: st.day, userLoc: hasValidFix() ? { lat: loc.lat, lon: loc.lon, acc: loc.acc } : null, manualPin: loc.manualPin });
-      if (mapTarget) { st.lastFitMode = 'near'; setFitBtn('btnFitNear'); mapCtrl.fitNearby(); }
-      else if (!loc.firstCentered || loc.outOfArea) { st.lastFitMode = 'day'; setFitBtn('btnFitDay'); mapCtrl.fitDay(st.day); }
+      syncMapDayBtn();
+      if (mapTarget) {
+        // 行程/吃喝跳入的明确目标必须保留，不被切日或异步定位覆盖
+        st.pendingMapFit = false;
+        loc.following = false;
+        loc.userRequestedNear = false;
+        loc.pickMode = false;
+        st.mapMode = 'near';
+        st.nearSource = 'jump';
+        st.mapSelType = mapTarget.type;
+        st.mapSelId = mapTarget.id;
+        setFitBtn('btnFitNear');
+        renderMapSheet();
+        ensureMap();
+        syncMapCtrlState();
+        mapCtrl.fitNearby();
+      } else if (st.pendingMapFit) {
+        st.pendingMapFit = false;
+        renderMapSheet();
+        ensureMap();
+        resetMapToDay(st.day, true);
+      } else {
+        setFitBtn(st.mapMode === 'all' ? 'btnFitAll' : (st.mapMode === 'near' ? 'btnFitNear' : 'btnFitDay'));
+        renderMapSheet();
+        ensureMap();
+        syncMapCtrlState();
+      }
       updateLocateUi();
     } else if (tab === 'food') renderFoodTab();
     else if (tab === 'tools') renderTools();
@@ -3187,31 +3690,91 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
       else if (act === 'retry') startLocate(true);
       else if (act === 'follow') {
         if (hasValidFix() && !loc.outOfArea) {
-          loc.following = true; st.mapSelType = 'nearme'; ensureMap();
+          loc.following = true;
+          loc.userRequestedNear = true;
+          loc.firstCentered = true;
+          st.mapMode = 'near';
+          st.nearSource = 'jump';
+          st.mapSelType = 'nearme';
+          st.mapSelId = '';
+          st.pendingMapFit = false;
+          ensureMap();
+          setFitBtn('btnFitNear');
+          syncMapCtrlState();
           mapCtrl.focusLL(loc.lon, loc.lat, Math.max(mapCtrl.getState().z, 14.2));
           updateLocateUi(); renderMapSheet();
         }
       } else if (act === 'backly') {
-        if (st.tab !== 'map') switchTab('map');
-        st.mapSelType = 'place'; st.mapSelId = (D.days[st.day].stops.find(s => s.placeId) || {}).placeId || 'luoyi';
-        ensureMap(); st.lastFitMode = 'day'; setFitBtn('btnFitDay'); mapCtrl.fitDay(st.day); renderMapSheet();
+        if (st.tab !== 'map') { st.pendingMapFit = true; switchTab('map'); }
+        else { st.pendingMapFit = false; ensureMap(); resetMapToDay(st.day, true); }
       } else if (act === 'pick') {
         if (st.tab !== 'map') switchTab('map');
-        loc.pickMode = true; ensureMap(); mapCtrl.setState({ pickMode: true }); toast('请轻点地图任意位置设为参考点');
+        loc.pickMode = true; loc.following = false; loc.userRequestedNear = false;
+        ensureMap(); syncMapCtrlState(); toast('请轻点地图任意位置设为参考点');
       } else if (act === 'gospot') {
         switchTab('map');
       } else if (act === 'clearpin') {
-        loc.manualPin = null; st.mapSelType = 'place'; st.mapSelId = 'luoyi';
-        if (mapCtrl) mapCtrl.setState({ manualPin: null }); updateLocateUi(); renderMapSheet();
+        loc.manualPin = null;
+        loc.pickMode = false;
+        if (st.mapSelType === 'manual') {
+          if (st.mapMode === 'all') {
+            st.mapSelType = 'overview';
+            st.mapSelId = '';
+          } else {
+            st.mapMode = 'day';
+            st.nearSource = 'day';
+            st.mapSelType = 'place';
+            st.mapSelId = getDayMeta(st.day).primaryPlaceId;
+            setFitBtn('btnFitDay');
+          }
+        }
+        syncMapCtrlState({ manualPin: null });
+        updateLocateUi();
+        if (st.tab === 'map') renderMapSheet();
       }
       return;
     }
+    const md = e.target.closest('[data-mapday]');
+    if (md) {
+      const dk = md.dataset.mapday;
+      if (DAY_MAP[dk]) st.day = dk;
+      st.openStopId = null;
+      st.wxOpen = false;
+      st.pendingMapFit = false;
+      renderToday();
+      ensureMap();
+      resetMapToDay(st.day, true);
+      return;
+    }
+    const op = e.target.closest('[data-ovplace]');
+    if (op) {
+      const pid = op.dataset.ovplace;
+      const p = D.places.find(x => x.id === pid);
+      if (p) {
+        loc.following = false;
+        loc.userRequestedNear = false;
+        st.mapSelType = 'place';
+        st.mapSelId = pid;
+        st.pendingMapFit = false;
+        ensureMap();
+        syncMapCtrlState();
+        mapCtrl.focusLL(p.lon, p.lat, p.area === '老君山' ? 12.6 : Math.max(mapCtrl.getState().z, 12.8));
+        renderMapSheet();
+      }
+      return;
+    }
+    const bo = e.target.closest('[data-backov]');
+    if (bo) { enterAllMode(); return; }
     const bt = e.target.closest('.b-tab');
     if (bt) { switchTab(bt.dataset.tab); return; }
     const db = e.target.closest('.d-btn');
     if (db) {
-      st.day = db.dataset.day; st.openStopId = null; renderToday();
-      if (mapCtrl) mapCtrl.setState({ day: st.day });
+      st.day = db.dataset.day;
+      st.openStopId = null;
+      st.wxOpen = false;
+      st.pendingMapFit = true;
+      renderToday();
+      resetMapToDay(st.day, false);
       return;
     }
     const sb = e.target.closest('[data-stop]');
@@ -3243,7 +3806,17 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
   $('btnLocateMap').onclick = () => {
     if (!loc.active || loc.errCode || loc.paused) startLocate(true);
     else if (hasValidFix() && !loc.outOfArea && (!loc.following || st.mapSelType !== 'nearme')) {
-      loc.following = true; st.mapSelType = 'nearme'; ensureMap();
+      loc.following = true;
+      loc.userRequestedNear = true;
+      loc.firstCentered = true;
+      st.mapMode = 'near';
+      st.nearSource = 'jump';
+      st.mapSelType = 'nearme';
+      st.mapSelId = '';
+      st.pendingMapFit = false;
+      ensureMap();
+      setFitBtn('btnFitNear');
+      syncMapCtrlState();
       mapCtrl.focusLL(loc.lon, loc.lat, Math.max(mapCtrl.getState().z, 14.2));
       updateLocateUi(); renderMapSheet();
     } else stopLocate(false);
@@ -3256,14 +3829,49 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
     startLocate(false);
     renderFoodTab();
   };
-  $('btnFitDay').onclick = () => { ensureMap(); st.lastFitMode = 'day'; setFitBtn('btnFitDay'); mapCtrl.fitDay(st.day); };
-  $('btnFitAll').onclick = () => { ensureMap(); st.lastFitMode = 'all'; setFitBtn('btnFitAll'); mapCtrl.fitAll(); };
-  $('btnFitNear').onclick = () => { ensureMap(); st.lastFitMode = 'near'; setFitBtn('btnFitNear'); mapCtrl.fitNearby(); };
+  $('btnFitDay').onclick = () => {
+    ensureMap();
+    st.pendingMapFit = false;
+    resetMapToDay(st.day, true);
+  };
+  $('btnFitAll').onclick = () => enterAllMode();
+  $('btnFitNear').onclick = () => {
+    st.pendingMapFit = false;
+    loc.following = false;
+    loc.userRequestedNear = false;
+    loc.pickMode = false;
+    let anchor = resolveCurrentAnchor();
+    if (!anchor) {
+      // 从全程概览/定位异常点「附近」：优先实时位置 -> 手动点 -> 当天主点，并同步底卡
+      if (hasValidFix() && !loc.outOfArea) {
+        st.mapSelType = 'nearme'; st.mapSelId = ''; st.nearSource = 'jump';
+      } else if (loc.manualPin) {
+        st.mapSelType = 'manual'; st.mapSelId = ''; st.nearSource = 'jump';
+      } else {
+        st.mapSelType = 'place'; st.mapSelId = getDayMeta(st.day).primaryPlaceId; st.nearSource = 'day';
+      }
+      anchor = resolveCurrentAnchor();
+    } else if (st.mapMode === 'all') {
+      st.nearSource = 'all';
+    } else if (st.mapMode === 'day') {
+      st.nearSource = 'day';
+    }
+    st.mapMode = 'near';
+    setFitBtn('btnFitNear');
+    renderMapSheet();
+    updateLocateUi();
+    ensureMap();
+    syncMapCtrlState();
+    mapCtrl.fitNearby(anchor);
+  };
   $('btnResetMap').onclick = () => {
     ensureMap();
-    if (st.lastFitMode === 'all') mapCtrl.fitAll();
-    else if (st.lastFitMode === 'near') mapCtrl.fitNearby();
-    else mapCtrl.fitDay(st.day);
+    st.pendingMapFit = false;
+    loc.following = false;
+    loc.userRequestedNear = false;
+    loc.pickMode = false;
+    if (st.mapMode === 'all') enterAllMode();
+    else resetMapToDay(st.day, true);
   };
   $('btnToggleFoods').onclick = (e) => {
     const on = e.target.getAttribute('aria-pressed') !== 'true';
@@ -3278,6 +3886,7 @@ window.FIELD_PHOTO_CREDITS = [{"key":"wenfeng_pagoda","title":"20241215 Wenfeng 
   window.addEventListener('resize', () => { if (mapCtrl && st.tab === 'map') mapCtrl.resize(); });
 
   initBottomNav();
+  syncMapDayBtn();
   renderToday();
   renderFoodTab();
   renderTools();
